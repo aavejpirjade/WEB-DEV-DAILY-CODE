@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 2 — HTML Tags & Structure | ProAzure Web Dev Internship</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #111;
+    --muted: #555;
+    --light: #888;
+    --border: #e0e0e0;
+    --surface: #f7f7f7;
+    --surface2: #eeeeee;
+    --accent: #1d4ed8;
+    --accent-light: #eff6ff;
+    --green: #15803d;
+    --green-light: #f0fdf4;
+    --orange: #c2410c;
+    --orange-light: #fff7ed;
+    --red: #b91c1c;
+    --red-light: #fef2f2;
+    --purple: #6d28d9;
+    --purple-light: #f5f3ff;
+    --yellow: #a16207;
+    --yellow-light: #fefce8;
+    --code-bg: #0f172a;
+    --code-text: #e2e8f0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.75;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 0 80px;
+  }
+
+  /* TOP BAR */
+  .top-bar {
+    background: #0f172a;
+    color: #94a3b8;
+    padding: 12px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    font-family: 'JetBrains Mono', monospace;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .top-bar .day-badge {
+    background: var(--accent);
+    color: white;
+    padding: 3px 14px;
+    border-radius: 3px;
+    font-weight: 600;
+    font-size: 0.75rem;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 52px 48px 40px;
+    border-bottom: 3px solid #0f172a;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 680px;
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .hero-meta-item {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .hero-meta-item strong { color: var(--text); }
+
+  /* TOC */
+  .toc-block {
+    margin: 0 48px 0;
+    border-bottom: 1px solid var(--border);
+    padding: 32px 0;
+  }
+
+  .toc-block h2 {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .toc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .toc-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 10px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    text-decoration: none;
+    transition: border-color 0.15s;
+    cursor: pointer;
+  }
+
+  .toc-item:hover { border-color: var(--accent); }
+
+  .toc-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--light);
+    width: 24px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .toc-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .toc-sub {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+
+  /* SECTION */
+  .section {
+    padding: 52px 48px 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .section-intro {
+    font-size: 0.97rem;
+    color: var(--muted);
+    max-width: 720px;
+    line-height: 1.85;
+    margin-bottom: 24px;
+  }
+
+  /* SUB-SECTION */
+  .sub-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 32px 0 10px;
+    padding-left: 12px;
+    border-left: 3px solid var(--accent);
+    line-height: 1.3;
+  }
+
+  .sub-title.green { border-color: var(--green); }
+  .sub-title.orange { border-color: var(--orange); }
+  .sub-title.purple { border-color: var(--purple); }
+
+  p.body {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.85;
+    margin-bottom: 14px;
+    max-width: 730px;
+  }
+
+  /* INLINE CODE */
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    background: #eef2ff;
+    color: var(--accent);
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-size: 0.84em;
+  }
+
+  /* CODE BLOCK */
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    line-height: 1.75;
+    padding: 24px 28px;
+    border-radius: 8px;
+    margin: 14px 0 22px;
+    overflow-x: auto;
+    position: relative;
+    border-left: 4px solid var(--accent);
+  }
+
+  pre .label {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    font-size: 0.62rem;
+    color: #64748b;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .c-cm  { color: #64748b; font-style: italic; }
+  .c-tg  { color: #7dd3fc; }
+  .c-at  { color: #86efac; }
+  .c-vl  { color: #fda4af; }
+  .c-tx  { color: #e2e8f0; }
+  .c-pt  { color: #67e8f9; }
+  .c-kw  { color: #c084fc; }
+  .c-str { color: #fcd34d; }
+  .c-num { color: #fb923c; }
+
+  /* CALLOUT BOXES */
+  .box {
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    border: 1px solid transparent;
+  }
+
+  .box-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 2px; }
+  .box-body { flex: 1; }
+  .box-title { font-weight: 700; font-size: 0.85rem; margin-bottom: 4px; color: var(--text); }
+  .box-text  { font-size: 0.88rem; line-height: 1.7; color: var(--muted); }
+  .box-text code { background: rgba(0,0,0,0.06); color: inherit; font-weight: 600; }
+
+  .box.info   { background: var(--accent-light);  border-color: #bfdbfe; }
+  .box.tip    { background: var(--green-light);   border-color: #bbf7d0; }
+  .box.warn   { background: var(--orange-light);  border-color: #fed7aa; }
+  .box.think  { background: var(--purple-light);  border-color: #ddd6fe; }
+  .box.wrong  { background: var(--red-light);     border-color: #fecaca; }
+  .box.trend  { background: var(--yellow-light);  border-color: #fef08a; }
+
+  /* THINK / QUESTION BLOCK */
+  .qblock {
+    background: var(--purple-light);
+    border: 2px solid #a78bfa;
+    border-radius: 8px;
+    padding: 20px 26px;
+    margin: 28px 0;
+  }
+
+  .qblock-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .qblock-badge {
+    background: var(--purple);
+    color: white;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .qblock-time {
+    font-size: 0.78rem;
+    color: var(--purple);
+    font-weight: 500;
+  }
+
+  .qblock ol {
+    padding-left: 20px;
+    color: var(--text);
+    font-size: 0.93rem;
+    line-height: 1.8;
+  }
+
+  .qblock ol li { margin-bottom: 8px; }
+  .qblock p { font-size: 0.9rem; color: var(--muted); line-height: 1.75; }
+
+  /* TABLE */
+  .dtable {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 22px;
+    font-size: 0.86rem;
+  }
+
+  .dtable th {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+  }
+
+  .dtable td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    vertical-align: top;
+    line-height: 1.65;
+  }
+
+  .dtable tr:nth-child(even) td { background: var(--surface); }
+  .dtable td strong { color: var(--text); font-weight: 600; }
+  .dtable td code { font-size: 0.8em; }
+
+  /* ANATOMY STRIP */
+  .anatomy {
+    display: flex;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 16px 0 22px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .an-part {
+    flex: 1;
+    padding: 14px 12px;
+    text-align: center;
+    border-right: 1px solid var(--border);
+  }
+
+  .an-part:last-child { border-right: none; }
+
+  .an-code { font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
+  .an-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--light);
+  }
+
+  .an-part.a { background: #eff6ff; }
+  .an-part.b { background: #f0fdf4; }
+  .an-part.c { background: #f7f7f7; }
+  .an-part.d { background: #fff7ed; }
+  .an-part.e { background: #fefce8; }
+
+  /* TWO COL */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin: 16px 0;
+  }
+
+  .two-col.w61 { grid-template-columns: 1.6fr 1fr; }
+  .two-col.w16 { grid-template-columns: 1fr 1.6fr; }
+
+  .col-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+
+  .col-card h4 {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .col-card p, .col-card li {
+    font-size: 0.86rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .col-card ul { padding-left: 18px; }
+  .col-card ul li { margin-bottom: 5px; }
+  .col-card code { font-size: 0.78em; }
+
+  /* DIAGRAM IMAGE */
+  .diagram-block {
+    margin: 18px 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+
+  .diagram-block img {
+    width: 100%;
+    display: block;
+    max-height: 360px;
+    object-fit: contain;
+    background: white;
+    padding: 10px;
+  }
+
+  .diagram-caption {
+    padding: 9px 16px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    font-style: italic;
+    text-align: center;
+  }
+
+  /* TAG GRID */
+  .tag-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 14px 0;
+  }
+
+  .tag-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+
+  .tag-card .tc-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+
+  .tag-card .tc-desc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .tag-card .tc-note {
+    font-size: 0.72rem;
+    color: var(--orange);
+    margin-top: 5px;
+    font-style: italic;
+  }
+
+  /* OUTPUT PREVIEW BOX */
+  .output-preview {
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin: 10px 0 22px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    position: relative;
+  }
+
+  .output-preview::before {
+    content: 'BROWSER OUTPUT';
+    position: absolute;
+    top: -11px;
+    left: 16px;
+    background: white;
+    padding: 0 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+
+  /* HOMEWORK */
+  .hw-section {
+    padding: 52px 48px 32px;
+    background: var(--surface);
+    border-top: 3px solid #0f172a;
+  }
+
+  .hw-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .hw-subtitle {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  .hw-part {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 26px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .hw-q {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 16px 20px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    transition: border-color 0.15s;
+  }
+
+  .hw-q:hover { border-color: var(--accent); }
+
+  .hw-num {
+    min-width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: var(--accent);
+    color: white;
+    font-weight: 700;
+    font-size: 0.8rem;
+    font-family: 'JetBrains Mono', monospace;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .hw-num.g { background: var(--green); }
+  .hw-num.o { background: var(--orange); }
+  .hw-num.s { background: var(--yellow); color: white; }
+
+  .hw-q-text { font-size: 0.92rem; color: var(--text); line-height: 1.7; }
+  .hw-q-hint { font-size: 0.78rem; color: var(--muted); margin-top: 5px; font-style: italic; }
+  .hw-q-hint code { font-style: normal; }
+
+  /* FOOTER */
+  .footer-bar {
+    background: #0f172a;
+    color: #64748b;
+    padding: 18px 48px;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    margin-top: 40px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* STEP LIST */
+  .steps {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 14px 0;
+  }
+
+  .steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.93rem;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  .snum {
+    width: 24px;
+    height: 24px;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* SECTION DIVIDER */
+  .sdiv {
+    padding: 0 48px;
+    margin: 4px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .sdiv::before, .sdiv::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .sdiv span {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--light);
+    white-space: nowrap;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 680px) {
+    .hero, .section, .hw-section { padding: 32px 24px 20px; }
+    .toc-block { margin: 0 24px; }
+    .top-bar, .footer-bar { padding: 10px 24px; }
+    .two-col, .toc-grid, .tag-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <span>PROAZURE SOFTWARE SOLUTIONS &nbsp;·&nbsp; WEB DEV INTERNSHIP 2026</span>
+  <span class="day-badge">DAY 02 / 60</span>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Week 1 — HTML Fundamentals + GitHub</div>
+  <div class="hero-title">HTML Tags &amp; Structure</div>
+  <p class="hero-desc">
+    A complete 2-hour deep dive into HTML headings, all text formatting tags, anchor links with every attribute, images in full detail, block vs inline elements, and HTML attributes. We build a full Personal Profile Page together by the end.
+  </p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">📅 <strong>02 June 2026</strong></div>
+    <div class="hero-meta-item">⏱ <strong>2 Hours</strong></div>
+    <div class="hero-meta-item">👨‍🏫 <strong>Sai Randive</strong></div>
+    <div class="hero-meta-item">📖 <strong>Ref: TutorialsPoint HTML PDF — Ch 1–6</strong></div>
+  </div>
+</div>
+
+<!-- TOC -->
+<div class="toc-block">
+  <h2>Table of Contents — Today's Lecture</h2>
+  <div class="toc-grid">
+    <div class="toc-item"><div class="toc-num">§0</div><div><div class="toc-label">🔥 Industry Trend Spotlight</div><div class="toc-sub">Most used HTML elements in production — 5 min</div></div></div>
+    <div class="toc-item"><div class="toc-num">§1</div><div><div class="toc-label">🔁 Quick Recap — Day 1</div><div class="toc-sub">Boilerplate, tags seen so far</div></div></div>
+    <div class="toc-item"><div class="toc-num">§2</div><div><div class="toc-label">📐 HTML Tags vs Elements vs Attributes</div><div class="toc-sub">The correct terminology explained</div></div></div>
+    <div class="toc-item"><div class="toc-num">§3</div><div><div class="toc-label">🔤 Headings h1 to h6</div><div class="toc-sub">Full deep dive, SEO, common mistakes</div></div></div>
+    <div class="toc-item"><div class="toc-num">§4</div><div><div class="toc-label">¶ Paragraphs, &lt;br&gt;, &lt;hr&gt;, &lt;pre&gt;</div><div class="toc-sub">Text flow, whitespace rules, nonbreaking space</div></div></div>
+    <div class="toc-item"><div class="toc-num">§5</div><div><div class="toc-label">✏️ All Text Formatting Tags</div><div class="toc-sub">b, i, u, strong, em, del, mark, sub, sup + more</div></div></div>
+    <div class="toc-item"><div class="toc-num">§6</div><div><div class="toc-label">🔗 Anchor Tags — Full Detail</div><div class="toc-sub">All 7 types, every attribute, security rule</div></div></div>
+    <div class="toc-item"><div class="toc-num">§7</div><div><div class="toc-label">🖼️ Images — Full Detail</div><div class="toc-sub">src, alt, width, height, loading, clickable images</div></div></div>
+    <div class="toc-item"><div class="toc-num">§8</div><div><div class="toc-label">📦 Block vs Inline Elements</div><div class="toc-sub">div, span — the building blocks</div></div></div>
+    <div class="toc-item"><div class="toc-num">§9</div><div><div class="toc-label">💻 Live Coding — Profile Page</div><div class="toc-sub">Build it together, line by line</div></div></div>
+    <div class="toc-item"><div class="toc-num">§10</div><div><div class="toc-label">⚡ Recap + Day 3 Preview</div><div class="toc-sub">Everything in 60 seconds</div></div></div>
+    <div class="toc-item"><div class="toc-num">§11</div><div><div class="toc-label">📝 Homework & Practice</div><div class="toc-sub">8 questions for tonight</div></div></div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════
+     §0 — TREND SPOTLIGHT
+══════════════════════════════════ -->
+<div class="section" id="s0">
+  <div class="section-label">§ 0 &nbsp;·&nbsp; 5-Minute Spotlight — Open with this</div>
+  <div class="section-title">🔥 Industry Trend: Most Used HTML Tags in 2026</div>
+
+  <p class="body">According to the <strong>HTTP Archive Web Almanac</strong>, which crawls over 8 million real websites every month, here is what actual production websites use most. These are not textbook tags — these are the exact tags powering Flipkart, Swiggy, LinkedIn, and YouTube right now.</p>
+
+  <table class="dtable">
+    <tr><th>Rank</th><th>HTML Tag</th><th>% of Pages</th><th>Real-World Use</th></tr>
+    <tr><td><strong>#1</strong></td><td><code>&lt;div&gt;</code></td><td>99.9%</td><td>Every layout container — navbars, cards, sections, footers</td></tr>
+    <tr><td><strong>#2</strong></td><td><code>&lt;a&gt;</code></td><td>99.8%</td><td>Every nav link, button, card, logo</td></tr>
+    <tr><td><strong>#3</strong></td><td><code>&lt;img&gt;</code></td><td>99.5%</td><td>Product images, logos, banners, avatars</td></tr>
+    <tr><td><strong>#4</strong></td><td><code>&lt;h1&gt;–&lt;h6&gt;</code></td><td>98.7%</td><td>Page title, section headers, article subheadings</td></tr>
+    <tr><td><strong>#5</strong></td><td><code>&lt;p&gt;</code></td><td>97.4%</td><td>Every body paragraph, description, caption</td></tr>
+    <tr><td><strong>#6</strong></td><td><code>&lt;span&gt;</code></td><td>96.8%</td><td>Inline text styling, badges, price tags</td></tr>
+    <tr><td><strong>#7</strong></td><td><code>&lt;strong&gt;</code></td><td>91.2%</td><td>Product names, important info, CTAs</td></tr>
+  </table>
+
+  <div class="box trend">
+    <div class="box-icon">💡</div>
+    <div class="box-body">
+      <div class="box-title">The Takeaway</div>
+      <div class="box-text">Today you learn <code>&lt;h1&gt;–&lt;h6&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;div&gt;</code>, and <code>&lt;span&gt;</code>. That covers 6 of the top 7 most used HTML tags on the entire internet. This is Day 2 and you're already learning what real websites are built with.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     §1 — RECAP
+══════════════════════════════════ -->
+<div class="section" id="s1">
+  <div class="section-label">§ 1 &nbsp;·&nbsp; Recap — Day 1</div>
+  <div class="section-title">Quick Recap — What We Know So Far</div>
+
+  <div class="qblock">
+    <div class="qblock-header"><span class="qblock-badge">🧠 Answer Without Looking</span><span class="qblock-time">30 seconds each</span></div>
+    <ol>
+      <li>What does the very first line of every HTML file say?</li>
+      <li>Name the 4 mandatory tags every HTML file must have.</li>
+      <li>What is the difference between <code>&lt;head&gt;</code> and <code>&lt;body&gt;</code>?</li>
+      <li>What tag do you use for bold text that carries semantic meaning?</li>
+      <li>You saved your HTML file. How do you view it with Live Server?</li>
+    </ol>
+  </div>
+
+  <div class="box tip">
+    <div class="box-icon">✅</div>
+    <div class="box-body">
+      <div class="box-title">Answers</div>
+      <div class="box-text">
+        1) <code>&lt;!DOCTYPE html&gt;</code> — not a tag, a declaration. Tells browser this is HTML5.<br>
+        2) <code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;body&gt;</code>.<br>
+        3) <code>&lt;head&gt;</code> = invisible metadata (title, charset). <code>&lt;body&gt;</code> = all visible content.<br>
+        4) <code>&lt;strong&gt;</code> — not <code>&lt;b&gt;</code>. Strong carries semantic importance.<br>
+        5) Right-click <code>index.html</code> in VS Code Explorer → Open with Live Server. Never double-click.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     §2 — TAGS vs ELEMENTS vs ATTRIBUTES
+══════════════════════════════════ -->
+<div class="section" id="s2">
+  <div class="section-label">§ 2 &nbsp;·&nbsp; Core Terminology</div>
+  <div class="section-title">Tag vs Element vs Attribute — Know the Difference</div>
+
+  <p class="body">These three words are often used interchangeably but they mean different things. In an interview or on a team, using the right word shows you really understand HTML. Let's define each one precisely.</p>
+
+  <div class="sub-title">2.1 — HTML Tag</div>
+  <p class="body">A tag is the keyword wrapped in angle brackets. It is the markup instruction — the syntax. Tags come in two forms: opening tags and closing tags.</p>
+
+  <pre><span class="label">HTML — Tags</span>
+<span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>   <span class="c-cm">← this is an OPENING TAG</span>
+<span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>  <span class="c-cm">← this is a CLOSING TAG (note the forward slash)</span>
+<span class="c-pt">&lt;</span><span class="c-tg">br</span><span class="c-pt">&gt;</span>  <span class="c-cm">← this is a SELF-CLOSING TAG (no closing tag needed)</span></pre>
+
+  <div class="sub-title">2.2 — HTML Element</div>
+  <p class="body">An element is the complete unit: opening tag + content + closing tag together. The element is what actually appears on the page.</p>
+
+  <pre><span class="label">HTML — Elements</span>
+<span class="c-cm">&lt;!-- This ENTIRE thing is a paragraph ELEMENT: --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span><span class="c-tx">This is the content of the element.</span><span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+
+<span class="c-cm">&lt;!-- Elements can be nested inside other elements: --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span><span class="c-tx">This is </span><span class="c-pt">&lt;</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx">bold text</span><span class="c-pt">&lt;/</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx"> inside a paragraph.</span><span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+
+<span class="c-cm">&lt;!-- Void elements have no closing tag and no content: --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">br</span><span class="c-pt">&gt;</span>    <span class="c-cm">← void element</span>
+<span class="c-pt">&lt;</span><span class="c-tg">hr</span><span class="c-pt">&gt;</span>    <span class="c-cm">← void element</span>
+<span class="c-pt">&lt;</span><span class="c-tg">img</span><span class="c-pt">&gt;</span>   <span class="c-cm">← void element (but needs src and alt attributes)</span></pre>
+
+  <div class="sub-title">2.3 — HTML Attribute</div>
+  <p class="body">An attribute provides extra information about an element. It always goes inside the opening tag and always follows the pattern: <code>name="value"</code>. Attributes modify or configure the element's behaviour.</p>
+
+  <div class="anatomy">
+    <div class="an-part a"><div class="an-code" style="color:var(--accent);">&lt;a</div><div class="an-label">Opening Tag</div></div>
+    <div class="an-part b"><div class="an-code" style="color:var(--green);">href</div><div class="an-label">Attribute Name</div></div>
+    <div class="an-part c"><div class="an-code" style="color:#888;">=</div><div class="an-label">Equals Sign</div></div>
+    <div class="an-part d"><div class="an-code" style="color:var(--orange);">"https://..."</div><div class="an-label">Attribute Value</div></div>
+    <div class="an-part e"><div class="an-code" style="color:#333;">target="_blank"</div><div class="an-label">Second Attribute</div></div>
+    <div class="an-part c"><div class="an-code" style="color:var(--accent);">&gt;</div><div class="an-label">Tag Closes</div></div>
+  </div>
+
+  <div class="sub-title">2.4 — The Four Core Attributes (Work on Almost Every Tag)</div>
+  <p class="body">According to the TutorialsPoint HTML reference, these four attributes can be added to nearly any HTML element:</p>
+
+  <table class="dtable">
+    <tr><th>Attribute</th><th>What It Does</th><th>Example</th></tr>
+    <tr><td><code>id</code></td><td><strong>Unique identifier.</strong> No two elements can have the same id on one page. Used for anchor links and JavaScript targeting.</td><td><code>&lt;h2 id="about"&gt;</code></td></tr>
+    <tr><td><code>class</code></td><td><strong>Grouping identifier.</strong> Multiple elements can share a class. Used heavily with CSS for styling.</td><td><code>&lt;p class="intro"&gt;</code></td></tr>
+    <tr><td><code>title</code></td><td><strong>Tooltip text.</strong> Shown when the user hovers their cursor over the element.</td><td><code>&lt;a title="Go home"&gt;</code></td></tr>
+    <tr><td><code>style</code></td><td><strong>Inline CSS.</strong> Applies CSS directly on the element. Avoid in production — use a CSS file instead.</td><td><code>&lt;p style="color:red"&gt;</code></td></tr>
+  </table>
+
+  <div class="box warn">
+    <div class="box-icon">⚠️</div>
+    <div class="box-body">
+      <div class="box-title">Important Rule</div>
+      <div class="box-text">Attribute names and values are <strong>case-insensitive</strong> in HTML, but W3C recommends always writing them in <strong>lowercase</strong>. Always put attribute values inside double quotes. Never: <code>href=https://example.com</code>. Always: <code>href="https://example.com"</code>.</div>
+    </div>
+  </div>
+
+  <div class="qblock">
+    <div class="qblock-header"><span class="qblock-badge">🤔 Quick Check</span><span class="qblock-time">30 seconds — answer before continuing</span></div>
+    <p>In this code: <code>&lt;img src="photo.jpg" alt="My photo" width="200"&gt;</code><br>
+    — How many <em>attributes</em> are there? What are their names? What are their values? Is this a void element or a regular element and how can you tell?</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     §3 — HEADINGS
+══════════════════════════════════ -->
+<div class="section" id="s3">
+  <div class="section-label">§ 3 &nbsp;·&nbsp; HTML Headings</div>
+  <div class="section-title">Headings h1 to h6 — Complete Deep Dive</div>
+
+  <p class="body">HTML gives us six levels of headings using tags <code>&lt;h1&gt;</code> through <code>&lt;h6&gt;</code>. <code>&lt;h1&gt;</code> is the most important (largest) and <code>&lt;h6&gt;</code> is the least important (smallest). The browser automatically adds a line of white space before and after every heading.</p>
+
+  <div class="diagram-block">
+    <img src="https://static.semrush.com/blog/uploads/media/96/34/9634e16f37b925ca2fc11f279e3fb316/heading-tags.png" alt="HTML h1 to h6 headings visual size comparison">
+    <div class="diagram-caption">Fig 3.1 — The six heading levels rendered in a browser. Each level decreases in font weight and visual prominence.</div>
+  </div>
+
+  <div class="sub-title">3.1 — The Syntax</div>
+
+  <pre><span class="label">HTML — Type this in VS Code and watch it live</span>
+<span class="c-kw">&lt;!DOCTYPE html&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">html</span> <span class="c-at">lang</span><span class="c-pt">="</span><span class="c-vl">en</span><span class="c-pt">"&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">head</span><span class="c-pt">&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">meta</span> <span class="c-at">charset</span><span class="c-pt">="</span><span class="c-vl">UTF-8</span><span class="c-pt">"&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">title</span><span class="c-pt">&gt;</span><span class="c-tx">Heading Example</span><span class="c-pt">&lt;/</span><span class="c-tg">title</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;/</span><span class="c-tg">head</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">body</span><span class="c-pt">&gt;</span>
+
+    <span class="c-pt">&lt;</span><span class="c-tg">h1</span><span class="c-pt">&gt;</span><span class="c-tx">This is Heading 1 — Main Page Title</span><span class="c-pt">&lt;/</span><span class="c-tg">h1</span><span class="c-pt">&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">h2</span><span class="c-pt">&gt;</span><span class="c-tx">This is Heading 2 — Major Section</span><span class="c-pt">&lt;/</span><span class="c-tg">h2</span><span class="c-pt">&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">h3</span><span class="c-pt">&gt;</span><span class="c-tx">This is Heading 3 — Sub-Section</span><span class="c-pt">&lt;/</span><span class="c-tg">h3</span><span class="c-pt">&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">h4</span><span class="c-pt">&gt;</span><span class="c-tx">This is Heading 4</span><span class="c-pt">&lt;/</span><span class="c-tg">h4</span><span class="c-pt">&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">h5</span><span class="c-pt">&gt;</span><span class="c-tx">This is Heading 5 — Rarely Needed</span><span class="c-pt">&lt;/</span><span class="c-tg">h5</span><span class="c-pt">&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">h6</span><span class="c-pt">&gt;</span><span class="c-tx">This is Heading 6 — Almost Never Used</span><span class="c-pt">&lt;/</span><span class="c-tg">h6</span><span class="c-pt">&gt;</span>
+
+<span class="c-pt">&lt;/</span><span class="c-tg">body</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;/</span><span class="c-tg">html</span><span class="c-pt">&gt;</span></pre>
+
+  <div class="sub-title">3.2 — Heading Reference Table</div>
+  <table class="dtable">
+    <tr><th>Tag</th><th>Role</th><th>How Many Per Page</th><th>Real-World Example</th></tr>
+    <tr><td><code>&lt;h1&gt;</code></td><td>Main page title — most important</td><td><strong>Exactly ONE</strong></td><td>"iPhone 16 Pro — Apple India"</td></tr>
+    <tr><td><code>&lt;h2&gt;</code></td><td>Major section headings</td><td>As many as needed</td><td>"Features", "Technical Specs", "Buy"</td></tr>
+    <tr><td><code>&lt;h3&gt;</code></td><td>Subsections within an h2</td><td>As many as needed</td><td>"Camera System", "Battery"</td></tr>
+    <tr><td><code>&lt;h4&gt;</code></td><td>Deeper nesting — rare</td><td>Sparingly</td><td>Footnotes, nested categories</td></tr>
+    <tr><td><code>&lt;h5&gt;</code>, <code>&lt;h6&gt;</code></td><td>Rarely used in practice</td><td>Almost never</td><td>Legal footnotes, fine print titles</td></tr>
+  </table>
+
+  <div class="sub-title">3.3 — Why Heading Order Matters: SEO</div>
+  <p class="body">When Google's crawler reads your webpage, it uses headings to understand what your page is about — exactly like a table of contents in a book. Your <code>&lt;h1&gt;</code> tells Google: "This is the main topic." Your <code>&lt;h2&gt;</code>s tell it: "These are the key subtopics." This structure directly affects your position in search results.</p>
+  <p class="body">Headings also matter for <strong>screen readers</strong> used by visually impaired users. Screen readers announce heading levels so users can jump between sections. If your headings are in the wrong order, the page becomes unnavigable for those users.</p>
+
+  <div class="sub-title">3.4 — Using id on Headings (Anchor Navigation)</div>
+  <p class="body">Adding an <code>id</code> attribute to a heading allows you to link directly to that section from anywhere on the page — this is how single-page navigation works.</p>
+
+  <pre><span class="label">HTML — Navigation with id-based anchor links</span>
+<span class="c-cm">&lt;!-- Navigation at the top of the page --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">a</span> <span class="c-at">href</span><span class="c-pt">="</span><span class="c-vl">#about</span><span class="c-pt">"&gt;</span><span class="c-tx">About</span><span class="c-pt">&lt;/</span><span class="c-tg">a</span><span class="c-pt">&gt;</span>
+    <span class="c-tx"> | </span>
+    <span class="c-pt">&lt;</span><span class="c-tg">a</span> <span class="c-at">href</span><span class="c-pt">="</span><span class="c-vl">#skills</span><span class="c-pt">"&gt;</span><span class="c-tx">Skills</span><span class="c-pt">&lt;/</span><span class="c-tg">a</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+
+<span class="c-cm">&lt;!-- The target sections — id must match href value --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">h2</span> <span class="c-at">id</span><span class="c-pt">="</span><span class="c-vl">about</span><span class="c-pt">"&gt;</span><span class="c-tx">About Me</span><span class="c-pt">&lt;/</span><span class="c-tg">h2</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span><span class="c-tx">Content about me...</span><span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+
+<span class="c-pt">&lt;</span><span class="c-tg">h2</span> <span class="c-at">id</span><span class="c-pt">="</span><span class="c-vl">skills</span><span class="c-pt">"&gt;</span><span class="c-tx">My Skills</span><span class="c-pt">&lt;/</span><span class="c-tg">h2</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span><span class="c-tx">My skills list...</span><span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+
+<span class="c-cm">&lt;!-- ⚠ href="#about" and id="about" — MUST match exactly --&gt;</span></pre>
+
+  <div class="box wrong">
+    <div class="box-icon">❌</div>
+    <div class="box-body">
+      <div class="box-title">Three Heading Mistakes to Never Make</div>
+      <div class="box-text">
+        <strong>Mistake 1:</strong> Using more than one <code>&lt;h1&gt;</code> per page. This confuses search engines about what your page is actually about.<br>
+        <strong>Mistake 2:</strong> Skipping levels — jumping from <code>&lt;h1&gt;</code> directly to <code>&lt;h4&gt;</code>. Always go in order.<br>
+        <strong>Mistake 3:</strong> Using headings just to make text appear bigger. Use CSS for visual size. Use headings only for structure.
+      </div>
+    </div>
+  </div>
+
+  <div class="qblock">
+    <div class="qblock-header"><span class="qblock-badge">🤔 Think & Inspect</span><span class="qblock-time">3 minutes — F12 on any site</span></div>
+    <p>Open <strong>flipkart.com</strong> or <strong>amazon.in</strong>. Press <strong>F12 → Elements tab</strong>. Find the <code>&lt;h1&gt;</code> on that page. What does it say? Can you find the <code>&lt;h2&gt;</code>s? Are there multiple <code>&lt;h1&gt;</code>s? What happens to SEO if there are?</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     §4 — PARAGRAPHS, BR, HR, PRE
+══════════════════════════════════ -->
+<div class="section" id="s4">
+  <div class="section-label">§ 4 &nbsp;·&nbsp; Paragraphs & Text Flow</div>
+  <div class="section-title">Paragraphs, Line Breaks, Horizontal Rules &amp; Preformatted Text</div>
+
+  <div class="sub-title">4.1 — The &lt;p&gt; Tag — Paragraphs</div>
+  <p class="body">The <code>&lt;p&gt;</code> tag structures text into readable paragraphs. Each paragraph automatically gets space above and below it — this is the browser's default margin, not extra line breaks you typed.</p>
+
+  <pre><span class="label">HTML — Paragraph basic usage</span>
+<span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span><span class="c-tx">Here is a first paragraph of text.</span><span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span><span class="c-tx">Here is a second paragraph of text.</span><span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span><span class="c-tx">Here is a third paragraph of text.</span><span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span></pre>
+
+  <div class="output-preview">
+    <p style="margin-bottom:12px;">Here is a first paragraph of text.</p>
+    <p style="margin-bottom:12px;">Here is a second paragraph of text.</p>
+    <p>Here is a third paragraph of text.</p>
+  </div>
+
+  <div class="sub-title">4.2 — HTML Collapses Whitespace — Important Rule!</div>
+  <p class="body">This surprises every beginner. In HTML, no matter how many spaces or blank lines you type, the browser treats them all as a single space. The only way to add visual spacing is with CSS (next week) or the special <code>&amp;nbsp;</code> entity.</p>
+
+  <pre><span class="label">HTML — Whitespace collapse demo</span>
+<span class="c-cm">&lt;!-- You type lots of spaces: --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span><span class="c-tx">This    has    lots    of    spaces    between    words.</span><span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+
+<span class="c-cm">&lt;!-- The browser renders it as if you typed: --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span><span class="c-tx">This has lots of spaces between words.</span><span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+
+<span class="c-cm">&lt;!-- To force a non-breaking space use &amp;nbsp; --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span><span class="c-tx">ProAzure&amp;nbsp;Software&amp;nbsp;Solutions</span><span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+<span class="c-cm">&lt;!-- Now the browser won't break these words to a new line --&gt;</span></pre>
+
+  <div class="sub-title">4.3 — The &lt;br&gt; Tag — Line Break</div>
+  <p class="body">The <code>&lt;br&gt;</code> tag forces a line break — the following content starts on the next line but stays inside the same paragraph. It is a <strong>void element</strong> — no closing tag, no content.</p>
+
+  <pre><span class="label">HTML — Line break example (from TutorialsPoint PDF)</span>
+<span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+    <span class="c-tx">Hello</span><span class="c-pt">&lt;</span><span class="c-tg">br</span><span class="c-pt">&gt;</span>
+    <span class="c-tx">You delivered your assignment on time.</span><span class="c-pt">&lt;</span><span class="c-tg">br</span><span class="c-pt">&gt;</span>
+    <span class="c-tx">Thanks</span><span class="c-pt">&lt;</span><span class="c-tg">br</span><span class="c-pt">&gt;</span>
+    <span class="c-tx">Sai Randive</span>
+<span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span></pre>
+
+  <div class="output-preview">
+    Hello<br>
+    You delivered your assignment on time.<br>
+    Thanks<br>
+    Sai Randive
+  </div>
+
+  <div class="box warn">
+    <div class="box-icon">⚠️</div>
+    <div class="box-body">
+      <div class="box-title">Don't Use &lt;br&gt; for Spacing</div>
+      <div class="box-text">A very common mistake is writing <code>&lt;br&gt;&lt;br&gt;&lt;br&gt;</code> to add space between sections. That is wrong. Use <code>&lt;br&gt;</code> only when you genuinely need a line break inside text — like a postal address or a poem. For spacing between sections, use CSS <code>margin</code> (Week 2).</div>
+    </div>
+  </div>
+
+  <div class="sub-title">4.4 — The &lt;hr&gt; Tag — Horizontal Rule</div>
+  <p class="body">The <code>&lt;hr&gt;</code> tag draws a horizontal line across the page. It is used to visually separate sections of a document. Also a void element — no closing tag.</p>
+
+  <pre><span class="label">HTML — Horizontal rule</span>
+<span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span><span class="c-tx">This is paragraph one — above the line.</span><span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+
+<span class="c-pt">&lt;</span><span class="c-tg">hr</span><span class="c-pt">&gt;</span>   <span class="c-cm">&lt;!-- draws a dividing line --&gt;</span>
+
+<span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span><span class="c-tx">This is paragraph two — below the line.</span><span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span></pre>
+
+  <div class="sub-title">4.5 — The &lt;pre&gt; Tag — Preserve Formatting</div>
+  <p class="body">The <code>&lt;pre&gt;</code> (preformatted) tag is special — it preserves every space, tab, and line break exactly as you typed it. Text inside <code>&lt;pre&gt;</code> also uses a monospace font (like code). This is useful for displaying code snippets, ASCII art, or any text where spacing is significant.</p>
+
+  <pre><span class="label">HTML — pre tag example (from TutorialsPoint PDF)</span>
+<span class="c-pt">&lt;</span><span class="c-tg">pre</span><span class="c-pt">&gt;</span>
+<span class="c-tx">function testFunction( strText ){</span>
+<span class="c-tx">    alert(strText)</span>
+<span class="c-tx">}</span>
+<span class="c-pt">&lt;/</span><span class="c-tg">pre</span><span class="c-pt">&gt;</span></pre>
+
+  <div class="output-preview">
+    <pre style="background:#f5f5f5; padding:12px; border-radius:4px; font-size:0.88rem;">function testFunction( strText ){
+    alert(strText)
+}</pre>
+  </div>
+
+  <div class="box info">
+    <div class="box-icon">📌</div>
+    <div class="box-body">
+      <div class="box-title">Void Element Summary</div>
+      <div class="box-text">Void elements have no closing tag and no content between tags. The three you know so far: <code>&lt;br&gt;</code> (line break) · <code>&lt;hr&gt;</code> (horizontal rule) · <code>&lt;img&gt;</code> (image). You'll meet others: <code>&lt;meta&gt;</code>, <code>&lt;link&gt;</code>, <code>&lt;input&gt;</code>.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     §5 — TEXT FORMATTING TAGS
+══════════════════════════════════ -->
+<div class="section" id="s5">
+  <div class="section-label">§ 5 &nbsp;·&nbsp; Text Formatting</div>
+  <div class="section-title">All HTML Text Formatting Tags — Complete Reference</div>
+
+  <p class="body">HTML has a rich set of text formatting tags. Some are purely visual. Others carry <strong>semantic meaning</strong> — they tell browsers and search engines something meaningful about the content. We always prefer semantic tags over visual ones.</p>
+
+  <div class="sub-title">5.1 — Bold and Italic: The Semantic Way</div>
+
+  <pre><span class="label">HTML — Semantic bold and italic</span>
+<span class="c-cm">&lt;!-- SEMANTIC: carries meaning —  use these --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span><span class="c-tx">This word is </span><span class="c-pt">&lt;</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx">very important</span><span class="c-pt">&lt;/</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx">.</span><span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span><span class="c-tx">The book title is </span><span class="c-pt">&lt;</span><span class="c-tg">em</span><span class="c-pt">&gt;</span><span class="c-tx">The Alchemist</span><span class="c-pt">&lt;/</span><span class="c-tg">em</span><span class="c-pt">&gt;</span><span class="c-tx">.</span><span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+
+<span class="c-cm">&lt;!-- PRESENTATIONAL: just visual — avoid these --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span><span class="c-tx">This is </span><span class="c-pt">&lt;</span><span class="c-tg">b</span><span class="c-pt">&gt;</span><span class="c-tx">bold</span><span class="c-pt">&lt;/</span><span class="c-tg">b</span><span class="c-pt">&gt;</span><span class="c-tx"> but carries no meaning to Google.</span><span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span><span class="c-tx">This is </span><span class="c-pt">&lt;</span><span class="c-tg">i</span><span class="c-pt">&gt;</span><span class="c-tx">italic</span><span class="c-pt">&lt;/</span><span class="c-tg">i</span><span class="c-pt">&gt;</span><span class="c-tx"> but carries no meaning to a screen reader.</span><span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span></pre>
+
+  <div class="sub-title">5.2 — Complete Formatting Tags Reference</div>
+
+  <table class="dtable">
+    <tr><th>Tag</th><th>Visual Result</th><th>Meaning / Best Use</th><th>Real Example</th></tr>
+    <tr><td><code>&lt;strong&gt;</code></td><td><strong>Bold</strong></td><td>Important content. SEO signal. Prefer over <code>&lt;b&gt;</code>.</td><td>Product name: <strong>iPhone 16 Pro</strong></td></tr>
+    <tr><td><code>&lt;em&gt;</code></td><td><em>Italic</em></td><td>Stressed emphasis. Screen readers change tone. Prefer over <code>&lt;i&gt;</code>.</td><td>Book titles, technical terms</td></tr>
+    <tr><td><code>&lt;b&gt;</code></td><td><b>Bold</b></td><td>Visual only — no semantic meaning. Avoid in modern HTML.</td><td>Legacy code</td></tr>
+    <tr><td><code>&lt;i&gt;</code></td><td><i>Italic</i></td><td>Visual only — no meaning. Avoid.</td><td>Legacy code</td></tr>
+    <tr><td><code>&lt;u&gt;</code></td><td><u>Underline</u></td><td>Underline. Use carefully — looks like links. Can confuse users.</td><td>Proper nouns, annotations</td></tr>
+    <tr><td><code>&lt;mark&gt;</code></td><td><mark>Highlighted</mark></td><td>Yellow highlight — like a marker pen. Highlights search results.</td><td>Search result keywords</td></tr>
+    <tr><td><code>&lt;del&gt;</code></td><td><del>Strikethrough</del></td><td>Deleted/old content. Shown crossed out.</td><td>Sale: <del>₹2999</del> <strong>₹1499</strong></td></tr>
+    <tr><td><code>&lt;ins&gt;</code></td><td><ins>Inserted</ins></td><td>Newly inserted content. Shows with underline by default.</td><td>Document changes, diff views</td></tr>
+    <tr><td><code>&lt;small&gt;</code></td><td><small>Smaller text</small></td><td>One size smaller. For captions, copyright, fine print.</td><td>© 2026 ProAzure</td></tr>
+    <tr><td><code>&lt;sup&gt;</code></td><td>x<sup>2</sup></td><td>Superscript — above baseline. Exponents, ordinals.</td><td>E=mc<sup>2</sup>, 1<sup>st</sup></td></tr>
+    <tr><td><code>&lt;sub&gt;</code></td><td>H<sub>2</sub>O</td><td>Subscript — below baseline. Chemical formulas.</td><td>H<sub>2</sub>O, CO<sub>2</sub></td></tr>
+    <tr><td><code>&lt;abbr&gt;</code></td><td><abbr title="HyperText Markup Language">HTML</abbr></td><td>Abbreviation. Tooltip shows full form on hover.</td><td><abbr title="MERN Stack">MERN</abbr></td></tr>
+    <tr><td><code>&lt;blockquote&gt;</code></td><td>Indented block</td><td>Long quoted passage from another source.</td><td>Quoting a paragraph from a report</td></tr>
+    <tr><td><code>&lt;q&gt;</code></td><td>"Inline quote"</td><td>Short inline quotation — browser adds quotation marks.</td><td>He said <q>hello</q>.</td></tr>
+    <tr><td><code>&lt;cite&gt;</code></td><td><cite>Italic citation</cite></td><td>Title of a creative work — book, film, website.</td><td>From <cite>W3 Standard for HTML</cite></td></tr>
+    <tr><td><code>&lt;code&gt;</code></td><td><code>Monospace</code></td><td>Inline code. Monospace font. For code snippets.</td><td>Use the <code>alert()</code> function</td></tr>
+  </table>
+
+  <div class="sub-title">5.3 — Live Coding: All Formatting Tags Together</div>
+
+  <pre><span class="label">HTML — Type this in your editor and see the results</span>
+<span class="c-kw">&lt;!DOCTYPE html&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">html</span> <span class="c-at">lang</span><span class="c-pt">="</span><span class="c-vl">en</span><span class="c-pt">"&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">head</span><span class="c-pt">&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">meta</span> <span class="c-at">charset</span><span class="c-pt">="</span><span class="c-vl">UTF-8</span><span class="c-pt">"&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">title</span><span class="c-pt">&gt;</span><span class="c-tx">Formatting Tags Demo</span><span class="c-pt">&lt;/</span><span class="c-tg">title</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;/</span><span class="c-tg">head</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">body</span><span class="c-pt">&gt;</span>
+
+    <span class="c-pt">&lt;</span><span class="c-tg">h1</span><span class="c-pt">&gt;</span><span class="c-tx">HTML Formatting Tags Demo</span><span class="c-pt">&lt;/</span><span class="c-tg">h1</span><span class="c-pt">&gt;</span>
+
+    <span class="c-cm">&lt;!-- Bold and italic --&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span><span class="c-tx">This is </span><span class="c-pt">&lt;</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx">bold (strong)</span><span class="c-pt">&lt;/</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx"> and this is </span><span class="c-pt">&lt;</span><span class="c-tg">em</span><span class="c-pt">&gt;</span><span class="c-tx">italic (em)</span><span class="c-pt">&lt;/</span><span class="c-tg">em</span><span class="c-pt">&gt;</span><span class="c-tx">.</span><span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+
+    <span class="c-cm">&lt;!-- Underline --&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span><span class="c-tx">The word </span><span class="c-pt">&lt;</span><span class="c-tg">u</span><span class="c-pt">&gt;</span><span class="c-tx">underlined</span><span class="c-pt">&lt;/</span><span class="c-tg">u</span><span class="c-pt">&gt;</span><span class="c-tx"> has a line below it.</span><span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+
+    <span class="c-cm">&lt;!-- Highlight, del, ins --&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span><span class="c-tx">Price: </span><span class="c-pt">&lt;</span><span class="c-tg">del</span><span class="c-pt">&gt;</span><span class="c-tx">₹2999</span><span class="c-pt">&lt;/</span><span class="c-tg">del</span><span class="c-pt">&gt;</span><span class="c-tx"> </span><span class="c-pt">&lt;</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx">₹1499</span><span class="c-pt">&lt;/</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span><span class="c-tx">This keyword is </span><span class="c-pt">&lt;</span><span class="c-tg">mark</span><span class="c-pt">&gt;</span><span class="c-tx">highlighted</span><span class="c-pt">&lt;/</span><span class="c-tg">mark</span><span class="c-pt">&gt;</span><span class="c-tx"> in yellow.</span><span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+
+    <span class="c-cm">&lt;!-- Superscript and Subscript --&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span><span class="c-tx">Einstein: E = mc</span><span class="c-pt">&lt;</span><span class="c-tg">sup</span><span class="c-pt">&gt;</span><span class="c-tx">2</span><span class="c-pt">&lt;/</span><span class="c-tg">sup</span><span class="c-pt">&gt;</span><span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span><span class="c-tx">Water formula: H</span><span class="c-pt">&lt;</span><span class="c-tg">sub</span><span class="c-pt">&gt;</span><span class="c-tx">2</span><span class="c-pt">&lt;/</span><span class="c-tg">sub</span><span class="c-pt">&gt;</span><span class="c-tx">O</span><span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+
+    <span class="c-cm">&lt;!-- Abbreviation with tooltip --&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span><span class="c-tx">We are building a </span><span class="c-pt">&lt;</span><span class="c-tg">abbr</span> <span class="c-at">title</span><span class="c-pt">="</span><span class="c-vl">MongoDB Express React Node</span><span class="c-pt">"&gt;</span><span class="c-tx">MERN</span><span class="c-pt">&lt;/</span><span class="c-tg">abbr</span><span class="c-pt">&gt;</span><span class="c-tx"> app.</span><span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+    <span class="c-cm">&lt;!-- Hover over MERN in the browser — tooltip appears! --&gt;</span>
+
+    <span class="c-cm">&lt;!-- Blockquote --&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span><span class="c-tx">From the W3C documentation:</span><span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">blockquote</span><span class="c-pt">&gt;</span>
+        <span class="c-tx">HTML is the standard markup language for Web pages. With HTML you can create your own website.</span>
+    <span class="c-pt">&lt;/</span><span class="c-tg">blockquote</span><span class="c-pt">&gt;</span>
+
+    <span class="c-cm">&lt;!-- Inline code --&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span><span class="c-tx">Use the </span><span class="c-pt">&lt;</span><span class="c-tg">code</span><span class="c-pt">&gt;</span><span class="c-tx">console.log()</span><span class="c-pt">&lt;/</span><span class="c-tg">code</span><span class="c-pt">&gt;</span><span class="c-tx"> function to debug.</span><span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+
+    <span class="c-cm">&lt;!-- Small text --&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;&lt;</span><span class="c-tg">small</span><span class="c-pt">&gt;</span><span class="c-tx">© 2026 ProAzure Software Solutions Limited. All rights reserved.</span><span class="c-pt">&lt;/</span><span class="c-tg">small</span><span class="c-pt">&gt;&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+
+<span class="c-pt">&lt;/</span><span class="c-tg">body</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;/</span><span class="c-tg">html</span><span class="c-pt">&gt;</span></pre>
+
+  <div class="qblock">
+    <div class="qblock-header"><span class="qblock-badge">🤔 Think</span><span class="qblock-time">60 seconds</span></div>
+    <p>Open any e-commerce website — Flipkart, Amazon, Myntra. Find a product listing. Can you identify where they use <code>&lt;del&gt;</code> (for original price), <code>&lt;strong&gt;</code> (for product name), and <code>&lt;mark&gt;</code> or highlight? Press F12 and confirm by inspecting the actual HTML.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     §6 — ANCHOR TAGS
+══════════════════════════════════ -->
+<div class="section" id="s6">
+  <div class="section-label">§ 6 &nbsp;·&nbsp; Hyperlinks</div>
+  <div class="section-title">The &lt;a&gt; Anchor Tag — Complete Guide</div>
+
+  <p class="body">The anchor tag <code>&lt;a&gt;</code> is the tag that makes the internet a <em>web</em>. Without it, every webpage would be an isolated island. Every navigation menu, every button that takes you somewhere, every logo you click — that is an anchor tag. It appears on 99.8% of all websites.</p>
+
+  <div class="sub-title">6.1 — Basic Syntax</div>
+
+  <div class="anatomy">
+    <div class="an-part a"><div class="an-code" style="color:var(--accent);">&lt;a</div><div class="an-label">Opening Tag</div></div>
+    <div class="an-part b"><div class="an-code" style="color:var(--green);">href</div><div class="an-label">Attribute</div></div>
+    <div class="an-part c"><div class="an-code" style="color:#888;">=</div><div class="an-label">Equals</div></div>
+    <div class="an-part d"><div class="an-code" style="color:var(--orange);">"https://..."</div><div class="an-label">URL Value</div></div>
+    <div class="an-part e"><div class="an-code" style="color:#333;">Click Me</div><div class="an-label">Link Text</div></div>
+    <div class="an-part a"><div class="an-code" style="color:var(--accent);">&lt;/a&gt;</div><div class="an-label">Closing Tag</div></div>
+  </div>
+
+  <div class="sub-title">6.2 — All Anchor Attributes</div>
+
+  <table class="dtable">
+    <tr><th>Attribute</th><th>Value</th><th>What It Does</th></tr>
+    <tr><td><code>href</code></td><td>URL or path</td><td><strong>Required.</strong> The destination. Without href the anchor is just styled text with no function.</td></tr>
+    <tr><td><code>target</code></td><td><code>_blank</code> or <code>_self</code></td><td><code>_blank</code> = new tab. <code>_self</code> = same tab (default). Use <code>_blank</code> for external links.</td></tr>
+    <tr><td><code>rel</code></td><td><code>noopener noreferrer</code></td><td>Security. Always pair with <code>target="_blank"</code>. Prevents the new page from accessing the parent window.</td></tr>
+    <tr><td><code>title</code></td><td>Any text</td><td>Tooltip text on hover. Good for accessibility.</td></tr>
+    <tr><td><code>href="#id"</code></td><td>Element id</td><td>Anchor link — jumps to a section on the same page.</td></tr>
+    <tr><td><code>href="mailto:"</code></td><td>Email address</td><td>Opens the user's default email client with the address pre-filled.</td></tr>
+    <tr><td><code>href="tel:"</code></td><td>Phone number</td><td>On mobile, tapping this calls the number directly.</td></tr>
+  </table>
+
+  <div class="sub-title">6.3 — All 5 Types of Links — Full Code</div>
+
+  <pre><span class="label">HTML — Every type of anchor link</span>
+<span class="c-cm">&lt;!-- TYPE 1: External link — goes to another website --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">a</span>
+    <span class="c-at">href</span><span class="c-pt">="</span><span class="c-vl">https://www.proazuresoft.com</span><span class="c-pt">"</span>
+    <span class="c-at">target</span><span class="c-pt">="</span><span class="c-vl">_blank</span><span class="c-pt">"</span>
+    <span class="c-at">rel</span><span class="c-pt">="</span><span class="c-vl">noopener noreferrer</span><span class="c-pt">"</span>
+    <span class="c-at">title</span><span class="c-pt">="</span><span class="c-vl">Visit ProAzure website</span><span class="c-pt">"</span>
+<span class="c-pt">&gt;</span><span class="c-tx">Visit ProAzure</span><span class="c-pt">&lt;/</span><span class="c-tg">a</span><span class="c-pt">&gt;</span>
+
+<span class="c-cm">&lt;!-- TYPE 2: Internal link — goes to another page in your own site --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">a</span> <span class="c-at">href</span><span class="c-pt">="</span><span class="c-vl">about.html</span><span class="c-pt">"&gt;</span><span class="c-tx">About Us</span><span class="c-pt">&lt;/</span><span class="c-tg">a</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">a</span> <span class="c-at">href</span><span class="c-pt">="</span><span class="c-vl">../index.html</span><span class="c-pt">"&gt;</span><span class="c-tx">Go Up One Folder</span><span class="c-pt">&lt;/</span><span class="c-tg">a</span><span class="c-pt">&gt;</span>
+
+<span class="c-cm">&lt;!-- TYPE 3: Anchor/Jump link — jumps to a section on the SAME page --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">a</span> <span class="c-at">href</span><span class="c-pt">="</span><span class="c-vl">#contact</span><span class="c-pt">"&gt;</span><span class="c-tx">Jump to Contact Section</span><span class="c-pt">&lt;/</span><span class="c-tg">a</span><span class="c-pt">&gt;</span>
+<span class="c-cm">&lt;!-- The target element needs id="contact": --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">h2</span> <span class="c-at">id</span><span class="c-pt">="</span><span class="c-vl">contact</span><span class="c-pt">"&gt;</span><span class="c-tx">Contact Section</span><span class="c-pt">&lt;/</span><span class="c-tg">h2</span><span class="c-pt">&gt;</span>
+
+<span class="c-cm">&lt;!-- TYPE 4: Email link — opens email app --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">a</span> <span class="c-at">href</span><span class="c-pt">="</span><span class="c-vl">mailto:hr@proazuresoft.com</span><span class="c-pt">"&gt;</span><span class="c-tx">📧 Email Us</span><span class="c-pt">&lt;/</span><span class="c-tg">a</span><span class="c-pt">&gt;</span>
+
+<span class="c-cm">&lt;!-- TYPE 5: Phone link — calls on mobile --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">a</span> <span class="c-at">href</span><span class="c-pt">="</span><span class="c-vl">tel:+919175799251</span><span class="c-pt">"&gt;</span><span class="c-tx">📞 Call Instructor</span><span class="c-pt">&lt;/</span><span class="c-tg">a</span><span class="c-pt">&gt;</span>
+
+<span class="c-cm">&lt;!-- Placeholder link: use # while developing --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">a</span> <span class="c-at">href</span><span class="c-pt">="</span><span class="c-vl">#</span><span class="c-pt">"&gt;</span><span class="c-tx">Coming Soon</span><span class="c-pt">&lt;/</span><span class="c-tg">a</span><span class="c-pt">&gt;</span>
+
+<span class="c-cm">&lt;!-- Image as a link — wrapping img inside a: --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">a</span> <span class="c-at">href</span><span class="c-pt">="</span><span class="c-vl">https://proazuresoft.com</span><span class="c-pt">"</span> <span class="c-at">target</span><span class="c-pt">="</span><span class="c-vl">_blank</span><span class="c-pt">"&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">img</span> <span class="c-at">src</span><span class="c-pt">="</span><span class="c-vl">logo.png</span><span class="c-pt">"</span> <span class="c-at">alt</span><span class="c-pt">="</span><span class="c-vl">ProAzure Logo — go to homepage</span><span class="c-pt">"</span> <span class="c-at">width</span><span class="c-pt">="</span><span class="c-vl">150</span><span class="c-pt">"&gt;</span>
+<span class="c-pt">&lt;/</span><span class="c-tg">a</span><span class="c-pt">&gt;</span>
+<span class="c-cm">&lt;!-- Every website logo is built exactly this way --&gt;</span></pre>
+
+  <div class="box wrong">
+    <div class="box-icon">🔒</div>
+    <div class="box-body">
+      <div class="box-title">Security Rule — Always Use rel="noopener noreferrer" with target="_blank"</div>
+      <div class="box-text">Without <code>rel="noopener"</code>, the page you open in a new tab can access your original page using <code>window.opener</code> in JavaScript. This is a real security vulnerability known as <strong>reverse tabnapping</strong>. Always write: <code>&lt;a href="..." target="_blank" rel="noopener noreferrer"&gt;</code>. All modern linting tools will warn you if you forget this.</div>
+    </div>
+  </div>
+
+  <div class="qblock">
+    <div class="qblock-header"><span class="qblock-badge">🤔 Try It Now</span><span class="qblock-time">3 minutes — in your editor</span></div>
+    <ol>
+      <li>Add a navigation bar to your page using <code>&lt;a href="#section-id"&gt;</code> anchor links that jump to 3 different sections. Click them — do they work?</li>
+      <li>Add a mailto link. Click it — does your email app open?</li>
+      <li>Go to any real website. F12 → hover over the logo. What attributes does that <code>&lt;a&gt;</code> tag have?</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     §7 — IMAGE TAG
+══════════════════════════════════ -->
+<div class="section" id="s7">
+  <div class="section-label">§ 7 &nbsp;·&nbsp; Images</div>
+  <div class="section-title">The &lt;img&gt; Tag — Images in Full Detail</div>
+
+  <p class="body">The <code>&lt;img&gt;</code> tag embeds an image. It is a void/self-closing element — no closing tag, no content between tags. The image file itself is referenced through the <code>src</code> attribute. The <code>alt</code> attribute is what appears if the image fails to load, and what screen readers announce to blind users.</p>
+
+  <div class="sub-title">7.1 — Anatomy and All Attributes</div>
+
+  <table class="dtable">
+    <tr><th>Attribute</th><th>Required?</th><th>What It Does</th><th>Example Value</th></tr>
+    <tr><td><code>src</code></td><td><strong style="color:var(--green)">Yes</strong></td><td>Source — the file path or URL of the image. Without this, no image loads.</td><td><code>"photo.jpg"</code> or <code>"https://..."</code></td></tr>
+    <tr><td><code>alt</code></td><td><strong style="color:var(--green)">Yes</strong></td><td>Alternative text — shown if image fails, read by screen readers, used by Google Images for indexing.</td><td><code>"Red iPhone 15 Pro"</code></td></tr>
+    <tr><td><code>width</code></td><td>No</td><td>Sets width in pixels. No "px" needed. If only width is set, height scales proportionally.</td><td><code>"400"</code></td></tr>
+    <tr><td><code>height</code></td><td>No</td><td>Sets height in pixels. Best practice: set only width OR height, not both, to avoid distortion.</td><td><code>"300"</code></td></tr>
+    <tr><td><code>title</code></td><td>No</td><td>Tooltip text shown when user hovers over the image.</td><td><code>"ProAzure logo"</code></td></tr>
+    <tr><td><code>loading</code></td><td>No</td><td><code>lazy</code> = image only loads when user scrolls to it. Massively improves page speed. Used on all modern sites.</td><td><code>"lazy"</code></td></tr>
+  </table>
+
+  <div class="sub-title">7.2 — src Path Types — All Variations</div>
+
+  <pre><span class="label">HTML — Different src path types</span>
+<span class="c-cm">&lt;!-- 1. Image in the SAME folder as your HTML file --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">img</span> <span class="c-at">src</span><span class="c-pt">="</span><span class="c-vl">profile.jpg</span><span class="c-pt">"</span> <span class="c-at">alt</span><span class="c-pt">="</span><span class="c-vl">My profile photo</span><span class="c-pt">"&gt;</span>
+
+<span class="c-cm">&lt;!-- 2. Image in a subfolder named 'images' --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">img</span> <span class="c-at">src</span><span class="c-pt">="</span><span class="c-vl">images/banner.jpg</span><span class="c-pt">"</span> <span class="c-at">alt</span><span class="c-pt">="</span><span class="c-vl">Website banner</span><span class="c-pt">"&gt;</span>
+
+<span class="c-cm">&lt;!-- 3. Go up one folder then into images --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">img</span> <span class="c-at">src</span><span class="c-pt">="</span><span class="c-vl">../images/logo.png</span><span class="c-pt">"</span> <span class="c-at">alt</span><span class="c-pt">="</span><span class="c-vl">Site logo</span><span class="c-pt">"&gt;</span>
+
+<span class="c-cm">&lt;!-- 4. External URL — image hosted online --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">img</span>
+    <span class="c-at">src</span><span class="c-pt">="</span><span class="c-vl">https://placehold.co/400x200/1d4ed8/ffffff?text=My+Image</span><span class="c-pt">"</span>
+    <span class="c-at">alt</span><span class="c-pt">="</span><span class="c-vl">A blue placeholder image</span><span class="c-pt">"</span>
+    <span class="c-at">width</span><span class="c-pt">="</span><span class="c-vl">400</span><span class="c-pt">"</span>
+<span class="c-pt">&gt;</span>
+
+<span class="c-cm">&lt;!-- 5. Random placeholder photo from picsum.photos --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">img</span>
+    <span class="c-at">src</span><span class="c-pt">="</span><span class="c-vl">https://picsum.photos/400/200</span><span class="c-pt">"</span>
+    <span class="c-at">alt</span><span class="c-pt">="</span><span class="c-vl">Random placeholder photo for development</span><span class="c-pt">"</span>
+    <span class="c-at">width</span><span class="c-pt">="</span><span class="c-vl">400</span><span class="c-pt">"</span>
+    <span class="c-at">loading</span><span class="c-pt">="</span><span class="c-vl">lazy</span><span class="c-pt">"</span>
+<span class="c-pt">&gt;</span></pre>
+
+  <div class="sub-title">7.3 — Good vs Bad alt Text</div>
+
+  <div class="two-col">
+    <div class="col-card">
+      <h4 style="color:var(--green);">✅ Good alt text — Be Descriptive</h4>
+      <ul>
+        <li><code>"ProAzure company logo in blue and white"</code></li>
+        <li><code>"Screenshot of VS Code with index.html open"</code></li>
+        <li><code>"Sai Randive teaching web development online"</code></li>
+        <li><code>"Red iPhone 16 Pro — front view"</code></li>
+      </ul>
+    </div>
+    <div class="col-card">
+      <h4 style="color:var(--red);">❌ Bad alt text — Avoid These</h4>
+      <ul>
+        <li><code>"image"</code> — completely useless</li>
+        <li><code>"img1.jpg"</code> — just the filename</li>
+        <li><code>""</code> (empty) — only valid for purely decorative images</li>
+        <li><code>"photo of a thing"</code> — too vague</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sub-title">7.4 — Setting Image Width and Height</div>
+
+  <pre><span class="label">HTML — Image sizing</span>
+<span class="c-cm">&lt;!-- Set only width — height scales automatically --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">img</span> <span class="c-at">src</span><span class="c-pt">="</span><span class="c-vl">photo.jpg</span><span class="c-pt">"</span> <span class="c-at">alt</span><span class="c-pt">="</span><span class="c-vl">My photo</span><span class="c-pt">"</span> <span class="c-at">width</span><span class="c-pt">="</span><span class="c-vl">300</span><span class="c-pt">"&gt;</span>
+<span class="c-cm">&lt;!-- Note: no "px" in HTML attribute, just the number --&gt;</span>
+
+<span class="c-cm">&lt;!-- Set both — can distort image if ratio doesn't match --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">img</span> <span class="c-at">src</span><span class="c-pt">="</span><span class="c-vl">photo.jpg</span><span class="c-pt">"</span> <span class="c-at">alt</span><span class="c-pt">="</span><span class="c-vl">My photo</span><span class="c-pt">"</span> <span class="c-at">width</span><span class="c-pt">="</span><span class="c-vl">400</span><span class="c-pt">"</span> <span class="c-at">height</span><span class="c-pt">="</span><span class="c-vl">400</span><span class="c-pt">"&gt;</span>
+<span class="c-cm">&lt;!-- Only do this if the image is a perfect square --&gt;</span>
+
+<span class="c-cm">&lt;!-- Full-width image — use CSS in Week 2: --&gt;</span>
+<span class="c-cm">&lt;!-- style="width:100%"  ← this is inline CSS, acceptable for now --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">img</span> <span class="c-at">src</span><span class="c-pt">="</span><span class="c-vl">banner.jpg</span><span class="c-pt">"</span> <span class="c-at">alt</span><span class="c-pt">="</span><span class="c-vl">Banner</span><span class="c-pt">"</span> <span class="c-at">style</span><span class="c-pt">="</span><span class="c-vl">width:100%</span><span class="c-pt">"&gt;</span></pre>
+
+  <div class="box tip">
+    <div class="box-icon">💡</div>
+    <div class="box-body">
+      <div class="box-title">Free Image Resources for Your Projects</div>
+      <div class="box-text">
+        <strong>placehold.co</strong> — Generate placeholders: <code>https://placehold.co/400x200</code><br>
+        <strong>picsum.photos</strong> — Random photos: <code>https://picsum.photos/400/200</code><br>
+        <strong>unsplash.com</strong> — Professional stock photos. Free, no attribution needed.
+      </div>
+    </div>
+  </div>
+
+  <div class="qblock">
+    <div class="qblock-header"><span class="qblock-badge">🤔 Think & Search</span><span class="qblock-time">3 minutes</span></div>
+    <ol>
+      <li>Go to <strong>zomato.com</strong>. F12 → hover over any restaurant image. What does the <code>alt</code> attribute say? Is it descriptive?</li>
+      <li>Find the Zomato logo. Is it inside an <code>&lt;a&gt;</code> tag? Where does clicking it go?</li>
+      <li>What is the <code>loading</code> attribute value on their images? Are they using lazy loading?</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     §8 — BLOCK VS INLINE
+══════════════════════════════════ -->
+<div class="section" id="s8">
+  <div class="section-label">§ 8 &nbsp;·&nbsp; Core Concept</div>
+  <div class="section-title">Block vs Inline — And the &lt;div&gt; &amp; &lt;span&gt; Tags</div>
+
+  <p class="body">Every HTML element falls into one of two display categories. This concept will come up every single day when you do CSS (Week 2), layout (Week 2), and JavaScript (Week 4). Understand it completely today.</p>
+
+  <div class="diagram-block">
+    <img src="https://res.cloudinary.com/practicaldev/image/fetch/s--R5SseCrE--/c_limit%2Cf_auto%2Cfl_progressive%2Cq_auto%2Cw_880/https://dev-to-uploads.s3.amazonaws.com/uploads/articles/yniq3vdxuezubrh43k3p.png" alt="HTML block elements vs inline elements visual comparison diagram">
+    <div class="diagram-caption">Fig 8.1 — Block elements take the full width and stack vertically. Inline elements sit side by side within text flow.</div>
+  </div>
+
+  <div class="two-col">
+    <div class="col-card">
+      <h4 style="color:var(--accent);">📦 Block-Level Elements</h4>
+      <ul>
+        <li>Always start on a <strong>new line</strong></li>
+        <li>Take up the <strong>full available width</strong></li>
+        <li>Stack <strong>vertically</strong> one below the other</li>
+        <li>You can set <code>width</code>, <code>height</code>, <code>margin</code>, <code>padding</code> with CSS</li>
+        <li>Can contain other block or inline elements</li>
+      </ul>
+      <br>
+      <p><strong>Examples:</strong> <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;div&gt;</code>, <code>&lt;hr&gt;</code>, <code>&lt;blockquote&gt;</code>, <code>&lt;pre&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, <code>&lt;li&gt;</code></p>
+    </div>
+    <div class="col-card">
+      <h4 style="color:var(--orange);">✏️ Inline Elements</h4>
+      <ul>
+        <li>Flow <strong>within text</strong> — no new line</li>
+        <li>Take only as much <strong>width as needed</strong></li>
+        <li>Sit <strong>side by side</strong> horizontally</li>
+        <li>Cannot set width or height with CSS (by default)</li>
+        <li>Should only contain other inline elements or text</li>
+      </ul>
+      <br>
+      <p><strong>Examples:</strong> <code>&lt;a&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;span&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;mark&gt;</code>, <code>&lt;code&gt;</code>, <code>&lt;abbr&gt;</code></p>
+    </div>
+  </div>
+
+  <pre><span class="label">HTML — Seeing block vs inline clearly</span>
+<span class="c-cm">&lt;!-- BLOCK ELEMENTS — each starts on its own line --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">h1</span><span class="c-pt">&gt;</span><span class="c-tx">I take the full width of the page.</span><span class="c-pt">&lt;/</span><span class="c-tg">h1</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span><span class="c-tx">I also take the full width. I start below h1.</span><span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+
+<span class="c-cm">&lt;!-- INLINE ELEMENTS — flow inside the text --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+    <span class="c-tx">I am normal text. </span>
+    <span class="c-pt">&lt;</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx">I am bold inline.</span><span class="c-pt">&lt;/</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span>
+    <span class="c-tx"> Still the same line. </span>
+    <span class="c-pt">&lt;</span><span class="c-tg">a</span> <span class="c-at">href</span><span class="c-pt">="</span><span class="c-vl">#</span><span class="c-pt">"&gt;</span><span class="c-tx">I am a link inline.</span><span class="c-pt">&lt;/</span><span class="c-tg">a</span><span class="c-pt">&gt;</span>
+    <span class="c-tx"> Still the same line.</span>
+<span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span></pre>
+
+  <div class="sub-title">8.1 — The &lt;div&gt; Tag — Block Container</div>
+  <p class="body">The <code>&lt;div&gt;</code> (division) tag is a <strong>generic block-level container</strong>. By itself it does nothing visually — it's invisible. But it allows you to group elements together so you can style or position the entire group with CSS. It is the most used HTML tag in the world (99.9% of pages).</p>
+
+  <pre><span class="label">HTML — div tag usage</span>
+<span class="c-cm">&lt;!-- div groups elements together --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">div</span> <span class="c-at">id</span><span class="c-pt">="</span><span class="c-vl">header-section</span><span class="c-pt">"&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">h1</span><span class="c-pt">&gt;</span><span class="c-tx">My Portfolio</span><span class="c-pt">&lt;/</span><span class="c-tg">h1</span><span class="c-pt">&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span><span class="c-tx">Web Developer based in Pune</span><span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;/</span><span class="c-tg">div</span><span class="c-pt">&gt;</span>
+
+<span class="c-pt">&lt;</span><span class="c-tg">div</span> <span class="c-at">id</span><span class="c-pt">="</span><span class="c-vl">content-section</span><span class="c-pt">"&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">h2</span><span class="c-pt">&gt;</span><span class="c-tx">About Me</span><span class="c-pt">&lt;/</span><span class="c-tg">h2</span><span class="c-pt">&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span><span class="c-tx">Content goes here.</span><span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;/</span><span class="c-tg">div</span><span class="c-pt">&gt;</span>
+
+<span class="c-cm">&lt;!-- These two divs will stack vertically because div is block-level --&gt;</span></pre>
+
+  <div class="sub-title">8.2 — The &lt;span&gt; Tag — Inline Container</div>
+  <p class="body">The <code>&lt;span&gt;</code> tag is a <strong>generic inline container</strong>. Just like <code>&lt;div&gt;</code>, it does nothing visually by itself. It lets you group or wrap inline content (like a word or phrase) so you can style that specific piece with CSS later.</p>
+
+  <pre><span class="label">HTML — span tag usage</span>
+<span class="c-cm">&lt;!-- span lets you target specific text for styling --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+    <span class="c-tx">My name is </span>
+    <span class="c-pt">&lt;</span><span class="c-tg">span</span> <span class="c-at">style</span><span class="c-pt">="</span><span class="c-vl">color: blue; font-weight: bold</span><span class="c-pt">"&gt;</span><span class="c-tx">Sai Randive</span><span class="c-pt">&lt;/</span><span class="c-tg">span</span><span class="c-pt">&gt;</span>
+    <span class="c-tx"> and I teach at </span>
+    <span class="c-pt">&lt;</span><span class="c-tg">span</span> <span class="c-at">style</span><span class="c-pt">="</span><span class="c-vl">color: green</span><span class="c-pt">"&gt;</span><span class="c-tx">ProAzure</span><span class="c-pt">&lt;/</span><span class="c-tg">span</span><span class="c-pt">&gt;</span><span class="c-tx">.</span>
+<span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+<span class="c-cm">&lt;!-- Both names are inline — they flow in the same paragraph --&gt;</span></pre>
+
+  <table class="dtable">
+    <tr><th></th><th><code>&lt;div&gt;</code></th><th><code>&lt;span&gt;</code></th></tr>
+    <tr><td>Display type</td><td>Block — full width, new line</td><td>Inline — flows with text</td></tr>
+    <tr><td>Used for</td><td>Grouping sections, layouts</td><td>Styling specific words or phrases</td></tr>
+    <tr><td>Contains</td><td>Other block or inline elements</td><td>Only text or inline elements</td></tr>
+    <tr><td>Frequency</td><td>#1 most used HTML tag (99.9% of sites)</td><td>#6 most used HTML tag (96.8% of sites)</td></tr>
+  </table>
+</div>
+
+<!-- ══════════════════════════════════
+     §9 — LIVE CODING
+══════════════════════════════════ -->
+<div class="section" id="s9">
+  <div class="section-label">§ 9 &nbsp;·&nbsp; Live Coding Session</div>
+  <div class="section-title">Build Together: Complete Personal Profile Page</div>
+
+  <p class="body">We now build the Day 2 project together. Open VS Code → create <code>week1/day2/index.html</code> → Right-click → Open with Live Server. <strong>Type every line — do not copy-paste.</strong> Watch the browser update live as you save with <code>Ctrl+S</code>.</p>
+
+  <div class="box info">
+    <div class="box-icon">📋</div>
+    <div class="box-body">
+      <div class="box-title">What This Page Includes</div>
+      <div class="box-text">— Navigation with 3 anchor links that jump to sections<br>— h1 name, profile image, h2 and h3 headings in correct order<br>— Paragraphs with strong, em, mark, del, abbr, sub, sup used meaningfully<br>— External links with noopener, email link, phone link<br>— Clickable profile image<br>— Footer with small and copyright<br>— div and span used for structure</div>
+    </div>
+  </div>
+
+  <pre><span class="label">week1/day2/index.html — Full Profile Page (type this together)</span>
+<span class="c-kw">&lt;!DOCTYPE html&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">html</span> <span class="c-at">lang</span><span class="c-pt">="</span><span class="c-vl">en</span><span class="c-pt">"&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">head</span><span class="c-pt">&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">meta</span> <span class="c-at">charset</span><span class="c-pt">="</span><span class="c-vl">UTF-8</span><span class="c-pt">"&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">meta</span> <span class="c-at">name</span><span class="c-pt">="</span><span class="c-vl">viewport</span><span class="c-pt">"</span> <span class="c-at">content</span><span class="c-pt">="</span><span class="c-vl">width=device-width, initial-scale=1.0</span><span class="c-pt">"&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">title</span><span class="c-pt">&gt;</span><span class="c-tx">Sai Randive | Web Developer</span><span class="c-pt">&lt;/</span><span class="c-tg">title</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;/</span><span class="c-tg">head</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">body</span><span class="c-pt">&gt;</span>
+
+<span class="c-cm">&lt;!-- ═══════════════════════ NAVIGATION ═══════════════════════ --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">div</span> <span class="c-at">id</span><span class="c-pt">="</span><span class="c-vl">nav</span><span class="c-pt">"&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">a</span> <span class="c-at">href</span><span class="c-pt">="</span><span class="c-vl">#about</span><span class="c-pt">"&gt;</span><span class="c-tx">About</span><span class="c-pt">&lt;/</span><span class="c-tg">a</span><span class="c-pt">&gt;</span>
+    <span class="c-tx"> | </span>
+    <span class="c-pt">&lt;</span><span class="c-tg">a</span> <span class="c-at">href</span><span class="c-pt">="</span><span class="c-vl">#skills</span><span class="c-pt">"&gt;</span><span class="c-tx">Skills</span><span class="c-pt">&lt;/</span><span class="c-tg">a</span><span class="c-pt">&gt;</span>
+    <span class="c-tx"> | </span>
+    <span class="c-pt">&lt;</span><span class="c-tg">a</span> <span class="c-at">href</span><span class="c-pt">="</span><span class="c-vl">#connect</span><span class="c-pt">"&gt;</span><span class="c-tx">Connect</span><span class="c-pt">&lt;/</span><span class="c-tg">a</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;/</span><span class="c-tg">div</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">hr</span><span class="c-pt">&gt;</span>
+
+<span class="c-cm">&lt;!-- ═══════════════════════ HEADER ═══════════════════════ --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">div</span> <span class="c-at">id</span><span class="c-pt">="</span><span class="c-vl">header</span><span class="c-pt">"&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">h1</span><span class="c-pt">&gt;</span><span class="c-tx">Sai Randive</span><span class="c-pt">&lt;/</span><span class="c-tg">h1</span><span class="c-pt">&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+        <span class="c-pt">&lt;</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx">Full Stack Web Developer</span><span class="c-pt">&lt;/</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span>
+        <span class="c-tx"> at ProAzure Software Solutions, </span>
+        <span class="c-pt">&lt;</span><span class="c-tg">em</span><span class="c-pt">&gt;</span><span class="c-tx">Kharadi, Pune</span><span class="c-pt">&lt;/</span><span class="c-tg">em</span><span class="c-pt">&gt;</span>
+    <span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+
+    <span class="c-cm">&lt;!-- Profile image — wrapped in a link to GitHub --&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">a</span>
+        <span class="c-at">href</span><span class="c-pt">="</span><span class="c-vl">https://github.com</span><span class="c-pt">"</span>
+        <span class="c-at">target</span><span class="c-pt">="</span><span class="c-vl">_blank</span><span class="c-pt">"</span>
+        <span class="c-at">rel</span><span class="c-pt">="</span><span class="c-vl">noopener noreferrer</span><span class="c-pt">"</span>
+        <span class="c-at">title</span><span class="c-pt">="</span><span class="c-vl">View GitHub Profile</span><span class="c-pt">"</span>
+    <span class="c-pt">&gt;</span>
+        <span class="c-pt">&lt;</span><span class="c-tg">img</span>
+            <span class="c-at">src</span><span class="c-pt">="</span><span class="c-vl">https://picsum.photos/seed/sai/150/150</span><span class="c-pt">"</span>
+            <span class="c-at">alt</span><span class="c-pt">="</span><span class="c-vl">Profile photo of Sai Randive, web developer at ProAzure</span><span class="c-pt">"</span>
+            <span class="c-at">width</span><span class="c-pt">="</span><span class="c-vl">150</span><span class="c-pt">"</span>
+            <span class="c-at">title</span><span class="c-pt">="</span><span class="c-vl">Click to view GitHub</span><span class="c-pt">"</span>
+        <span class="c-pt">&gt;</span>
+    <span class="c-pt">&lt;/</span><span class="c-tg">a</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;/</span><span class="c-tg">div</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">hr</span><span class="c-pt">&gt;</span>
+
+<span class="c-cm">&lt;!-- ═══════════════════════ ABOUT SECTION ═══════════════════════ --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">div</span> <span class="c-at">id</span><span class="c-pt">="</span><span class="c-vl">about</span><span class="c-pt">"&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">h2</span><span class="c-pt">&gt;</span><span class="c-tx">About Me</span><span class="c-pt">&lt;/</span><span class="c-tg">h2</span><span class="c-pt">&gt;</span>
+
+    <span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+        <span class="c-tx">I am a </span><span class="c-pt">&lt;</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx">full-stack web developer</span><span class="c-pt">&lt;/</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span>
+        <span class="c-tx"> specialising in the </span>
+        <span class="c-pt">&lt;</span><span class="c-tg">abbr</span> <span class="c-at">title</span><span class="c-pt">="</span><span class="c-vl">MongoDB, Express, React, Node.js</span><span class="c-pt">"&gt;</span><span class="c-tx">MERN</span><span class="c-pt">&lt;/</span><span class="c-tg">abbr</span><span class="c-pt">&gt;</span>
+        <span class="c-tx"> stack. I am based in </span>
+        <span class="c-pt">&lt;</span><span class="c-tg">em</span><span class="c-pt">&gt;</span><span class="c-tx">Pune, Maharashtra</span><span class="c-pt">&lt;/</span><span class="c-tg">em</span><span class="c-pt">&gt;</span><span class="c-tx">.</span>
+    <span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+
+    <span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+        <span class="c-tx">I have taught web development since </span>
+        <span class="c-pt">&lt;</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx">2022</span><span class="c-pt">&lt;/</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span>
+        <span class="c-tx"> and helped over </span>
+        <span class="c-pt">&lt;</span><span class="c-tg">mark</span><span class="c-pt">&gt;</span><span class="c-tx">200 students</span><span class="c-pt">&lt;/</span><span class="c-tg">mark</span><span class="c-pt">&gt;</span>
+        <span class="c-tx"> get their first tech jobs.</span>
+    <span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+
+    <span class="c-cm">&lt;!-- h3 — subsection under the h2 "About Me" --&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">h3</span><span class="c-pt">&gt;</span><span class="c-tx">Background</span><span class="c-pt">&lt;/</span><span class="c-tg">h3</span><span class="c-pt">&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+        <span class="c-tx">Previously worked at </span>
+        <span class="c-pt">&lt;</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx">Infosys</span><span class="c-pt">&lt;/</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span>
+        <span class="c-tx"> and </span>
+        <span class="c-pt">&lt;</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx">TCS</span><span class="c-pt">&lt;/</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span>
+        <span class="c-tx"> before founding training programs at ProAzure.</span>
+    <span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+
+    <span class="c-cm">&lt;!-- Price-style with del and strong --&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+        <span class="c-tx">Course fee: </span>
+        <span class="c-pt">&lt;</span><span class="c-tg">del</span><span class="c-pt">&gt;</span><span class="c-tx">₹15,000</span><span class="c-pt">&lt;/</span><span class="c-tg">del</span><span class="c-pt">&gt;</span>
+        <span class="c-tx"> </span>
+        <span class="c-pt">&lt;</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx">Free as ProAzure Intern!</span><span class="c-pt">&lt;/</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span>
+    <span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+
+    <span class="c-cm">&lt;!-- sup example --&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span><span class="c-tx">Current batch is the </span><span class="c-pt">&lt;</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx">1</span><span class="c-pt">&lt;</span><span class="c-tg">sup</span><span class="c-pt">&gt;</span><span class="c-tx">st</span><span class="c-pt">&lt;/</span><span class="c-tg">sup</span><span class="c-pt">&gt;</span><span class="c-tx"> batch of 2026</span><span class="c-pt">&lt;/</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx">.</span><span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;/</span><span class="c-tg">div</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">hr</span><span class="c-pt">&gt;</span>
+
+<span class="c-cm">&lt;!-- ═══════════════════════ SKILLS SECTION ═══════════════════════ --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">div</span> <span class="c-at">id</span><span class="c-pt">="</span><span class="c-vl">skills</span><span class="c-pt">"&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">h2</span><span class="c-pt">&gt;</span><span class="c-tx">My Skills</span><span class="c-pt">&lt;/</span><span class="c-tg">h2</span><span class="c-pt">&gt;</span>
+
+    <span class="c-pt">&lt;</span><span class="c-tg">h3</span><span class="c-pt">&gt;</span><span class="c-tx">Frontend Technologies</span><span class="c-pt">&lt;/</span><span class="c-tg">h3</span><span class="c-pt">&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+        <span class="c-pt">&lt;</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx">HTML5</span><span class="c-pt">&lt;/</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx"> · </span>
+        <span class="c-pt">&lt;</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx">CSS3</span><span class="c-pt">&lt;/</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx"> · </span>
+        <span class="c-pt">&lt;</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx">JavaScript</span><span class="c-pt">&lt;/</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx"> · </span>
+        <span class="c-pt">&lt;</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx">React</span><span class="c-pt">&lt;/</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span>
+    <span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+
+    <span class="c-pt">&lt;</span><span class="c-tg">h3</span><span class="c-pt">&gt;</span><span class="c-tx">Backend Technologies</span><span class="c-pt">&lt;/</span><span class="c-tg">h3</span><span class="c-pt">&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+        <span class="c-pt">&lt;</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx">Node.js</span><span class="c-pt">&lt;/</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx"> · </span>
+        <span class="c-pt">&lt;</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx">Express.js</span><span class="c-pt">&lt;/</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx"> · </span>
+        <span class="c-pt">&lt;</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx">MongoDB</span><span class="c-pt">&lt;/</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx"> · </span>
+        <span class="c-pt">&lt;</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx">REST APIs</span><span class="c-pt">&lt;/</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span>
+    <span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+
+    <span class="c-pt">&lt;</span><span class="c-tg">h3</span><span class="c-pt">&gt;</span><span class="c-tx">Tools</span><span class="c-pt">&lt;/</span><span class="c-tg">h3</span><span class="c-pt">&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+        <span class="c-pt">&lt;</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx">Git &amp; GitHub</span><span class="c-pt">&lt;/</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx"> · </span>
+        <span class="c-pt">&lt;</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx">VS Code</span><span class="c-pt">&lt;/</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx"> · </span>
+        <span class="c-pt">&lt;</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx">Postman</span><span class="c-pt">&lt;/</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span>
+    <span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+
+    <span class="c-cm">&lt;!-- span with inline CSS to colour text --&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+        <span class="c-tx">Favourite language: </span>
+        <span class="c-pt">&lt;</span><span class="c-tg">span</span> <span class="c-at">style</span><span class="c-pt">="</span><span class="c-vl">color: #f7df1e; background: #323330; padding: 2px 8px</span><span class="c-pt">"&gt;</span>
+            <span class="c-tx">JavaScript</span>
+        <span class="c-pt">&lt;/</span><span class="c-tg">span</span><span class="c-pt">&gt;</span>
+    <span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;/</span><span class="c-tg">div</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">hr</span><span class="c-pt">&gt;</span>
+
+<span class="c-cm">&lt;!-- ═══════════════════════ CONNECT SECTION ═══════════════════════ --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">div</span> <span class="c-at">id</span><span class="c-pt">="</span><span class="c-vl">connect</span><span class="c-pt">"&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">h2</span><span class="c-pt">&gt;</span><span class="c-tx">Connect With Me</span><span class="c-pt">&lt;/</span><span class="c-tg">h2</span><span class="c-pt">&gt;</span>
+
+    <span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+        <span class="c-pt">&lt;</span><span class="c-tg">a</span> <span class="c-at">href</span><span class="c-pt">="</span><span class="c-vl">mailto:hr@proazuresoft.com</span><span class="c-pt">"&gt;</span><span class="c-tx">📧 Email Me</span><span class="c-pt">&lt;/</span><span class="c-tg">a</span><span class="c-pt">&gt;</span>
+        <span class="c-tx">  |  </span>
+        <span class="c-pt">&lt;</span><span class="c-tg">a</span> <span class="c-at">href</span><span class="c-pt">="</span><span class="c-vl">tel:+919175799251</span><span class="c-pt">"&gt;</span><span class="c-tx">📞 Call: 9175799251</span><span class="c-pt">&lt;/</span><span class="c-tg">a</span><span class="c-pt">&gt;</span>
+        <span class="c-tx">  |  </span>
+        <span class="c-pt">&lt;</span><span class="c-tg">a</span>
+            <span class="c-at">href</span><span class="c-pt">="</span><span class="c-vl">https://github.com</span><span class="c-pt">"</span>
+            <span class="c-at">target</span><span class="c-pt">="</span><span class="c-vl">_blank</span><span class="c-pt">"</span>
+            <span class="c-at">rel</span><span class="c-pt">="</span><span class="c-vl">noopener noreferrer</span><span class="c-pt">"</span>
+        <span class="c-pt">&gt;</span><span class="c-tx">💻 GitHub</span><span class="c-pt">&lt;/</span><span class="c-tg">a</span><span class="c-pt">&gt;</span>
+        <span class="c-tx">  |  </span>
+        <span class="c-pt">&lt;</span><span class="c-tg">a</span>
+            <span class="c-at">href</span><span class="c-pt">="</span><span class="c-vl">https://linkedin.com</span><span class="c-pt">"</span>
+            <span class="c-at">target</span><span class="c-pt">="</span><span class="c-vl">_blank</span><span class="c-pt">"</span>
+            <span class="c-at">rel</span><span class="c-pt">="</span><span class="c-vl">noopener noreferrer</span><span class="c-pt">"</span>
+        <span class="c-pt">&gt;</span><span class="c-tx">🔗 LinkedIn</span><span class="c-pt">&lt;/</span><span class="c-tg">a</span><span class="c-pt">&gt;</span>
+    <span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+
+    <span class="c-cm">&lt;!-- Blockquote -- a favourite quote --&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">h3</span><span class="c-pt">&gt;</span><span class="c-tx">My Favourite Quote</span><span class="c-pt">&lt;/</span><span class="c-tg">h3</span><span class="c-pt">&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">blockquote</span><span class="c-pt">&gt;</span>
+        <span class="c-tx">First, solve the problem. Then, write the code.</span>
+    <span class="c-pt">&lt;/</span><span class="c-tg">blockquote</span><span class="c-pt">&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span><span class="c-tx">— </span><span class="c-pt">&lt;</span><span class="c-tg">cite</span><span class="c-pt">&gt;</span><span class="c-tx">John Johnson</span><span class="c-pt">&lt;/</span><span class="c-tg">cite</span><span class="c-pt">&gt;</span><span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;/</span><span class="c-tg">div</span><span class="c-pt">&gt;</span>
+
+<span class="c-cm">&lt;!-- ═══════════════════════ FOOTER ═══════════════════════ --&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">hr</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;</span><span class="c-tg">div</span> <span class="c-at">id</span><span class="c-pt">="</span><span class="c-vl">footer</span><span class="c-pt">"&gt;</span>
+    <span class="c-pt">&lt;</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+        <span class="c-pt">&lt;</span><span class="c-tg">small</span><span class="c-pt">&gt;</span>
+            <span class="c-tx">© 2026 </span>
+            <span class="c-pt">&lt;</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span><span class="c-tx">Sai Randive</span><span class="c-pt">&lt;/</span><span class="c-tg">strong</span><span class="c-pt">&gt;</span>
+            <span class="c-tx"> · ProAzure Software Solutions · Kharadi, Pune 411014</span>
+        <span class="c-pt">&lt;/</span><span class="c-tg">small</span><span class="c-pt">&gt;</span>
+    <span class="c-pt">&lt;/</span><span class="c-tg">p</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;/</span><span class="c-tg">div</span><span class="c-pt">&gt;</span>
+
+<span class="c-pt">&lt;/</span><span class="c-tg">body</span><span class="c-pt">&gt;</span>
+<span class="c-pt">&lt;/</span><span class="c-tg">html</span><span class="c-pt">&gt;</span></pre>
+
+  <div class="box tip">
+    <div class="box-icon">🛠️</div>
+    <div class="box-body">
+      <div class="box-title">Checkpoints While Typing</div>
+      <div class="box-text">
+        After every section: <code>Ctrl+S</code> → check browser.<br>
+        Click the nav links — do About, Skills, Connect all jump to their sections?<br>
+        Click the profile image — does it open a new tab?<br>
+        Click the email link — does your mail app open?<br>
+        Hover over the MERN abbreviation — does the tooltip appear?<br>
+        Right-click page → View Page Source — read your own HTML!
+      </div>
+    </div>
+  </div>
+
+  <div class="qblock">
+    <div class="qblock-header"><span class="qblock-badge">🤔 Challenge</span><span class="qblock-time">Think before scrolling</span></div>
+    <ol>
+      <li>What happens if you remove <code>id="about"</code> from the h2 but keep <code>href="#about"</code> in the nav? Try it.</li>
+      <li>The image is inline, but it appears on its own line after the paragraph. Why? (Think block vs inline — what element is creating the new line before it?)</li>
+      <li>What would happen if you wrote <code>&lt;p&gt;&lt;div&gt;...&lt;/div&gt;&lt;/p&gt;</code>? Is that valid HTML? Why not?</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     §10 — RECAP
+══════════════════════════════════ -->
+<div class="section" id="s10">
+  <div class="section-label">§ 10 &nbsp;·&nbsp; Wrap-Up</div>
+  <div class="section-title">Recap — Everything in 90 Seconds</div>
+
+  <div class="tag-grid">
+    <div class="tag-card"><div class="tc-tag">&lt;h1&gt; to &lt;h6&gt;</div><div class="tc-desc">Document hierarchy. h1 = one per page. Never skip levels. SEO critical.</div><div class="tc-note">Block level. Adds line above + below.</div></div>
+    <div class="tag-card"><div class="tc-tag">&lt;p&gt;</div><div class="tc-desc">Paragraph. Block level. Browser collapses whitespace inside it.</div><div class="tc-note">Never nest &lt;div&gt; inside &lt;p&gt;</div></div>
+    <div class="tag-card"><div class="tc-tag">&lt;br&gt; &amp; &lt;hr&gt;</div><div class="tc-desc">Void elements. br = line break. hr = horizontal rule divider.</div><div class="tc-note">No closing tags. No content.</div></div>
+    <div class="tag-card"><div class="tc-tag">&lt;strong&gt; &amp; &lt;em&gt;</div><div class="tc-desc">Semantic bold and italic. Prefer over &lt;b&gt; and &lt;i&gt;.</div><div class="tc-note">Carry meaning for SEO + screen readers</div></div>
+    <div class="tag-card"><div class="tc-tag">&lt;mark&gt; &lt;del&gt; &lt;abbr&gt;</div><div class="tc-desc">Highlight, strikethrough, abbreviation tooltip. Used on every e-commerce site.</div><div class="tc-note">Inline semantic elements</div></div>
+    <div class="tag-card"><div class="tc-tag">&lt;a href&gt;</div><div class="tc-desc">5 link types: external, internal, anchor, mailto, tel. Always noopener with _blank.</div><div class="tc-note">Most used: 99.8% of all websites</div></div>
+    <div class="tag-card"><div class="tc-tag">&lt;img src alt&gt;</div><div class="tc-desc">Self-closing. src = path. alt = always required. Set width OR height not both.</div><div class="tc-note">99.5% of all websites use it</div></div>
+    <div class="tag-card"><div class="tc-tag">&lt;div&gt;</div><div class="tc-desc">Generic block container. Invisible but groups elements for CSS layout.</div><div class="tc-note">#1 most used tag worldwide</div></div>
+    <div class="tag-card"><div class="tc-tag">&lt;span&gt;</div><div class="tc-desc">Generic inline container. Wraps text for specific styling.</div><div class="tc-note">#6 most used tag worldwide</div></div>
+  </div>
+
+  <div class="box info" style="margin-top:24px;">
+    <div class="box-icon">📅</div>
+    <div class="box-body">
+      <div class="box-title">Tomorrow — Day 3: Lists, Tables & Forms (03 June 2026)</div>
+      <div class="box-text">
+        Ordered and unordered lists · Nested lists · HTML tables with thead, tbody, tr, td, th · colspan and rowspan · Form elements: all input types, labels, radio, checkbox, dropdown, textarea, submit button<br>
+        <strong>Task: Build a complete user registration form</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     HOMEWORK
+══════════════════════════════════ -->
+<div class="hw-section" id="hw">
+  <div class="hw-title">📝 Homework & Practice Questions</div>
+  <div class="hw-subtitle">Due before Day 3 — 03 June 2026 &nbsp;·&nbsp; Folder: <code>week1/day2/</code></div>
+
+  <div class="hw-part">Part A — Build (Mandatory)</div>
+
+  <div class="hw-q">
+    <div class="hw-num g">Q1</div>
+    <div>
+      <div class="hw-q-text">Build your own Personal Profile Page replacing Sai's details with yours. Must include: <code>&lt;h1&gt;</code> (your name) · <code>&lt;h2&gt;</code> (About Me, Skills, Connect — all with matching <code>id</code> attributes) · <code>&lt;h3&gt;</code> subsections · navigation anchor links that actually work · your profile image from picsum.photos wrapped in a clickable <code>&lt;a&gt;</code> to any URL · all 4 link types (external, anchor, mailto, tel) · at least one each of mark, del, abbr, sup · a blockquote with a cite · footer with small and copyright.</div>
+      <div class="hw-q-hint">Goal: Use every tag from today. This is the profile page you'll style in Day 6–10 with CSS.</div>
+    </div>
+  </div>
+
+  <div class="hw-q">
+    <div class="hw-num">Q2</div>
+    <div>
+      <div class="hw-q-text">Create a separate <code>formatting-test.html</code> file. In it, demonstrate every formatting tag from the table: strong, em, b, i, u, mark, del, ins, small, sup, sub, abbr, blockquote, q, cite, code. Each tag used in a meaningful sentence — not just "this is <em>em</em>".</div>
+      <div class="hw-q-hint">Goal: Get muscle memory for every formatting tag. You should be able to type any of them from memory after this.</div>
+    </div>
+  </div>
+
+  <div class="hw-part">Part B — Theory (Write as HTML Comments)</div>
+
+  <div class="hw-q">
+    <div class="hw-num o">Q3</div>
+    <div>
+      <div class="hw-q-text">In a comment in your HTML file, explain in your own words: "What is the difference between a Tag, an Element, and an Attribute? Give one example of each."</div>
+      <div class="hw-q-hint">These are real interview questions. Know them cold.</div>
+    </div>
+  </div>
+
+  <div class="hw-q">
+    <div class="hw-num o">Q4</div>
+    <div>
+      <div class="hw-q-text">Write a comment explaining: "What is the difference between <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code>? When would you use each one?"</div>
+      <div class="hw-q-hint">If you can explain this clearly, you understand block vs inline.</div>
+    </div>
+  </div>
+
+  <div class="hw-q">
+    <div class="hw-num o">Q5</div>
+    <div>
+      <div class="hw-q-text">Write a comment answering: "Why should you always add <code>rel='noopener noreferrer'</code> when using <code>target='_blank'</code>? What security risk does it prevent?"</div>
+      <div class="hw-q-hint">This is asked in every front-end interview.</div>
+    </div>
+  </div>
+
+  <div class="hw-part">Part C — Research & Inspect (Go Online)</div>
+
+  <div class="hw-q">
+    <div class="hw-num o">Q6</div>
+    <div>
+      <div class="hw-q-text">Go to <strong>linkedin.com</strong>. Press F12. Find and write down (as an HTML comment in your file) the exact <code>&lt;h1&gt;</code>, one <code>&lt;h2&gt;</code>, and one <code>&lt;a&gt;</code> tag you find. What are the attributes on that anchor? Does it use <code>rel="noopener"</code>?</div>
+      <div class="hw-q-hint">Inspecting real production HTML is how senior developers learn. Build this habit now.</div>
+    </div>
+  </div>
+
+  <div class="hw-q">
+    <div class="hw-num o">Q7</div>
+    <div>
+      <div class="hw-q-text">Search online for the answer to this: "What is the difference between using <code>width</code> attribute on an <code>&lt;img&gt;</code> tag vs using <code>width</code> in CSS?" Write a 3-line explanation in a comment.</div>
+      <div class="hw-q-hint">Hint: one is HTML, one is CSS. They both work but one is the "right" approach in modern development.</div>
+    </div>
+  </div>
+
+  <div class="hw-part">★ Bonus Challenge</div>
+
+  <div class="hw-q">
+    <div class="hw-num s">★</div>
+    <div>
+      <div class="hw-q-text">Look up the <code>&lt;figure&gt;</code> and <code>&lt;figcaption&gt;</code> tags on <strong>MDN Web Docs</strong> (search: "MDN figure HTML"). Add an image to your profile page using these two tags with a proper caption. Understand why this is better than just a <code>&lt;p&gt;</code> below the image.</div>
+      <div class="hw-q-hint">These are semantic HTML5 tags — we revisit them in Day 4. Getting a head start puts you ahead of classmates.</div>
+    </div>
+  </div>
+
+  <div style="margin-top:28px; padding:16px 20px; background:white; border:1px solid var(--border); border-radius:8px; font-size:0.88rem; color:var(--muted);">
+    <strong style="color:var(--text);">For Day 3:</strong> Come with all files ready. Be prepared to share your screen and walk through your profile page. The instructor will point to any line and ask you to explain it. No copy-paste — write every line yourself.
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer-bar">
+  <span>ProAzure Software Solutions · Office 306, Gera's Imperium Alpha, Kharadi, Pune 411014</span>
+  <span>Day 2 / 60 · 02 June 2026 · Sai Randive · 9175799251 · hr@proazuresoft.com</span>
+</div>
+
+</body>
+</html>
