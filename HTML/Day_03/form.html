@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Student Registration Form</h1>
+
+<form>
+
+    <fieldset>
+        <legend>Personal Information</legend>
+
+        <label>Name:</label>
+        <input type="text" name="name" placeholder="Enter Name" required maxlength="50">
+        <br><br>
+
+        <label>Email:</label>
+        <input type="email" name="email" placeholder="Enter Email">
+        <br><br>
+
+        <label>Password:</label>
+        <input type="password" name="password">
+        <br><br>
+
+        <label>Aadhar Number</label>
+        <input type="tel" name="aadhar" id="aadhar" pattern="[0-9]{12}" maxlength="12" required>
+        <br>
+        <br>
+
+        <label>Phone:</label>
+        <input type="tel" name="phone" pattern="[0-9]{10}" maxlength="10" required>
+        <br><br>
+
+        <label>Age:</label>
+        <input type="number" min="1" max="100" required>
+        <br><br>
+
+        <label>Date of Birth:</label>
+        <input type="date">
+        <br><br>
+
+        <label>Favorite Color:</label>
+        <input type="color">
+    </fieldset>
+
+    <br>
+
+    <fieldset>
+        <legend>Preferences</legend>
+
+        <label>Gender:</label><br>
+        <input type="radio" name="gender" id="male">
+        <label for="male">Male</label>
+        <input type="radio" name="gender" id="female">
+        <label for="female">Female</label>
+        <br><br>
+
+        <label>Hobbies:</label><br>
+        <input type="checkbox" id="Coding">
+        <label for="Coding">Coding</label>
+        <input type="checkbox" id="Gaming">
+        <label for="Gaming">Gaming</label>
+        <input type="checkbox" id="Reading">
+        <label for="Reading">Reading</label>
+        <br><br>
+
+        <label>City:</label>
+        <select>
+            <option>Solapur</option>
+            <option>Pune</option>
+            <option>Mumbai</option>
+        </select>
+        <br><br>
+
+        <label>Address:</label><br>
+        <textarea rows="4" cols="30"></textarea>
+    </fieldset>
+
+    <br>
+
+    <fieldset>
+        <legend>Other Details</legend>
+
+        <label>Upload Resume:</label>
+        <input type="file">
+        <br><br>
+
+        <label>Website:</label>
+        <input type="url">
+        <br><br>
+
+        <label>Search:</label>
+        <input type="search">
+        <br><br>
+
+        <label>Experience:</label>
+        <input type="range" min="0" max="10">
+    </fieldset>
+
+    <br>
+
+    <input type="reset" value="Reset">
+    <input type="submit" value="Submit">
+
+</form>
+
+</body>
+</html>
