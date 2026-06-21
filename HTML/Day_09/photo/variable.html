@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Variable</title>
+  <style>
+    :root {
+      --main-color: rgb(106, 106, 247);
+    }
+    h1 {
+      color: var(--main-color);
+      background-color: rgb(9, 11, 9);
+      padding: clamp(10px, 34vw, 30px);
+      font-size: calc(26px + 4px);
+      font-size: clamp(16px, 5vw, 40px);
+    }
+    p {
+      color: var(--main-color);
+    }
+    button {
+      padding: 10px 20px;
+      border-radius: 15px;
+      background-color: red;
+      color: var(--main-color);
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Lorem ipsum dolor sit amet.</h1>
+  <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime, consequatur?</p>
+  <button>Hello</button>
+</body>
+
+</html>

@@ -1,0 +1,39 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  justify-content: space-between;
+  background-color: rgb(119, 52, 206);
+  border-radius: 10px;
+  padding: 10px;
+  border: 2px solid black;
+  height: 400px;
+  width: 100%;
+}
+
+div {
+  border: 2px white solid;
+  padding: 10px;
+  border-radius: 5px;
+  height: 190px;
+  width: 150px;
+}
+
+.box1 {
+  background-color: red;
+}
+.box2 {
+  background-color: pink;
+}
+.box3 {
+  background-color: gray;
+}
+.box4 {
+  background-color: blue;
+}
