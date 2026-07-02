@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 4 — Semantic HTML + SEO Basics | ProAzure Web Dev Internship</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--text:#111;--muted:#555;--light:#888;--border:#e0e0e0;--surface:#f7f7f7;--accent:#1d4ed8;--accent-light:#eff6ff;--green:#15803d;--green-light:#f0fdf4;--orange:#c2410c;--orange-light:#fff7ed;--red:#b91c1c;--red-light:#fef2f2;--purple:#6d28d9;--purple-light:#f5f3ff;--yellow:#a16207;--yellow-light:#fefce8;--code-bg:#0f172a;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"Inter",sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.75;max-width:960px;margin:0 auto;padding:0 0 80px;}
+.topbar{background:#0f172a;color:#94a3b8;padding:12px 48px;display:flex;justify-content:space-between;align-items:center;font-size:.72rem;letter-spacing:.06em;font-family:"JetBrains Mono",monospace;position:sticky;top:0;z-index:100;}
+.topbar .badge{background:var(--accent);color:#fff;padding:3px 14px;border-radius:3px;font-weight:700;font-size:.75rem;}
+.hero{padding:52px 48px 40px;border-bottom:3px solid #0f172a;}
+.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;font-family:"JetBrains Mono",monospace;}
+.hero-title{font-family:"Playfair Display",serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.15;margin-bottom:16px;}
+.hero-desc{font-size:1rem;color:var(--muted);max-width:680px;line-height:1.8;margin-bottom:24px;}
+.meta-row{display:flex;gap:24px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--border);font-size:.82rem;color:var(--muted);}
+.meta-row strong{color:var(--text);}
+.toc{margin:0 48px;border-bottom:1px solid var(--border);padding:28px 0;}
+.toc h2{font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;font-family:"JetBrains Mono",monospace;}
+.toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.toc-item{display:flex;gap:10px;padding:9px 13px;background:var(--surface);border:1px solid var(--border);border-radius:6px;}
+.toc-n{font-family:"JetBrains Mono",monospace;font-size:.68rem;color:var(--light);width:22px;flex-shrink:0;margin-top:2px;}
+.toc-l{font-size:.83rem;font-weight:600;color:var(--text);}
+.toc-s{font-size:.72rem;color:var(--muted);margin-top:1px;}
+.sec{padding:52px 48px 32px;border-bottom:1px solid var(--border);}
+.slabel{font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;font-family:"JetBrains Mono",monospace;}
+.stitle{font-family:"Playfair Display",serif;font-size:1.85rem;font-weight:700;margin-bottom:14px;line-height:1.2;}
+.sub{font-size:1.08rem;font-weight:700;color:var(--text);margin:30px 0 10px;padding-left:12px;border-left:3px solid var(--accent);line-height:1.3;}
+.sub.g{border-color:var(--green);}
+.sub.o{border-color:var(--orange);}
+.sub.p{border-color:var(--purple);}
+p.b{font-size:.95rem;color:var(--muted);line-height:1.85;margin-bottom:13px;max-width:730px;}
+code{font-family:"JetBrains Mono",monospace;background:#eef2ff;color:var(--accent);padding:1px 7px;border-radius:4px;font-size:.83em;}
+pre{background:var(--code-bg);color:#e2e8f0;font-family:"JetBrains Mono",monospace;font-size:.79rem;line-height:1.75;padding:22px 26px;border-radius:8px;margin:12px 0 20px;overflow-x:auto;position:relative;border-left:4px solid var(--accent);}
+pre .lbl{position:absolute;top:9px;right:13px;font-size:.6rem;color:#64748b;letter-spacing:.12em;text-transform:uppercase;}
+.cm{color:#64748b;font-style:italic;}
+.tg{color:#7dd3fc;}
+.at{color:#86efac;}
+.vl{color:#fda4af;}
+.tx{color:#e2e8f0;}
+.pt{color:#67e8f9;}
+.kw{color:#c084fc;}
+.box{border-radius:8px;padding:15px 19px;margin:14px 0;display:flex;gap:13px;align-items:flex-start;border:1px solid transparent;}
+.bicon{font-size:1.1rem;flex-shrink:0;margin-top:2px;}
+.bbody{flex:1;}
+.btitle{font-weight:700;font-size:.84rem;margin-bottom:4px;color:var(--text);}
+.btext{font-size:.87rem;line-height:1.7;color:var(--muted);}
+.btext code{background:rgba(0,0,0,.06);color:inherit;font-weight:600;}
+.info{background:var(--accent-light);border-color:#bfdbfe;}
+.tip{background:var(--green-light);border-color:#bbf7d0;}
+.warn{background:var(--orange-light);border-color:#fed7aa;}
+.wrong{background:var(--red-light);border-color:#fecaca;}
+.trend{background:var(--yellow-light);border-color:#fef08a;}
+.qblock{background:var(--purple-light);border:2px solid #a78bfa;border-radius:8px;padding:20px 25px;margin:26px 0;}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.qbadge{background:var(--purple);color:#fff;font-size:.67rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:4px;font-family:"JetBrains Mono",monospace;}
+.qtime{font-size:.77rem;color:var(--purple);font-weight:500;}
+.qblock ol,.qblock ul{padding-left:19px;color:var(--text);font-size:.92rem;line-height:1.8;}
+.qblock li{margin-bottom:8px;}
+.qblock p{font-size:.89rem;color:var(--muted);line-height:1.75;}
+.task{background:#fff;border:2px solid var(--accent);border-radius:8px;padding:18px 22px;margin:20px 0;}
+.task-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.task-badge{background:var(--accent);color:#fff;font-size:.67rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:4px;font-family:"JetBrains Mono",monospace;}
+.task p{font-size:.9rem;color:var(--text);line-height:1.75;}
+.task ol,.task ul{padding-left:20px;font-size:.9rem;color:var(--muted);line-height:1.8;margin-top:8px;}
+.task li{margin-bottom:6px;}
+.dtable{width:100%;border-collapse:collapse;margin:13px 0 20px;font-size:.85rem;}
+.dtable th{background:#0f172a;color:#e2e8f0;padding:10px 13px;text-align:left;font-weight:600;font-size:.77rem;letter-spacing:.04em;}
+.dtable td{padding:10px 13px;border-bottom:1px solid var(--border);color:var(--muted);vertical-align:top;line-height:1.65;}
+.dtable tr:nth-child(even) td{background:var(--surface);}
+.dtable td strong{color:var(--text);font-weight:600;}
+.dtable td code{font-size:.79em;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:17px 19px;}
+.card h4{font-size:.85rem;font-weight:700;color:var(--text);margin-bottom:9px;}
+.card p,.card li{font-size:.85rem;color:var(--muted);line-height:1.7;}
+.card ul{padding-left:17px;}
+.card li{margin-bottom:4px;}
+.card code{font-size:.77em;}
+.img-block{margin:20px 0;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface);}
+.img-block img{width:100%;display:block;object-fit:contain;background:#fff;padding:10px;max-height:420px;}
+.img-caption{padding:9px 16px;font-size:.75rem;color:var(--muted);border-top:1px solid var(--border);font-style:italic;text-align:center;background:var(--surface);}
+.hw{padding:52px 48px 32px;background:var(--surface);border-top:3px solid #0f172a;}
+.hw-title{font-family:"Playfair Display",serif;font-size:1.85rem;font-weight:700;margin-bottom:6px;}
+.hw-sub{font-size:.87rem;color:var(--muted);margin-bottom:26px;}
+.hw-part{font-size:.67rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:24px 0 11px;padding-bottom:8px;border-bottom:1px solid var(--border);font-family:"JetBrains Mono",monospace;}
+.hw-q{display:flex;gap:13px;padding:15px 18px;background:#fff;border:1px solid var(--border);border-radius:8px;margin-bottom:9px;}
+.hwn{min-width:31px;height:31px;border-radius:6px;background:var(--accent);color:#fff;font-weight:700;font-size:.78rem;font-family:"JetBrains Mono",monospace;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.hwn.g{background:var(--green);}
+.hwn.o{background:var(--orange);}
+.hwn.s{background:var(--yellow);}
+.hw-text{font-size:.91rem;color:var(--text);line-height:1.7;}
+.hw-hint{font-size:.77rem;color:var(--muted);margin-top:4px;font-style:italic;}
+.footer{background:#0f172a;color:#64748b;padding:18px 48px;display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:.67rem;margin-top:40px;flex-wrap:wrap;gap:6px;}
+@media(max-width:680px){.hero,.sec,.hw{padding:30px 22px 18px;}.toc{margin:0 22px;}.topbar,.footer{padding:10px 22px;}.two,.toc-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>PROAZURE SOFTWARE SOLUTIONS &nbsp;&middot;&nbsp; WEB DEV INTERNSHIP 2026</span>
+  <span class="badge">DAY 04 / 60</span>
+</div>
+
+<div class="hero">
+  <div class="eyebrow">Week 1 &mdash; HTML Fundamentals + GitHub</div>
+  <div class="hero-title">Semantic HTML + SEO Basics</div>
+  <p class="hero-desc">Learn why using the right HTML tags &mdash; not just divs for everything &mdash; makes your pages rank better on Google, work better for screen readers, and be far easier for teams to maintain. By the end you convert a messy div-heavy page into clean, professional semantic HTML with proper meta tags.</p>
+  <div class="meta-row">
+    <span>&#128197; <strong>04 June 2026</strong></span>
+    <span>&#9203; <strong>2 Hours</strong></span>
+    <span>&#128104;&#8205;&#127979; <strong>Sai Randive</strong></span>
+    <span>&#128196; <strong>Google Helpful Content Update 2025</strong></span>
+    <span>&#128193; <strong>week1/day4/</strong></span>
+  </div>
+</div>
+
+<div class="toc">
+  <h2>Table of Contents</h2>
+  <div class="toc-grid">
+    <div class="toc-item"><div class="toc-n">&sect;0</div><div><div class="toc-l">&#128293; Trend &mdash; Google 2025 + Semantic SEO</div><div class="toc-s">Why HTML structure is now a ranking signal</div></div></div>
+    <div class="toc-item"><div class="toc-n">&sect;1</div><div><div class="toc-l">&#128260; Day 3 Recap Quiz</div><div class="toc-s">Lists, tables, forms, labels</div></div></div>
+    <div class="toc-item"><div class="toc-n">&sect;2</div><div><div class="toc-l">&#129300; What Is Semantic HTML?</div><div class="toc-s">Meaning vs presentation, div soup explained</div></div></div>
+    <div class="toc-item"><div class="toc-n">&sect;3</div><div><div class="toc-l">&#127959; Page Structure Tags</div><div class="toc-s">header, nav, main, footer &mdash; the skeleton</div></div></div>
+    <div class="toc-item"><div class="toc-n">&sect;4</div><div><div class="toc-l">&#128196; Content Tags</div><div class="toc-s">section, article, aside, figure, figcaption, time, address</div></div></div>
+    <div class="toc-item"><div class="toc-n">&sect;5</div><div><div class="toc-l">&#128269; Why This Matters for SEO</div><div class="toc-s">How Google reads HTML, landmark roles, heading hierarchy</div></div></div>
+    <div class="toc-item"><div class="toc-n">&sect;6</div><div><div class="toc-l">&#127991; Meta Tags &mdash; Complete Guide</div><div class="toc-s">title, description, keywords, viewport, charset, robots</div></div></div>
+    <div class="toc-item"><div class="toc-n">&sect;7</div><div><div class="toc-l">&#128241; Open Graph Meta Tags</div><div class="toc-s">How your page looks on WhatsApp, LinkedIn, Twitter</div></div></div>
+    <div class="toc-item"><div class="toc-n">&sect;8</div><div><div class="toc-l">&#9855; Accessibility Basics (aria)</div><div class="toc-s">aria-label, role, lang attribute, skip links</div></div></div>
+    <div class="toc-item"><div class="toc-n">&sect;9</div><div><div class="toc-l">&#128187; Live Coding</div><div class="toc-s">Convert div-soup page to full semantic HTML</div></div></div>
+    <div class="toc-item"><div class="toc-n">&sect;10</div><div><div class="toc-l">&#9889; Recap + Day 5 Preview</div><div class="toc-s">Everything in 60 seconds</div></div></div>
+    <div class="toc-item"><div class="toc-n">&sect;11</div><div><div class="toc-l">&#128221; Homework &mdash; 10 Questions</div><div class="toc-s">Build + theory + inspect + research</div></div></div>
+  </div>
+</div>
+
+<!-- S0 TREND -->
+<div class="sec" id="s0">
+  <div class="slabel">&sect; 0 &nbsp;&middot;&nbsp; 5-Minute Spotlight</div>
+  <div class="stitle">&#128293; Google Helpful Content Update 2025 &mdash; HTML Structure Is Now a Ranking Signal</div>
+  <p class="b">Google&rsquo;s Helpful Content system (updated March 2025) now evaluates how well a page&rsquo;s HTML structure signals what the content is about &mdash; not just keywords. Pages that use semantic HTML correctly receive a measurable ranking boost. Here is the direct connection between your HTML choices and your Google ranking:</p>
+  <table class="dtable">
+    <tr><th>What Google Needs to Know</th><th>HTML Tag That Tells It</th><th>What Happens Without It</th></tr>
+    <tr><td>Main topic of the page</td><td><code>&lt;h1&gt;</code> (exactly one)</td><td>Google guesses from body text &mdash; less accurate, lower ranking</td></tr>
+    <tr><td>Navigation links</td><td><code>&lt;nav&gt;</code></td><td>Links not recognised as navigation. Sitelinks don&rsquo;t appear in search.</td></tr>
+    <tr><td>Primary content area</td><td><code>&lt;main&gt;</code></td><td>Cannot distinguish content from ads, sidebars, cookie banners</td></tr>
+    <tr><td>Standalone article / blog post</td><td><code>&lt;article&gt;</code></td><td>Posts not recognised as indexable standalone content</td></tr>
+    <tr><td>Publication date</td><td><code>&lt;time datetime=""&gt;</code></td><td>Google cannot show &ldquo;Published 2 days ago&rdquo; in search results</td></tr>
+    <tr><td>Page description (search snippet)</td><td><code>&lt;meta name="description"&gt;</code></td><td>Google writes its own snippet &mdash; usually worse than yours</td></tr>
+    <tr><td>Social media preview image</td><td><code>&lt;meta property="og:image"&gt;</code></td><td>WhatsApp/LinkedIn share shows broken thumbnail or nothing</td></tr>
+  </table>
+  <div class="box trend">
+    <div class="bicon">&#128202;</div>
+    <div class="bbody">
+      <div class="btitle">Real Numbers &mdash; Not Theory</div>
+      <div class="btext">A 2025 analysis of 10,000 websites found pages using proper semantic HTML structure ranked an average of <strong>4.2 positions higher</strong> on Google than visually identical pages built with div soup. Screen reader users &mdash; 285 million people worldwide &mdash; navigate entirely by landmark regions (header, nav, main, footer). Without semantic tags, your page is invisible to them.</div>
+    </div>
+  </div>
+</div>
+
+<!-- S1 RECAP -->
+<div class="sec" id="s1">
+  <div class="slabel">&sect; 1 &nbsp;&middot;&nbsp; Recap</div>
+  <div class="stitle">Day 3 Recap &mdash; Answer Before We Move On</div>
+  <div class="qblock">
+    <div class="qhead"><span class="qbadge">&#129504; No Peeking &mdash; 30s each</span></div>
+    <ol>
+      <li>What is the difference between <code>&lt;ul&gt;</code> and <code>&lt;ol&gt;</code>? When would you use each in a real project?</li>
+      <li>What is the difference between <code>&lt;th&gt;</code> and <code>&lt;td&gt;</code>? Why does a screen reader treat them differently?</li>
+      <li>If a table row has 4 columns and one cell uses <code>colspan="2"</code>, how many <code>&lt;td&gt;</code> tags should that row have?</li>
+      <li>Why should a login form always use <code>method="POST"</code> and never <code>method="GET"</code>?</li>
+      <li>What are the two things that happen when you correctly link a <code>&lt;label for="id"&gt;</code> to an input?</li>
+    </ol>
+  </div>
+  <div class="box tip">
+    <div class="bicon">&#10003;</div>
+    <div class="bbody">
+      <div class="btitle">Quick Answers</div>
+      <div class="btext">
+        1) ul = unordered bullets, order doesn&rsquo;t matter (nav, shopping list). ol = numbered, order matters (steps, rankings).<br>
+        2) th = header cell, bold + centred. Screen readers announce &ldquo;column header: Name&rdquo; giving context. td just reads the value.<br>
+        3) 3 td tags total (one spans 2 cols = 2+1+1 = 4 columns covered).<br>
+        4) GET appends data to URL: <code>?password=abc123</code>. Passwords visible in browser history, server logs, and to anyone watching.<br>
+        5) Screen reader announces the field name when focused. Clicking the label text moves keyboard focus to the input.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S2 WHAT IS SEMANTIC -->
+<div class="sec" id="s2">
+  <div class="slabel">&sect; 2 &nbsp;&middot;&nbsp; The Core Concept</div>
+  <div class="stitle">What Is Semantic HTML? &mdash; Meaning vs Presentation</div>
+  <p class="b">The word <strong>semantic</strong> means &ldquo;relating to meaning.&rdquo; A semantic HTML tag communicates <em>what the content is</em>, not just how it should look. Compare these two blocks &mdash; they render identically in a browser, but they mean completely different things to Google and screen readers:</p>
+
+  <div class="img-block">
+    <img src="https://i0.wp.com/www.edutechlearners.com/wp-content/uploads/2023/04/semantic-html.png" alt="Semantic HTML comparison: div soup on left versus proper semantic tags on right showing header nav main article aside footer structure" loading="lazy">
+    <div class="img-caption">Fig 2.1 &mdash; Left: Every element is a &lt;div&gt; &mdash; Google and screen readers cannot tell what anything is. Right: Semantic tags make the purpose of every section immediately clear to all tools.</div>
+  </div>
+
+  <div class="two">
+    <div>
+      <p style="font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:8px;">&#10060; Before &mdash; Div Soup (What Most Beginners Write)</p>
+      <pre style="border-color:#b91c1c;margin-top:0;"><span class="lbl">AVOID</span>
+<span class="cm">&lt;!-- Google sees: div, div, div, div... --&gt;</span>
+<span class="cm">&lt;!-- Has zero idea what any section means --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">div</span> <span class="at">class</span><span class="pt">="</span><span class="vl">header</span><span class="pt">"&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">div</span> <span class="at">class</span><span class="pt">="</span><span class="vl">logo</span><span class="pt">"&gt;</span><span class="tx">ProAzure</span><span class="pt">&lt;/</span><span class="tg">div</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">div</span> <span class="at">class</span><span class="pt">="</span><span class="vl">nav-area</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">div</span> <span class="at">class</span><span class="pt">="</span><span class="vl">nav-item</span><span class="pt">"&gt;</span><span class="tx">Home</span><span class="pt">&lt;/</span><span class="tg">div</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">div</span> <span class="at">class</span><span class="pt">="</span><span class="vl">nav-item</span><span class="pt">"&gt;</span><span class="tx">About</span><span class="pt">&lt;/</span><span class="tg">div</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;/</span><span class="tg">div</span><span class="pt">&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">div</span><span class="pt">&gt;</span>
+<span class="pt">&lt;</span><span class="tg">div</span> <span class="at">class</span><span class="pt">="</span><span class="vl">page-content</span><span class="pt">"&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">div</span> <span class="at">class</span><span class="pt">="</span><span class="vl">content-area</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">div</span> <span class="at">class</span><span class="pt">="</span><span class="vl">article-box</span><span class="pt">"&gt;</span>
+      <span class="pt">&lt;</span><span class="tg">div</span> <span class="at">class</span><span class="pt">="</span><span class="vl">article-heading</span><span class="pt">"&gt;</span><span class="tx">Our Courses</span><span class="pt">&lt;/</span><span class="tg">div</span><span class="pt">&gt;</span>
+      <span class="pt">&lt;</span><span class="tg">div</span> <span class="at">class</span><span class="pt">="</span><span class="vl">body-text</span><span class="pt">"&gt;</span><span class="tx">We offer MERN training.</span><span class="pt">&lt;/</span><span class="tg">div</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">div</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;/</span><span class="tg">div</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">div</span> <span class="at">class</span><span class="pt">="</span><span class="vl">sidebar-area</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">div</span><span class="pt">&gt;</span><span class="tx">Related posts</span><span class="pt">&lt;/</span><span class="tg">div</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;/</span><span class="tg">div</span><span class="pt">&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">div</span><span class="pt">&gt;</span>
+<span class="pt">&lt;</span><span class="tg">div</span> <span class="at">class</span><span class="pt">="</span><span class="vl">footer-area</span><span class="pt">"&gt;</span><span class="tx">&#169; 2026</span><span class="pt">&lt;/</span><span class="tg">div</span><span class="pt">&gt;</span></pre>
+    </div>
+    <div>
+      <p style="font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:8px;">&#10003; After &mdash; Semantic HTML (Professional Standard)</p>
+      <pre style="border-color:#15803d;margin-top:0;"><span class="lbl">USE THIS</span>
+<span class="cm">&lt;!-- Google instantly understands every section --&gt;</span>
+<span class="cm">&lt;!-- Screen readers navigate by landmark regions --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">header</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">ProAzure</span><span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">nav</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">#</span><span class="pt">"&gt;</span><span class="tx">Home</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">#about</span><span class="pt">"&gt;</span><span class="tx">About</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;/</span><span class="tg">nav</span><span class="pt">&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">header</span><span class="pt">&gt;</span>
+<span class="pt">&lt;</span><span class="tg">main</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">article</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">h1</span><span class="pt">&gt;</span><span class="tx">Our Courses</span><span class="pt">&lt;/</span><span class="tg">h1</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">We offer MERN training.</span><span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;/</span><span class="tg">article</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">aside</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">Related posts</span><span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;/</span><span class="tg">aside</span><span class="pt">&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">main</span><span class="pt">&gt;</span>
+<span class="pt">&lt;</span><span class="tg">footer</span><span class="pt">&gt;</span><span class="tx">&#169; 2026</span><span class="pt">&lt;/</span><span class="tg">footer</span><span class="pt">&gt;</span></pre>
+    </div>
+  </div>
+
+  <div class="box wrong">
+    <div class="bicon">&#128161;</div>
+    <div class="bbody">
+      <div class="btitle">Why CSS Class Names Are Not Enough</div>
+      <div class="btext">When you write <code>class="header"</code> on a div, that class name only means something to you and your CSS file. Browsers, Google&rsquo;s crawler, and screen readers cannot read CSS class names. The HTML tag itself is what carries universally understood meaning. Two developers on the same team might call the nav &ldquo;nav&rdquo;, &ldquo;navbar&rdquo;, &ldquo;top-menu&rdquo;, or &ldquo;navigation&rdquo; &mdash; none of those CSS names standardise anything. <code>&lt;nav&gt;</code> always means navigation to every tool on every browser.</div>
+    </div>
+  </div>
+
+  <div class="qblock">
+    <div class="qhead"><span class="qbadge">&#129300; Think</span><span class="qtime">1 minute &mdash; discuss with neighbour</span></div>
+    <p>If you have a team of 5 developers and each one uses different class names for the same type of section (header, page-top, hero-area, top-section, masthead), what problems does this create? How does using a semantic tag like <code>&lt;header&gt;</code> solve all of these problems at once?</p>
+  </div>
+</div>
+
+<!-- S3 PAGE STRUCTURE TAGS -->
+<div class="sec" id="s3">
+  <div class="slabel">&sect; 3 &nbsp;&middot;&nbsp; Page Structure Tags</div>
+  <div class="stitle">The Skeleton &mdash; header, nav, main, footer</div>
+  <p class="b">Every webpage has a predictable structure: a branded top area, navigation, the main content, and a bottom footer. HTML5 gives us dedicated tags for each of these. Together they form the structural skeleton that every browser and search engine understands.</p>
+
+  <div class="img-block">
+    <img src="https://www.w3schools.com/html/img_sem_elements.gif" alt="HTML5 semantic page layout showing header at top, nav below header, main content area with article and aside sections, footer at bottom" loading="lazy">
+    <div class="img-caption">Fig 3.1 &mdash; The standard HTML5 semantic page layout. Every element has a dedicated tag that communicates its purpose. This is the structure every professional website uses.</div>
+  </div>
+
+  <div class="sub">3.1 &mdash; &lt;header&gt; &mdash; The Site Header</div>
+  <p class="b">The <code>&lt;header&gt;</code> element represents the introductory content of a page or section. It typically contains the logo, site name, and primary navigation. A page can have multiple headers (one for the page, one inside an article) but there should usually be only one main site header.</p>
+
+  <pre><span class="lbl">HTML &mdash; header tag</span>
+<span class="pt">&lt;</span><span class="tg">header</span><span class="pt">&gt;</span>
+  <span class="cm">&lt;!-- Logo area --&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">/</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">img</span> <span class="at">src</span><span class="pt">="</span><span class="vl">logo.png</span><span class="pt">"</span> <span class="at">alt</span><span class="pt">="</span><span class="vl">ProAzure Software Solutions</span><span class="pt">"</span> <span class="at">width</span><span class="pt">="</span><span class="vl">120</span><span class="pt">"&gt;</span>
+  <span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;</span>
+
+  <span class="cm">&lt;!-- Site title --&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">h1</span><span class="pt">&gt;</span><span class="tx">ProAzure Software Solutions</span><span class="pt">&lt;/</span><span class="tg">h1</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">Web Development &amp; Training | Kharadi, Pune</span><span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">header</span><span class="pt">&gt;</span>
+<span class="cm">&lt;!-- Screen readers announce this as a "banner" landmark --&gt;</span></pre>
+
+  <div class="sub">3.2 &mdash; &lt;nav&gt; &mdash; Navigation</div>
+  <p class="b"><code>&lt;nav&gt;</code> wraps a set of navigation links. A page can have more than one <code>&lt;nav&gt;</code> &mdash; for example, one for the main site menu and one for breadcrumbs or a sidebar menu. Only use it for major navigation blocks, not for every group of links.</p>
+
+  <pre><span class="lbl">HTML &mdash; nav tag with a real ul-based menu</span>
+<span class="pt">&lt;</span><span class="tg">nav</span><span class="pt">&gt;</span>
+  <span class="cm">&lt;!-- Navigation is almost always a ul with li + a tags --&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">ul</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">/</span><span class="pt">"&gt;</span><span class="tx">Home</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">/about</span><span class="pt">"&gt;</span><span class="tx">About</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">/courses</span><span class="pt">"&gt;</span><span class="tx">Courses</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">/contact</span><span class="pt">"&gt;</span><span class="tx">Contact</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;/</span><span class="tg">ul</span><span class="pt">&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">nav</span><span class="pt">&gt;</span>
+<span class="cm">&lt;!-- Screen readers announce this as a "navigation" landmark --&gt;</span>
+<span class="cm">&lt;!-- Users can jump directly to this section with keyboard shortcuts --&gt;</span></pre>
+
+  <div class="sub">3.3 &mdash; &lt;main&gt; &mdash; Primary Content</div>
+  <p class="b"><code>&lt;main&gt;</code> contains the dominant content of the page &mdash; what is unique about this specific page, as opposed to content repeated across pages (like header and footer). <strong>There must be exactly one <code>&lt;main&gt;</code> per page.</strong> It should not be inside header, footer, nav, article, or aside.</p>
+
+  <pre><span class="lbl">HTML &mdash; main tag</span>
+<span class="pt">&lt;</span><span class="tg">main</span><span class="pt">&gt;</span>
+  <span class="cm">&lt;!-- Everything unique about THIS page goes here --&gt;</span>
+  <span class="cm">&lt;!-- This is what Google indexes as the page content --&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">h1</span><span class="pt">&gt;</span><span class="tx">MERN Stack Web Dev Course &mdash; 12 Weeks</span><span class="pt">&lt;/</span><span class="tg">h1</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">Learn full-stack development from HTML to deployment...</span><span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">main</span><span class="pt">&gt;</span>
+<span class="cm">&lt;!-- Exactly ONE main per page. Screen readers jump here with a single key. --&gt;</span></pre>
+
+  <div class="sub">3.4 &mdash; &lt;footer&gt; &mdash; The Page Footer</div>
+  <p class="b"><code>&lt;footer&gt;</code> represents the closing content of a page or section. It typically contains copyright information, contact details, secondary links, and legal notices. Like <code>&lt;header&gt;</code>, a page can technically have multiple footers (one for the page, one per article), but usually there is one main footer.</p>
+
+  <pre><span class="lbl">HTML &mdash; footer tag</span>
+<span class="pt">&lt;</span><span class="tg">footer</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">&amp;copy; 2026 ProAzure Software Solutions Limited</span><span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">address</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">Office No. 306, Gera&rsquo;s Imperium Alpha, Kharadi, Pune 411014</span><span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">Email: </span><span class="pt">&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">mailto:hr@proazuresoft.com</span><span class="pt">"&gt;</span><span class="tx">hr@proazuresoft.com</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;/</span><span class="tg">address</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">nav</span><span class="pt">&gt;</span>
+    <span class="cm">&lt;!-- Footer can have its own nav for secondary links --&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">/privacy</span><span class="pt">"&gt;</span><span class="tx">Privacy Policy</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">/terms</span><span class="pt">"&gt;</span><span class="tx">Terms</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;/</span><span class="tg">nav</span><span class="pt">&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">footer</span><span class="pt">&gt;</span></pre>
+
+  <div class="task">
+    <div class="task-head"><span class="task-badge">&#9997; Task &mdash; Write Now</span><span style="font-size:.78rem;color:var(--muted);">4 minutes</span></div>
+    <p>Create <code>week1/day4/skeleton.html</code>. Build a complete page skeleton using only semantic structure tags &mdash; no content yet, just the frame:</p>
+    <ol>
+      <li><code>&lt;header&gt;</code> with a logo image (use picsum.photos/100/40) and an <code>&lt;h1&gt;</code> with your site name</li>
+      <li><code>&lt;nav&gt;</code> inside the header with a <code>&lt;ul&gt;</code> of 4 nav links: Home, About, Courses, Contact</li>
+      <li><code>&lt;main&gt;</code> with a placeholder <code>&lt;h1&gt;</code> and a <code>&lt;p&gt;</code></li>
+      <li><code>&lt;footer&gt;</code> with a copyright line and an email anchor link</li>
+    </ol>
+    <p>Open with Live Server. Does it look structured? Now check: can you visually distinguish each section? (You cannot yet without CSS &mdash; that is Day 6. But the HTML structure is correct.)</p>
+  </div>
+</div>
+
+<!-- S4 CONTENT TAGS -->
+<div class="sec" id="s4">
+  <div class="slabel">&sect; 4 &nbsp;&middot;&nbsp; Content Tags</div>
+  <div class="stitle">Content Sectioning &mdash; section, article, aside, figure, time, address</div>
+  <p class="b">Inside <code>&lt;main&gt;</code>, we further organise content using these semantic tags. Each one communicates a specific kind of content to browsers, search engines, and screen readers.</p>
+
+  <div class="sub">4.1 &mdash; &lt;section&gt; vs &lt;article&gt; &mdash; The Confusion Explained</div>
+
+  <div class="img-block">
+    <img src="https://internetingishard.netlify.app/html-semantic-elements-ebb2b7.png" alt="HTML5 section vs article vs aside elements explained with visual layout showing how they nest inside main element" loading="lazy">
+    <div class="img-caption">Fig 4.1 &mdash; How section, article, and aside relate to each other inside main. Articles are standalone content. Sections group related content. Aside is supplementary.</div>
+  </div>
+
+  <table class="dtable">
+    <tr><th>Tag</th><th>When to Use It</th><th>Test to Decide</th></tr>
+    <tr><td><code>&lt;section&gt;</code></td><td>A thematic grouping of content that belongs together. Has a heading. Part of the page, not standalone.</td><td>Would this make sense as a chapter in a book? Use section.</td></tr>
+    <tr><td><code>&lt;article&gt;</code></td><td>Self-contained, independently distributable content. Blog posts, news articles, product cards, comments.</td><td>Could you paste this into another website and it still makes sense alone? Use article.</td></tr>
+    <tr><td><code>&lt;aside&gt;</code></td><td>Content tangentially related to the main content &mdash; sidebars, related links, pull quotes, ads, author bios.</td><td>If you removed it, would the main content still be complete? Use aside.</td></tr>
+    <tr><td><code>&lt;figure&gt;</code></td><td>Self-contained content referenced from the main flow &mdash; images, diagrams, code examples, charts.</td><td>Does this content have a caption? Use figure + figcaption.</td></tr>
+    <tr><td><code>&lt;figcaption&gt;</code></td><td>Caption or description for a figure element. Must be first or last child of figure.</td><td>Always pair with figure when captioning an image.</td></tr>
+    <tr><td><code>&lt;time&gt;</code></td><td>A specific date, time, or duration. The datetime attribute provides machine-readable format for search engines.</td><td>Is there a date or time? Use time with datetime attribute.</td></tr>
+    <tr><td><code>&lt;address&gt;</code></td><td>Contact information for a person or organisation. Usually goes in the footer.</td><td>Is this a mailing address or contact info? Use address.</td></tr>
+  </table>
+
+  <div class="sub">4.2 &mdash; section and article in Code</div>
+  <pre><span class="lbl">HTML &mdash; section vs article, clearly demonstrated</span>
+<span class="pt">&lt;</span><span class="tg">main</span><span class="pt">&gt;</span>
+
+  <span class="cm">&lt;!-- SECTION: groups related content on this page --&gt;</span>
+  <span class="cm">&lt;!-- Always give section a heading (h2, h3 etc) --&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">section</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">h2</span><span class="pt">&gt;</span><span class="tx">Our Latest Blog Posts</span><span class="pt">&lt;/</span><span class="tg">h2</span><span class="pt">&gt;</span>
+
+    <span class="cm">&lt;!-- ARTICLE: each blog post is standalone, independently shareable --&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">article</span><span class="pt">&gt;</span>
+      <span class="pt">&lt;</span><span class="tg">header</span><span class="pt">&gt;</span>
+        <span class="cm">&lt;!-- header INSIDE article = article header, not page header --&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">h3</span><span class="pt">&gt;</span><span class="tx">How to Build a REST API with Node.js</span><span class="pt">&lt;/</span><span class="tg">h3</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">By Sai Randive &mdash; Published </span>
+          <span class="pt">&lt;</span><span class="tg">time</span> <span class="at">datetime</span><span class="pt">="</span><span class="vl">2026-06-01</span><span class="pt">"&gt;</span><span class="tx">June 1, 2026</span><span class="pt">&lt;/</span><span class="tg">time</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+      <span class="pt">&lt;/</span><span class="tg">header</span><span class="pt">&gt;</span>
+
+      <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">In this tutorial we build a complete REST API using Express.js...</span><span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+
+      <span class="cm">&lt;!-- FIGURE + FIGCAPTION: image with a caption --&gt;</span>
+      <span class="pt">&lt;</span><span class="tg">figure</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">img</span>
+          <span class="at">src</span><span class="pt">="</span><span class="vl">https://picsum.photos/seed/api/600/300</span><span class="pt">"</span>
+          <span class="at">alt</span><span class="pt">="</span><span class="vl">Code editor showing Node.js REST API setup</span><span class="pt">"</span>
+          <span class="at">width</span><span class="pt">="</span><span class="vl">600</span><span class="pt">"</span>
+          <span class="at">loading</span><span class="pt">="</span><span class="vl">lazy</span><span class="pt">"</span>
+        <span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">figcaption</span><span class="pt">&gt;</span><span class="tx">Node.js and Express setup for a basic REST API</span><span class="pt">&lt;/</span><span class="tg">figcaption</span><span class="pt">&gt;</span>
+      <span class="pt">&lt;/</span><span class="tg">figure</span><span class="pt">&gt;</span>
+
+      <span class="pt">&lt;</span><span class="tg">footer</span><span class="pt">&gt;</span>
+        <span class="cm">&lt;!-- footer INSIDE article = article metadata/footer --&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">Tags: Node.js, Express, REST, API</span><span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+      <span class="pt">&lt;/</span><span class="tg">footer</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">article</span><span class="pt">&gt;</span>
+
+    <span class="pt">&lt;</span><span class="tg">article</span><span class="pt">&gt;</span>
+      <span class="pt">&lt;</span><span class="tg">header</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">h3</span><span class="pt">&gt;</span><span class="tx">CSS Flexbox vs Grid &mdash; When to Use Which</span><span class="pt">&lt;/</span><span class="tg">h3</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">Published </span><span class="pt">&lt;</span><span class="tg">time</span> <span class="at">datetime</span><span class="pt">="</span><span class="vl">2026-05-28</span><span class="pt">"&gt;</span><span class="tx">May 28, 2026</span><span class="pt">&lt;/</span><span class="tg">time</span><span class="pt">&gt;&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+      <span class="pt">&lt;/</span><span class="tg">header</span><span class="pt">&gt;</span>
+      <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">Flexbox is 1-dimensional. Grid is 2-dimensional. Here is when to use each...</span><span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">article</span><span class="pt">&gt;</span>
+
+  <span class="pt">&lt;/</span><span class="tg">section</span><span class="pt">&gt;</span>
+
+  <span class="cm">&lt;!-- ASIDE: related content, tangential to main content --&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">aside</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">h2</span><span class="pt">&gt;</span><span class="tx">About the Author</span><span class="pt">&lt;/</span><span class="tg">h2</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">Sai Randive is a full-stack developer and instructor at ProAzure.</span><span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">h2</span><span class="pt">&gt;</span><span class="tx">Popular Articles</span><span class="pt">&lt;/</span><span class="tg">h2</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">ul</span><span class="pt">&gt;</span>
+      <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">#</span><span class="pt">"&gt;</span><span class="tx">HTML in 1 Day</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+      <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">#</span><span class="pt">"&gt;</span><span class="tx">CSS Flexbox Guide</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+      <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">#</span><span class="pt">"&gt;</span><span class="tx">JavaScript for Beginners</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">ul</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;/</span><span class="tg">aside</span><span class="pt">&gt;</span>
+
+<span class="pt">&lt;/</span><span class="tg">main</span><span class="pt">&gt;</span></pre>
+
+  <div class="box info">
+    <div class="bicon">&#128161;</div>
+    <div class="bbody">
+      <div class="btitle">header and footer Can Appear Multiple Times</div>
+      <div class="btext">Unlike <code>&lt;main&gt;</code> (only one per page), <code>&lt;header&gt;</code> and <code>&lt;footer&gt;</code> can appear multiple times. A page can have a site-level <code>&lt;header&gt;</code>, and each <code>&lt;article&gt;</code> inside can have its own <code>&lt;header&gt;</code> (for the article title and date) and its own <code>&lt;footer&gt;</code> (for tags and author). They are contextual &mdash; their meaning depends on where they appear.</div>
+    </div>
+  </div>
+
+  <div class="sub">4.3 &mdash; &lt;time&gt; &mdash; Machine-Readable Dates</div>
+  <pre><span class="lbl">HTML &mdash; time element with datetime attribute</span>
+<span class="cm">&lt;!-- Without time tag &mdash; Google cannot understand this date --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">Posted on June 4, 2026</span><span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+
+<span class="cm">&lt;!-- With time tag &mdash; Google reads datetime and shows "2 days ago" in search --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">Posted on </span><span class="pt">&lt;</span><span class="tg">time</span> <span class="at">datetime</span><span class="pt">="</span><span class="vl">2026-06-04</span><span class="pt">"&gt;</span><span class="tx">June 4, 2026</span><span class="pt">&lt;/</span><span class="tg">time</span><span class="pt">&gt;&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+<span class="cm">&lt;!-- datetime format: YYYY-MM-DD --&gt;</span>
+
+<span class="cm">&lt;!-- With time for a specific time --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">Class starts at </span><span class="pt">&lt;</span><span class="tg">time</span> <span class="at">datetime</span><span class="pt">="</span><span class="vl">14:00</span><span class="pt">"&gt;</span><span class="tx">2:00 PM</span><span class="pt">&lt;/</span><span class="tg">time</span><span class="pt">&gt;&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+
+<span class="cm">&lt;!-- Full datetime with timezone --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">time</span> <span class="at">datetime</span><span class="pt">="</span><span class="vl">2026-06-04T14:00:00+05:30</span><span class="pt">"&gt;</span><span class="tx">Wednesday 4 June 2026 at 2pm IST</span><span class="pt">&lt;/</span><span class="tg">time</span><span class="pt">&gt;</span></pre>
+
+  <div class="sub">4.4 &mdash; &lt;figure&gt; and &lt;figcaption&gt; &mdash; Images with Meaning</div>
+  <pre><span class="lbl">HTML &mdash; figure vs plain img</span>
+<span class="cm">&lt;!-- WITHOUT figure: image and caption are unconnected --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">img</span> <span class="at">src</span><span class="pt">="</span><span class="vl">chart.png</span><span class="pt">"</span> <span class="at">alt</span><span class="pt">="</span><span class="vl">Sales chart Q1 2026</span><span class="pt">"</span> <span class="at">width</span><span class="pt">="</span><span class="vl">500</span><span class="pt">"&gt;</span>
+<span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">Figure 1: Q1 2026 sales by region</span><span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+<span class="cm">&lt;!-- Google doesn&rsquo;t know this p is a caption for that img --&gt;</span>
+
+<span class="cm">&lt;!-- WITH figure + figcaption: semantically linked --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">figure</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">img</span>
+    <span class="at">src</span><span class="pt">="</span><span class="vl">https://picsum.photos/seed/chart/600/300</span><span class="pt">"</span>
+    <span class="at">alt</span><span class="pt">="</span><span class="vl">Bar chart showing ProAzure course enrollment by month in 2026</span><span class="pt">"</span>
+    <span class="at">width</span><span class="pt">="</span><span class="vl">600</span><span class="pt">"</span>
+    <span class="at">loading</span><span class="pt">="</span><span class="vl">lazy</span><span class="pt">"</span>
+  <span class="pt">&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">figcaption</span><span class="pt">&gt;</span><span class="tx">Figure 1: Monthly course enrollment at ProAzure, Jan&ndash;Jun 2026</span><span class="pt">&lt;/</span><span class="tg">figcaption</span><span class="pt">&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">figure</span><span class="pt">&gt;</span>
+<span class="cm">&lt;!-- Google understands the caption belongs to this specific image --&gt;</span>
+<span class="cm">&lt;!-- figcaption goes inside figure, either before or after the img --&gt;</span></pre>
+
+  <div class="qblock">
+    <div class="qhead"><span class="qbadge">&#129300; Decide</span><span class="qtime">3 minutes &mdash; discuss before answering</span></div>
+    <ol>
+      <li>A page lists 6 blog posts. Should each post be a <code>&lt;section&gt;</code> or an <code>&lt;article&gt;</code>? What is the deciding factor?</li>
+      <li>A sidebar shows &ldquo;Related Products&rdquo; on a product page. Is that <code>&lt;section&gt;</code> or <code>&lt;aside&gt;</code>? Why?</li>
+      <li>You have a news site. The homepage has a section called &ldquo;Breaking News&rdquo; with 5 news items inside. What tag wraps the whole &ldquo;Breaking News&rdquo; block? What tag wraps each individual news item?</li>
+    </ol>
+  </div>
+
+  <div class="task">
+    <div class="task-head"><span class="task-badge">&#9997; Task &mdash; Build Now</span><span style="font-size:.78rem;color:var(--muted);">6 minutes</span></div>
+    <p>Add to your <code>skeleton.html</code> inside the <code>&lt;main&gt;</code>:</p>
+    <ol>
+      <li>A <code>&lt;section&gt;</code> titled &ldquo;Our Courses&rdquo; (h2) with two <code>&lt;article&gt;</code> elements inside. Each article has its own header with h3 title and <code>&lt;time datetime=""&gt;</code>, a paragraph of content, and a figure with figcaption using a picsum.photos image.</li>
+      <li>An <code>&lt;aside&gt;</code> after the section with &ldquo;About the Instructor&rdquo; and a short bio paragraph.</li>
+      <li>Make sure the overall page uses: header &gt; nav &gt; ul &gt; li &gt; a structure for navigation. Add proper <code>&lt;footer&gt;</code> with <code>&lt;address&gt;</code> and copyright.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- S5 SEO -->
+<div class="sec" id="s5">
+  <div class="slabel">&sect; 5 &nbsp;&middot;&nbsp; SEO Explained</div>
+  <div class="stitle">How Google Actually Reads Your HTML</div>
+  <p class="b">When Googlebot crawls your webpage it reads the HTML from top to bottom, looking for structural signals. Understanding this process explains exactly why semantic HTML matters and what decisions you should make when writing every page.</p>
+
+  <div class="img-block">
+    <img src="https://static.semrush.com/blog/uploads/media/96/34/9634e16f37b925ca2fc11f279e3fb316/heading-tags.png" alt="HTML heading tags h1 through h6 showing how Google uses heading hierarchy to understand page structure and SEO" loading="lazy">
+    <div class="img-caption">Fig 5.1 &mdash; Google uses heading levels exactly like a table of contents. h1 = main topic. h2 = major subtopics. h3 = sub-subtopics. The structure must be logical, never skipped.</div>
+  </div>
+
+  <div class="sub">5.1 &mdash; The Heading Hierarchy Rule &mdash; Critical for SEO</div>
+  <p class="b">Google reads headings as a document outline &mdash; like chapters and sub-chapters in a book. Your heading structure must be logical. Jumping from h1 directly to h4 is like having Chapter 1 jump to Sub-sub-sub-section 4 with nothing in between &mdash; it confuses the crawler.</p>
+
+  <div class="two">
+    <div>
+      <p style="font-size:.78rem;font-weight:700;color:var(--red);margin-bottom:8px;">&#10060; Wrong heading hierarchy</p>
+      <pre style="border-color:#b91c1c;margin-top:0;font-size:.75rem;">
+<span class="pt">&lt;</span><span class="tg">h1</span><span class="pt">&gt;</span><span class="tx">ProAzure Courses</span><span class="pt">&lt;/</span><span class="tg">h1</span><span class="pt">&gt;</span>
+<span class="cm">&lt;!-- skipped h2 entirely --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">h4</span><span class="pt">&gt;</span><span class="tx">Web Development</span><span class="pt">&lt;/</span><span class="tg">h4</span><span class="pt">&gt;</span>
+<span class="cm">&lt;!-- went back up --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">h2</span><span class="pt">&gt;</span><span class="tx">About Us</span><span class="pt">&lt;/</span><span class="tg">h2</span><span class="pt">&gt;</span>
+<span class="cm">&lt;!-- two h1s --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">h1</span><span class="pt">&gt;</span><span class="tx">Contact</span><span class="pt">&lt;/</span><span class="tg">h1</span><span class="pt">&gt;</span></pre>
+    </div>
+    <div>
+      <p style="font-size:.78rem;font-weight:700;color:var(--green);margin-bottom:8px;">&#10003; Correct heading hierarchy</p>
+      <pre style="border-color:#15803d;margin-top:0;font-size:.75rem;">
+<span class="pt">&lt;</span><span class="tg">h1</span><span class="pt">&gt;</span><span class="tx">ProAzure Courses</span><span class="pt">&lt;/</span><span class="tg">h1</span><span class="pt">&gt;</span>
+<span class="cm">&lt;!-- major section --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">h2</span><span class="pt">&gt;</span><span class="tx">Web Development Track</span><span class="pt">&lt;/</span><span class="tg">h2</span><span class="pt">&gt;</span>
+<span class="cm">&lt;!-- subsection --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">h3</span><span class="pt">&gt;</span><span class="tx">HTML &amp; CSS</span><span class="pt">&lt;/</span><span class="tg">h3</span><span class="pt">&gt;</span>
+<span class="pt">&lt;</span><span class="tg">h3</span><span class="pt">&gt;</span><span class="tx">JavaScript</span><span class="pt">&lt;/</span><span class="tg">h3</span><span class="pt">&gt;</span>
+<span class="cm">&lt;!-- new major section --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">h2</span><span class="pt">&gt;</span><span class="tx">About Us</span><span class="pt">&lt;/</span><span class="tg">h2</span><span class="pt">&gt;</span></pre>
+    </div>
+  </div>
+
+  <div class="sub">5.2 &mdash; What Google Uses to Rank Your Page</div>
+  <table class="dtable">
+    <tr><th>Ranking Signal</th><th>HTML Element</th><th>Best Practice</th></tr>
+    <tr><td>Page topic</td><td><code>&lt;h1&gt;</code></td><td>Include your main keyword. Use exactly once. Make it descriptive.</td></tr>
+    <tr><td>Content structure</td><td><code>&lt;h2&gt;, &lt;h3&gt;</code></td><td>Include secondary keywords naturally. Logical hierarchy, never skip levels.</td></tr>
+    <tr><td>Page description</td><td><code>&lt;meta name="description"&gt;</code></td><td>50&ndash;160 characters. Include primary keyword. Compelling enough to click.</td></tr>
+    <tr><td>Browser tab title</td><td><code>&lt;title&gt;</code></td><td>50&ndash;60 characters. Format: &ldquo;Page Topic | Site Name&rdquo;. Include keyword.</td></tr>
+    <tr><td>Image relevance</td><td><code>alt</code> attribute on <code>&lt;img&gt;</code></td><td>Descriptive alt text with keywords naturally. Helps Google Images ranking.</td></tr>
+    <tr><td>Link context</td><td>Anchor link text</td><td>Never use &ldquo;click here&rdquo;. Use descriptive text: &ldquo;Read our HTML tutorial&rdquo;.</td></tr>
+    <tr><td>Content freshness</td><td><code>&lt;time datetime&gt;</code></td><td>Always mark publication dates on articles and blog posts.</td></tr>
+    <tr><td>Site structure</td><td><code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code></td><td>Helps Google understand site hierarchy and generate sitelinks.</td></tr>
+  </table>
+
+  <div class="qblock">
+    <div class="qhead"><span class="qbadge">&#128269; Inspect a Real Site</span><span class="qtime">4 minutes &mdash; F12 required</span></div>
+    <ol>
+      <li>Open <strong>proazuresoft.com</strong> (or any company site). Press F12 &rarr; Elements. Find the <code>&lt;h1&gt;</code>. Is it the main topic? Is there only one? Does it contain a keyword someone would search for?</li>
+      <li>Look at the <code>&lt;title&gt;</code> tag in the head. Does it follow the &ldquo;Page Topic | Site Name&rdquo; format? How many characters is it?</li>
+      <li>Check if they use <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code> or just divs. Write your findings as a comment in your HTML file.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- S6 META TAGS -->
+<div class="sec" id="s6">
+  <div class="slabel">&sect; 6 &nbsp;&middot;&nbsp; Meta Tags</div>
+  <div class="stitle">Meta Tags &mdash; The Complete Head Section Guide</div>
+  <p class="b">Everything inside <code>&lt;head&gt;</code> is invisible to the user on screen, but it is read by browsers, search engines, and social media platforms. Getting the head section right is the difference between appearing on page 1 or page 10 of Google search results.</p>
+
+  <div class="img-block">
+    <img src="https://ahrefs.com/blog/wp-content/uploads/2021/02/meta-description-tag-example.png" alt="Meta description tag example showing how it appears in Google search results snippet below the title" loading="lazy">
+    <div class="img-caption">Fig 6.1 &mdash; The meta description tag directly controls the text shown below your title in Google search results. Write it like ad copy &mdash; it determines whether users click your link.</div>
+  </div>
+
+  <div class="sub">6.1 &mdash; Every Important Meta Tag with Code</div>
+
+  <pre><span class="lbl">HTML &mdash; complete professional head section</span>
+<span class="pt">&lt;</span><span class="tg">head</span><span class="pt">&gt;</span>
+
+  <span class="cm">&lt;!-- ======= ENCODING &amp; VIEWPORT (ALWAYS FIRST) ======= --&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">meta</span> <span class="at">charset</span><span class="pt">="</span><span class="vl">UTF-8</span><span class="pt">"&gt;</span>
+  <span class="cm">&lt;!-- UTF-8 supports every language: Hindi, Arabic, emoji, everything --&gt;</span>
+
+  <span class="pt">&lt;</span><span class="tg">meta</span> <span class="at">name</span><span class="pt">="</span><span class="vl">viewport</span><span class="pt">"</span> <span class="at">content</span><span class="pt">="</span><span class="vl">width=device-width, initial-scale=1.0</span><span class="pt">"&gt;</span>
+  <span class="cm">&lt;!-- Without this: page renders zoomed out on mobile. Required for responsive design. --&gt;</span>
+
+  <span class="cm">&lt;!-- ======= BROWSER TAB TITLE ======= --&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">title</span><span class="pt">&gt;</span><span class="tx">MERN Stack Web Dev Course Pune | ProAzure Software Solutions</span><span class="pt">&lt;/</span><span class="tg">title</span><span class="pt">&gt;</span>
+  <span class="cm">&lt;!-- 50-60 characters. Format: "Keyword Topic | Brand Name" --&gt;</span>
+  <span class="cm">&lt;!-- This text appears in Google search results as the blue clickable link --&gt;</span>
+
+  <span class="cm">&lt;!-- ======= SEO META TAGS ======= --&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">meta</span>
+    <span class="at">name</span><span class="pt">="</span><span class="vl">description</span><span class="pt">"</span>
+    <span class="at">content</span><span class="pt">="</span><span class="vl">Learn MERN stack web development in 12 weeks at ProAzure, Pune. HTML, CSS, JavaScript, React, Node.js, MongoDB. Beginner-friendly. Enroll today.</span><span class="pt">"</span>
+  <span class="pt">&gt;</span>
+  <span class="cm">&lt;!-- 50-160 characters. This is the text shown below your title in Google. --&gt;</span>
+  <span class="cm">&lt;!-- Write it like ad copy. Include your main keyword. Make it compelling. --&gt;</span>
+
+  <span class="pt">&lt;</span><span class="tg">meta</span>
+    <span class="at">name</span><span class="pt">="</span><span class="vl">keywords</span><span class="pt">"</span>
+    <span class="at">content</span><span class="pt">="</span><span class="vl">web development course Pune, MERN stack training, HTML CSS JavaScript course, ProAzure internship</span><span class="pt">"</span>
+  <span class="pt">&gt;</span>
+  <span class="cm">&lt;!-- Keywords meta is largely ignored by Google since 2009 --&gt;</span>
+  <span class="cm">&lt;!-- Still useful for Bing and some internal site search systems --&gt;</span>
+
+  <span class="pt">&lt;</span><span class="tg">meta</span> <span class="at">name</span><span class="pt">="</span><span class="vl">author</span><span class="pt">"</span> <span class="at">content</span><span class="pt">="</span><span class="vl">Sai Randive</span><span class="pt">"&gt;</span>
+  <span class="cm">&lt;!-- Used by browsers and some tools to identify the page author --&gt;</span>
+
+  <span class="pt">&lt;</span><span class="tg">meta</span> <span class="at">name</span><span class="pt">="</span><span class="vl">robots</span><span class="pt">"</span> <span class="at">content</span><span class="pt">="</span><span class="vl">index, follow</span><span class="pt">"&gt;</span>
+  <span class="cm">&lt;!-- Tells search engines: index this page AND follow its links --&gt;</span>
+  <span class="cm">&lt;!-- Other values: noindex (don&rsquo;t show in search), nofollow (don&rsquo;t follow links) --&gt;</span>
+
+  <span class="pt">&lt;</span><span class="tg">meta</span> <span class="at">name</span><span class="pt">="</span><span class="vl">theme-color</span><span class="pt">"</span> <span class="at">content</span><span class="pt">="</span><span class="vl">#1d4ed8</span><span class="pt">"&gt;</span>
+  <span class="cm">&lt;!-- Sets the browser chrome colour on mobile (address bar colour on Android) --&gt;</span>
+
+  <span class="cm">&lt;!-- ======= CSS LINK ======= --&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">link</span> <span class="at">rel</span><span class="pt">="</span><span class="vl">stylesheet</span><span class="pt">"</span> <span class="at">href</span><span class="pt">="</span><span class="vl">styles.css</span><span class="pt">"&gt;</span>
+  <span class="cm">&lt;!-- This is how we link external CSS files (Week 2) --&gt;</span>
+
+  <span class="cm">&lt;!-- ======= FAVICON (tab icon) ======= --&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">link</span> <span class="at">rel</span><span class="pt">="</span><span class="vl">icon</span><span class="pt">"</span> <span class="at">type</span><span class="pt">="</span><span class="vl">image/png</span><span class="pt">"</span> <span class="at">href</span><span class="pt">="</span><span class="vl">favicon.png</span><span class="pt">"&gt;</span>
+  <span class="cm">&lt;!-- The small icon shown in the browser tab --&gt;</span>
+
+<span class="pt">&lt;/</span><span class="tg">head</span><span class="pt">&gt;</span></pre>
+
+  <div class="sub">6.2 &mdash; The &lt;title&gt; and description Tags &mdash; Your Google Ad</div>
+  <p class="b">Think of your <code>&lt;title&gt;</code> and <code>&lt;meta name="description"&gt;</code> as a free Google ad. Every time your page appears in search results, users see exactly these two pieces of text and decide whether to click. Here are the rules professionals follow:</p>
+
+  <table class="dtable">
+    <tr><th>Tag</th><th>Ideal Length</th><th>What to Include</th><th>Common Mistake</th></tr>
+    <tr><td><code>&lt;title&gt;</code></td><td>50&ndash;60 characters</td><td>Primary keyword + brand name. Format: &ldquo;Topic | Brand&rdquo;</td><td>Too long (Google cuts it off with &hellip;). Too vague (&ldquo;Home&rdquo;, &ldquo;Page 1&rdquo;).</td></tr>
+    <tr><td><code>name="description"</code></td><td>50&ndash;160 characters</td><td>What you offer + who it&rsquo;s for + a call to action</td><td>Too short (looks lazy). Keyword stuffing. Just repeating the title.</td></tr>
+  </table>
+
+  <div class="qblock">
+    <div class="qhead"><span class="qbadge">&#9997; Write Now</span><span class="qtime">2 minutes</span></div>
+    <p>Open your <code>skeleton.html</code>. Write a proper <code>&lt;title&gt;</code> and <code>&lt;meta name="description"&gt;</code> for a fictional &ldquo;ProAzure Web Dev Course&rdquo; page. Your title must be 50&ndash;60 characters and include the keyword &ldquo;web development&rdquo;. Your description must be 50&ndash;160 characters and include a call to action. Count the characters to verify.</p>
+  </div>
+</div>
+
+<!-- S7 OPEN GRAPH -->
+<div class="sec" id="s7">
+  <div class="slabel">&sect; 7 &nbsp;&middot;&nbsp; Open Graph</div>
+  <div class="stitle">Open Graph Meta Tags &mdash; WhatsApp &amp; LinkedIn Previews</div>
+  <p class="b">When someone shares your URL on WhatsApp, LinkedIn, or Twitter, those platforms read Open Graph meta tags from your HTML to build the preview card &mdash; the image, title, and description shown before you click the link. Without these tags, shares look broken or show nothing.</p>
+
+  <div class="img-block">
+    <img src="https://neilpatel.com/wp-content/uploads/2021/11/open-graph-example.png" alt="Open graph meta tags example showing how a webpage looks when shared on social media with title image and description preview card" loading="lazy">
+    <div class="img-caption">Fig 7.1 &mdash; Open Graph tags control exactly what appears when your link is shared on WhatsApp, LinkedIn, Twitter, Facebook, and Slack. Without them, shares look broken.</div>
+  </div>
+
+  <pre><span class="lbl">HTML &mdash; open graph + twitter card meta tags</span>
+<span class="pt">&lt;</span><span class="tg">head</span><span class="pt">&gt;</span>
+
+  <span class="cm">&lt;!-- ======= OPEN GRAPH (for Facebook, WhatsApp, LinkedIn, Slack) ======= --&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">meta</span> <span class="at">property</span><span class="pt">="</span><span class="vl">og:title</span><span class="pt">"</span> <span class="at">content</span><span class="pt">="</span><span class="vl">MERN Stack Course &mdash; ProAzure Pune</span><span class="pt">"&gt;</span>
+  <span class="cm">&lt;!-- The bold title shown in the share preview card --&gt;</span>
+
+  <span class="pt">&lt;</span><span class="tg">meta</span> <span class="at">property</span><span class="pt">="</span><span class="vl">og:description</span><span class="pt">"</span> <span class="at">content</span><span class="pt">="</span><span class="vl">12-week hands-on MERN stack training in Pune. Build real projects and deploy them live. Enroll for the June 2026 batch.</span><span class="pt">"&gt;</span>
+  <span class="cm">&lt;!-- The grey description text below the title in the preview --&gt;</span>
+
+  <span class="pt">&lt;</span><span class="tg">meta</span> <span class="at">property</span><span class="pt">="</span><span class="vl">og:image</span><span class="pt">"</span> <span class="at">content</span><span class="pt">="</span><span class="vl">https://proazuresoft.com/images/og-banner.jpg</span><span class="pt">"&gt;</span>
+  <span class="cm">&lt;!-- The large image shown in the preview card. Min recommended: 1200x630px --&gt;</span>
+  <span class="cm">&lt;!-- MUST be an absolute URL (https://...), not a relative path --&gt;</span>
+
+  <span class="pt">&lt;</span><span class="tg">meta</span> <span class="at">property</span><span class="pt">="</span><span class="vl">og:url</span><span class="pt">"</span> <span class="at">content</span><span class="pt">="</span><span class="vl">https://proazuresoft.com/courses/mern</span><span class="pt">"&gt;</span>
+  <span class="cm">&lt;!-- The canonical URL of this page --&gt;</span>
+
+  <span class="pt">&lt;</span><span class="tg">meta</span> <span class="at">property</span><span class="pt">="</span><span class="vl">og:type</span><span class="pt">"</span> <span class="at">content</span><span class="pt">="</span><span class="vl">website</span><span class="pt">"&gt;</span>
+  <span class="cm">&lt;!-- Type: website, article, product, profile, video --&gt;</span>
+
+  <span class="pt">&lt;</span><span class="tg">meta</span> <span class="at">property</span><span class="pt">="</span><span class="vl">og:site_name</span><span class="pt">"</span> <span class="at">content</span><span class="pt">="</span><span class="vl">ProAzure Software Solutions</span><span class="pt">"&gt;</span>
+  <span class="cm">&lt;!-- Your site/brand name --&gt;</span>
+
+  <span class="cm">&lt;!-- ======= TWITTER CARD (for Twitter/X) ======= --&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">meta</span> <span class="at">name</span><span class="pt">="</span><span class="vl">twitter:card</span><span class="pt">"</span> <span class="at">content</span><span class="pt">="</span><span class="vl">summary_large_image</span><span class="pt">"&gt;</span>
+  <span class="cm">&lt;!-- summary = small image + text. summary_large_image = full-width image preview --&gt;</span>
+
+  <span class="pt">&lt;</span><span class="tg">meta</span> <span class="at">name</span><span class="pt">="</span><span class="vl">twitter:title</span><span class="pt">"</span> <span class="at">content</span><span class="pt">="</span><span class="vl">MERN Stack Course &mdash; ProAzure Pune</span><span class="pt">"&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">meta</span> <span class="at">name</span><span class="pt">="</span><span class="vl">twitter:description</span><span class="pt">"</span> <span class="at">content</span><span class="pt">="</span><span class="vl">12-week hands-on MERN training. Build real apps. June 2026 batch now open.</span><span class="pt">"&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">meta</span> <span class="at">name</span><span class="pt">="</span><span class="vl">twitter:image</span><span class="pt">"</span> <span class="at">content</span><span class="pt">="</span><span class="vl">https://proazuresoft.com/images/twitter-card.jpg</span><span class="pt">"&gt;</span>
+
+<span class="pt">&lt;/</span><span class="tg">head</span><span class="pt">&gt;</span></pre>
+
+  <div class="box info">
+    <div class="bicon">&#128161;</div>
+    <div class="bbody">
+      <div class="btitle">Test Your Open Graph Tags</div>
+      <div class="btext">Use the free tools to preview your OG tags before publishing:<br>
+      <strong>Facebook:</strong> developers.facebook.com/tools/debug<br>
+      <strong>LinkedIn:</strong> linkedin.com/post-inspector<br>
+      <strong>Twitter:</strong> cards-dev.twitter.com/validator<br>
+      These tools show exactly how your page will look when shared on each platform.</div>
+    </div>
+  </div>
+</div>
+
+<!-- S8 ACCESSIBILITY -->
+<div class="sec" id="s8">
+  <div class="slabel">&sect; 8 &nbsp;&middot;&nbsp; Accessibility Basics</div>
+  <div class="stitle">ARIA and Accessibility &mdash; Making HTML Work for Everyone</div>
+  <p class="b">Accessibility (a11y) means making websites usable by people with disabilities &mdash; visual, motor, cognitive. In India the Rights of Persons with Disabilities Act 2016 requires digital accessibility for government and many corporate sites. In 2026, accessibility is both a legal requirement and a competitive advantage.</p>
+
+  <div class="sub">8.1 &mdash; The lang Attribute &mdash; First Accessibility Rule</div>
+  <pre><span class="lbl">HTML &mdash; lang attribute</span>
+<span class="cm">&lt;!-- ALWAYS declare the page language on the html tag --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">html</span> <span class="at">lang</span><span class="pt">="</span><span class="vl">en</span><span class="pt">"&gt;</span>
+<span class="cm">&lt;!-- Screen readers switch pronunciation engine based on lang --&gt;</span>
+<span class="cm">&lt;!-- Without lang="en", a screen reader in Hindi mode reads English text incorrectly --&gt;</span>
+
+<span class="cm">&lt;!-- Hindi page: --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">html</span> <span class="at">lang</span><span class="pt">="</span><span class="vl">hi</span><span class="pt">"&gt;</span>
+
+<span class="cm">&lt;!-- Mixed language: English page with one Hindi section --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">html</span> <span class="at">lang</span><span class="pt">="</span><span class="vl">en</span><span class="pt">"&gt;</span>
+<span class="pt">&lt;</span><span class="tg">p</span> <span class="at">lang</span><span class="pt">="</span><span class="vl">hi</span><span class="pt">"&gt;</span><span class="tx">&#2351;&#2361; &#2344;&#2350;&#2360;&#2381;&#2340;&#2375;</span><span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+<span class="cm">&lt;!-- lang can be used on any element, not just html --&gt;</span></pre>
+
+  <div class="sub">8.2 &mdash; ARIA Labels &mdash; For When HTML Semantics Are Not Enough</div>
+  <p class="b">ARIA (Accessible Rich Internet Applications) attributes add accessibility information to elements that HTML tags cannot fully describe. The most useful ones for beginners:</p>
+
+  <pre><span class="lbl">HTML &mdash; aria attributes</span>
+<span class="cm">&lt;!-- aria-label: adds an invisible accessible name when visual label is not enough --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">button</span> <span class="at">aria-label</span><span class="pt">="</span><span class="vl">Close navigation menu</span><span class="pt">"&gt;</span><span class="tx">&#10005;</span><span class="pt">&lt;/</span><span class="tg">button</span><span class="pt">&gt;</span>
+<span class="cm">&lt;!-- Without aria-label, screen reader says "X button" which is meaningless --&gt;</span>
+<span class="cm">&lt;!-- With aria-label, screen reader says "Close navigation menu button" --&gt;</span>
+
+<span class="cm">&lt;!-- aria-label on nav for multiple navs on same page --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">nav</span> <span class="at">aria-label</span><span class="pt">="</span><span class="vl">Main navigation</span><span class="pt">"&gt;</span>...<span class="pt">&lt;/</span><span class="tg">nav</span><span class="pt">&gt;</span>
+<span class="pt">&lt;</span><span class="tg">nav</span> <span class="at">aria-label</span><span class="pt">="</span><span class="vl">Breadcrumb navigation</span><span class="pt">"&gt;</span>...<span class="pt">&lt;/</span><span class="tg">nav</span><span class="pt">&gt;</span>
+<span class="cm">&lt;!-- Without aria-label, screen reader just says "navigation" twice --&gt;</span>
+<span class="cm">&lt;!-- With aria-label, it says "Main navigation" and "Breadcrumb navigation" --&gt;</span>
+
+<span class="cm">&lt;!-- aria-hidden: hides decorative elements from screen readers --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">span</span> <span class="at">aria-hidden</span><span class="pt">="</span><span class="vl">true</span><span class="pt">"&gt;</span><span class="tx">&#128293;</span><span class="pt">&lt;/</span><span class="tg">span</span><span class="pt">&gt;</span><span class="tx"> Hot Deal</span>
+<span class="cm">&lt;!-- Without aria-hidden: screen reader says "fire emoji Hot Deal" --&gt;</span>
+<span class="cm">&lt;!-- With aria-hidden: screen reader says "Hot Deal" only --&gt;</span>
+
+<span class="cm">&lt;!-- aria-required: additional indicator that a field is required --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">email</span><span class="pt">"</span> <span class="at">required</span> <span class="at">aria-required</span><span class="pt">="</span><span class="vl">true</span><span class="pt">"&gt;</span></pre>
+
+  <div class="sub">8.3 &mdash; Skip Navigation Link &mdash; Keyboard Accessibility</div>
+  <p class="b">Keyboard users and screen reader users tab through every element on a page. Without a skip link, they have to tab through all 20 navigation links on every page just to reach the main content. A skip link solves this in 4 lines of HTML:</p>
+
+  <pre><span class="lbl">HTML &mdash; skip navigation (place as very first thing in body)</span>
+<span class="pt">&lt;</span><span class="tg">body</span><span class="pt">&gt;</span>
+
+  <span class="cm">&lt;!-- Skip link: only visible when focused via keyboard Tab --&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">#main-content</span><span class="pt">"</span> <span class="at">style</span><span class="pt">="</span><span class="vl">position:absolute;top:-9999px;</span><span class="pt">"</span>
+     <span class="at">onfocus</span><span class="pt">="</span><span class="vl">this.style.top=&rsquo;0&rsquo;</span><span class="pt">"</span>
+     <span class="at">onblur</span><span class="pt">="</span><span class="vl">this.style.top=&rsquo;-9999px&rsquo;</span><span class="pt">"&gt;</span>
+    <span class="tx">Skip to main content</span>
+  <span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;</span>
+
+  <span class="pt">&lt;</span><span class="tg">header</span><span class="pt">&gt;</span>...<span class="pt">&lt;/</span><span class="tg">header</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">nav</span><span class="pt">&gt;</span>...<span class="pt">&lt;/</span><span class="tg">nav</span><span class="pt">&gt;</span>
+
+  <span class="cm">&lt;!-- main content has the matching id --&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">main</span> <span class="at">id</span><span class="pt">="</span><span class="vl">main-content</span><span class="pt">"&gt;</span>
+    <span class="tx">Page content here...</span>
+  <span class="pt">&lt;/</span><span class="tg">main</span><span class="pt">&gt;</span>
+
+<span class="pt">&lt;/</span><span class="tg">body</span><span class="pt">&gt;</span>
+<span class="cm">&lt;!-- Press Tab on your page. The skip link should appear. Press Enter &rarr; jumps to main. --&gt;</span></pre>
+</div>
+
+<!-- S9 LIVE CODING -->
+<div class="sec" id="s9">
+  <div class="slabel">&sect; 9 &nbsp;&middot;&nbsp; Live Coding Session</div>
+  <div class="stitle">Convert a Div-Soup Page to Full Semantic HTML</div>
+  <p class="b">Create <code>week1/day4/semantic-page.html</code>. Type everything yourself. The goal is to see the transformation from div soup to clean semantic HTML using everything from today&rsquo;s lesson.</p>
+
+  <div class="box info">
+    <div class="bicon">&#128203;</div>
+    <div class="bbody">
+      <div class="btitle">What This Page Covers</div>
+      <div class="btext">Complete head section with all meta tags and OG tags &bull; skip navigation link &bull; semantic header with nav &bull; main with section containing two articles each with figure + figcaption + time &bull; aside with related links &bull; semantic footer with address &bull; proper heading hierarchy &bull; aria-label on nav elements &bull; lang attribute on html</div>
+    </div>
+  </div>
+
+  <pre><span class="lbl">week1/day4/semantic-page.html &mdash; full semantic page</span>
+<span class="kw">&lt;!DOCTYPE html&gt;</span>
+<span class="pt">&lt;</span><span class="tg">html</span> <span class="at">lang</span><span class="pt">="</span><span class="vl">en</span><span class="pt">"&gt;</span>
+<span class="pt">&lt;</span><span class="tg">head</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">meta</span> <span class="at">charset</span><span class="pt">="</span><span class="vl">UTF-8</span><span class="pt">"&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">meta</span> <span class="at">name</span><span class="pt">="</span><span class="vl">viewport</span><span class="pt">"</span> <span class="at">content</span><span class="pt">="</span><span class="vl">width=device-width, initial-scale=1.0</span><span class="pt">"&gt;</span>
+
+  <span class="cm">&lt;!-- SEO Meta Tags --&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">title</span><span class="pt">&gt;</span><span class="tx">MERN Stack Web Dev Course Pune | ProAzure Software Solutions</span><span class="pt">&lt;/</span><span class="tg">title</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">meta</span> <span class="at">name</span><span class="pt">="</span><span class="vl">description</span><span class="pt">"</span>
+    <span class="at">content</span><span class="pt">="</span><span class="vl">Learn full-stack MERN web development in 12 weeks at ProAzure, Kharadi Pune. Beginner friendly, real projects, live deployment. June 2026 batch open.</span><span class="pt">"&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">meta</span> <span class="at">name</span><span class="pt">="</span><span class="vl">author</span><span class="pt">"</span> <span class="at">content</span><span class="pt">="</span><span class="vl">Sai Randive</span><span class="pt">"&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">meta</span> <span class="at">name</span><span class="pt">="</span><span class="vl">robots</span><span class="pt">"</span> <span class="at">content</span><span class="pt">="</span><span class="vl">index, follow</span><span class="pt">"&gt;</span>
+
+  <span class="cm">&lt;!-- Open Graph / Social Share Meta Tags --&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">meta</span> <span class="at">property</span><span class="pt">="</span><span class="vl">og:title</span><span class="pt">"</span> <span class="at">content</span><span class="pt">="</span><span class="vl">MERN Stack Course &mdash; ProAzure Pune</span><span class="pt">"&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">meta</span> <span class="at">property</span><span class="pt">="</span><span class="vl">og:description</span><span class="pt">"</span> <span class="at">content</span><span class="pt">="</span><span class="vl">12-week hands-on MERN training in Pune. Build real apps. Enroll for June 2026.</span><span class="pt">"&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">meta</span> <span class="at">property</span><span class="pt">="</span><span class="vl">og:image</span><span class="pt">"</span> <span class="at">content</span><span class="pt">="</span><span class="vl">https://picsum.photos/seed/proazure/1200/630</span><span class="pt">"&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">meta</span> <span class="at">property</span><span class="pt">="</span><span class="vl">og:type</span><span class="pt">"</span> <span class="at">content</span><span class="pt">="</span><span class="vl">website</span><span class="pt">"&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">meta</span> <span class="at">name</span><span class="pt">="</span><span class="vl">twitter:card</span><span class="pt">"</span> <span class="at">content</span><span class="pt">="</span><span class="vl">summary_large_image</span><span class="pt">"&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">head</span><span class="pt">&gt;</span>
+
+<span class="pt">&lt;</span><span class="tg">body</span><span class="pt">&gt;</span>
+
+<span class="cm">&lt;!-- ===== SKIP NAVIGATION LINK ===== --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">#main-content</span><span class="pt">"</span>
+   <span class="at">style</span><span class="pt">="</span><span class="vl">position:absolute;top:-9999px;background:#fff;padding:8px 16px;</span><span class="pt">"</span>
+   <span class="at">onfocus</span><span class="pt">="</span><span class="vl">this.style.top=&rsquo;0&rsquo;</span><span class="pt">"</span>
+   <span class="at">onblur</span><span class="pt">="</span><span class="vl">this.style.top=&rsquo;-9999px&rsquo;</span><span class="pt">"</span>
+<span class="pt">&gt;</span><span class="tx">Skip to main content</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;</span>
+
+<span class="cm">&lt;!-- ===== HEADER ===== --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">header</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">/</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">img</span>
+      <span class="at">src</span><span class="pt">="</span><span class="vl">https://placehold.co/140x40/1d4ed8/ffffff?text=ProAzure</span><span class="pt">"</span>
+      <span class="at">alt</span><span class="pt">="</span><span class="vl">ProAzure Software Solutions &mdash; go to homepage</span><span class="pt">"</span>
+      <span class="at">width</span><span class="pt">="</span><span class="vl">140</span><span class="pt">"</span>
+    <span class="pt">&gt;</span>
+  <span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">ProAzure Software Solutions</span><span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">Web Development Training | Kharadi, Pune</span><span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">header</span><span class="pt">&gt;</span>
+
+<span class="cm">&lt;!-- ===== MAIN NAVIGATION ===== --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">nav</span> <span class="at">aria-label</span><span class="pt">="</span><span class="vl">Main navigation</span><span class="pt">"&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">ul</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">/</span><span class="pt">"&gt;</span><span class="tx">Home</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">/about</span><span class="pt">"&gt;</span><span class="tx">About</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">/courses</span><span class="pt">"&gt;</span><span class="tx">Courses</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">/blog</span><span class="pt">"&gt;</span><span class="tx">Blog</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">/contact</span><span class="pt">"&gt;</span><span class="tx">Contact</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;/</span><span class="tg">ul</span><span class="pt">&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">nav</span><span class="pt">&gt;</span>
+
+<span class="cm">&lt;!-- ===== MAIN CONTENT ===== --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">main</span> <span class="at">id</span><span class="pt">="</span><span class="vl">main-content</span><span class="pt">"&gt;</span>
+
+  <span class="cm">&lt;!-- Page hero / intro --&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">section</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">h1</span><span class="pt">&gt;</span><span class="tx">MERN Stack Web Dev Internship &mdash; Pune 2026</span><span class="pt">&lt;/</span><span class="tg">h1</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">A 12-week hands-on program at ProAzure Software Solutions. Build real projects. Deploy them live. Get career-ready.</span><span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">Next batch starts </span>
+      <span class="pt">&lt;</span><span class="tg">time</span> <span class="at">datetime</span><span class="pt">="</span><span class="vl">2026-06-01</span><span class="pt">"&gt;</span><span class="tx">June 1, 2026</span><span class="pt">&lt;/</span><span class="tg">time</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;/</span><span class="tg">section</span><span class="pt">&gt;</span>
+
+  <span class="cm">&lt;!-- Blog / course posts section --&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">section</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">h2</span><span class="pt">&gt;</span><span class="tx">Latest From Our Blog</span><span class="pt">&lt;/</span><span class="tg">h2</span><span class="pt">&gt;</span>
+
+    <span class="cm">&lt;!-- Article 1 --&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">article</span><span class="pt">&gt;</span>
+      <span class="pt">&lt;</span><span class="tg">header</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">h3</span><span class="pt">&gt;</span><span class="tx">Why Semantic HTML Matters for SEO in 2026</span><span class="pt">&lt;/</span><span class="tg">h3</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">By </span><span class="pt">&lt;</span><span class="tg">strong</span><span class="pt">&gt;</span><span class="tx">Sai Randive</span><span class="pt">&lt;/</span><span class="tg">strong</span><span class="pt">&gt;</span><span class="tx"> &bull; Published </span>
+          <span class="pt">&lt;</span><span class="tg">time</span> <span class="at">datetime</span><span class="pt">="</span><span class="vl">2026-06-03</span><span class="pt">"&gt;</span><span class="tx">June 3, 2026</span><span class="pt">&lt;/</span><span class="tg">time</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+      <span class="pt">&lt;/</span><span class="tg">header</span><span class="pt">&gt;</span>
+
+      <span class="pt">&lt;</span><span class="tg">figure</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">img</span>
+          <span class="at">src</span><span class="pt">="</span><span class="vl">https://picsum.photos/seed/seo2026/600/280</span><span class="pt">"</span>
+          <span class="at">alt</span><span class="pt">="</span><span class="vl">Google search results page showing a well-optimised website ranking #1</span><span class="pt">"</span>
+          <span class="at">width</span><span class="pt">="</span><span class="vl">600</span><span class="pt">"</span>
+          <span class="at">loading</span><span class="pt">="</span><span class="vl">lazy</span><span class="pt">"</span>
+        <span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">figcaption</span><span class="pt">&gt;</span><span class="tx">Semantic HTML pages consistently rank higher in Google search results.</span><span class="pt">&lt;/</span><span class="tg">figcaption</span><span class="pt">&gt;</span>
+      <span class="pt">&lt;/</span><span class="tg">figure</span><span class="pt">&gt;</span>
+
+      <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">Google&rsquo;s Helpful Content Update 2025 now evaluates HTML structure as a direct ranking signal. Pages using proper header, nav, main, article, and aside tags rank measurably higher than div-soup alternatives...</span><span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+      <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">#</span><span class="pt">"&gt;</span><span class="tx">Read the full article &rarr;</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+
+      <span class="pt">&lt;</span><span class="tg">footer</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">Tags: HTML, SEO, Accessibility</span><span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+      <span class="pt">&lt;/</span><span class="tg">footer</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">article</span><span class="pt">&gt;</span>
+
+    <span class="cm">&lt;!-- Article 2 --&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">article</span><span class="pt">&gt;</span>
+      <span class="pt">&lt;</span><span class="tg">header</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">h3</span><span class="pt">&gt;</span><span class="tx">Getting Started with CSS Flexbox &mdash; Complete Beginner Guide</span><span class="pt">&lt;/</span><span class="tg">h3</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">Published </span>
+          <span class="pt">&lt;</span><span class="tg">time</span> <span class="at">datetime</span><span class="pt">="</span><span class="vl">2026-05-28</span><span class="pt">"&gt;</span><span class="tx">May 28, 2026</span><span class="pt">&lt;/</span><span class="tg">time</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+      <span class="pt">&lt;/</span><span class="tg">header</span><span class="pt">&gt;</span>
+
+      <span class="pt">&lt;</span><span class="tg">figure</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">img</span>
+          <span class="at">src</span><span class="pt">="</span><span class="vl">https://picsum.photos/seed/flexbox/600/280</span><span class="pt">"</span>
+          <span class="at">alt</span><span class="pt">="</span><span class="vl">CSS flexbox layout diagram showing row and column directions with alignment properties</span><span class="pt">"</span>
+          <span class="at">width</span><span class="pt">="</span><span class="vl">600</span><span class="pt">"</span>
+          <span class="at">loading</span><span class="pt">="</span><span class="vl">lazy</span><span class="pt">"</span>
+        <span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">figcaption</span><span class="pt">&gt;</span><span class="tx">CSS Flexbox makes one-dimensional layout control simple and predictable.</span><span class="pt">&lt;/</span><span class="tg">figcaption</span><span class="pt">&gt;</span>
+      <span class="pt">&lt;/</span><span class="tg">figure</span><span class="pt">&gt;</span>
+
+      <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">Flexbox changed how developers build layouts. In this complete guide we cover display:flex, justify-content, align-items, flex-wrap, and practical real-world examples...</span><span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+      <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">#</span><span class="pt">"&gt;</span><span class="tx">Read the full article &rarr;</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">article</span><span class="pt">&gt;</span>
+
+  <span class="pt">&lt;/</span><span class="tg">section</span><span class="pt">&gt;</span>
+
+  <span class="cm">&lt;!-- Aside: supplementary content --&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">aside</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">h2</span><span class="pt">&gt;</span><span class="tx">About the Instructor</span><span class="pt">&lt;/</span><span class="tg">h2</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">figure</span><span class="pt">&gt;</span>
+      <span class="pt">&lt;</span><span class="tg">img</span>
+        <span class="at">src</span><span class="pt">="</span><span class="vl">https://picsum.photos/seed/instructor/100/100</span><span class="pt">"</span>
+        <span class="at">alt</span><span class="pt">="</span><span class="vl">Sai Randive, web development instructor at ProAzure Pune</span><span class="pt">"</span>
+        <span class="at">width</span><span class="pt">="</span><span class="vl">100</span><span class="pt">"</span>
+      <span class="pt">&gt;</span>
+      <span class="pt">&lt;</span><span class="tg">figcaption</span><span class="pt">&gt;</span><span class="tx">Sai Randive &mdash; Lead Instructor</span><span class="pt">&lt;/</span><span class="tg">figcaption</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">figure</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">Sai has 8+ years of full-stack development experience and has mentored 200+ students into tech careers at companies like Infosys, TCS, and startups across Pune.</span><span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+
+    <span class="pt">&lt;</span><span class="tg">h2</span><span class="pt">&gt;</span><span class="tx">Quick Links</span><span class="pt">&lt;/</span><span class="tg">h2</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">nav</span> <span class="at">aria-label</span><span class="pt">="</span><span class="vl">Quick links</span><span class="pt">"&gt;</span>
+      <span class="pt">&lt;</span><span class="tg">ul</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">/syllabus</span><span class="pt">"&gt;</span><span class="tx">View Full Syllabus</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">/register</span><span class="pt">"&gt;</span><span class="tx">Register for June Batch</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">/alumni</span><span class="pt">"&gt;</span><span class="tx">Alumni Success Stories</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+      <span class="pt">&lt;/</span><span class="tg">ul</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">nav</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;/</span><span class="tg">aside</span><span class="pt">&gt;</span>
+
+<span class="pt">&lt;/</span><span class="tg">main</span><span class="pt">&gt;</span>
+
+<span class="cm">&lt;!-- ===== FOOTER ===== --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">footer</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">address</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="pt">&lt;</span><span class="tg">strong</span><span class="pt">&gt;</span><span class="tx">ProAzure Software Solutions Limited</span><span class="pt">&lt;/</span><span class="tg">strong</span><span class="pt">&gt;&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">Office No. 306, Gera&rsquo;s Imperium Alpha, Near EON IT Park, Kharadi, Pune 411014</span><span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span>
+      <span class="tx">Email: </span><span class="pt">&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">mailto:hr@proazuresoft.com</span><span class="pt">"&gt;</span><span class="tx">hr@proazuresoft.com</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;</span>
+      <span class="tx"> &nbsp; Phone: </span><span class="pt">&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">tel:+919175799251</span><span class="pt">"&gt;</span><span class="tx">+91 91757 99251</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;/</span><span class="tg">address</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">nav</span> <span class="at">aria-label</span><span class="pt">="</span><span class="vl">Footer navigation</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">/privacy</span><span class="pt">"&gt;</span><span class="tx">Privacy Policy</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">/terms</span><span class="pt">"&gt;</span><span class="tx">Terms of Service</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">/sitemap</span><span class="pt">"&gt;</span><span class="tx">Sitemap</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;/</span><span class="tg">nav</span><span class="pt">&gt;</span>
+  <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;&lt;</span><span class="tg">small</span><span class="pt">&gt;</span><span class="tx">&amp;copy; 2026 ProAzure Software Solutions Limited. All rights reserved.</span><span class="pt">&lt;/</span><span class="tg">small</span><span class="pt">&gt;&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">footer</span><span class="pt">&gt;</span>
+
+<span class="pt">&lt;/</span><span class="tg">body</span><span class="pt">&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">html</span><span class="pt">&gt;</span></pre>
+
+  <div class="box tip">
+    <div class="bicon">&#9997;</div>
+    <div class="bbody">
+      <div class="btitle">Checkpoints While Typing</div>
+      <div class="btext">
+        After typing each section, save and check browser.<br>
+        Press Tab key when focused on the page. Does the skip-nav link appear?<br>
+        Right-click &rarr; View Page Source. Find your meta description. Is it there?<br>
+        Use browser DevTools (F12 &rarr; Elements). Expand the tree. Can you see the semantic structure clearly in the HTML panel?<br>
+        The page looks unstyled &mdash; that is correct. CSS comes in Week 2. The HTML structure is the foundation.
+      </div>
+    </div>
+  </div>
+
+  <div class="qblock">
+    <div class="qhead"><span class="qbadge">&#129300; Challenge &mdash; After Typing</span><span class="qtime">3 minutes</span></div>
+    <ol>
+      <li>Count the semantic tags you used: header, nav, main, section, article, aside, footer, figure, figcaption, time, address. List them in a comment at the bottom of your file.</li>
+      <li>Now open your Day 1 or Day 2 profile page. How many semantic tags does it use? Which divs could you replace with proper semantic tags now?</li>
+      <li>Press F12 on your semantic-page.html. In the Elements panel, notice how the tree is much easier to read than div soup. Why does this matter in a team of 10 developers all editing the same codebase?</li>
+    </ol>
+  </div>
+</div>
+
+<!-- S10 RECAP -->
+<div class="sec" id="s10">
+  <div class="slabel">&sect; 10 &nbsp;&middot;&nbsp; Wrap-Up</div>
+  <div class="stitle">Everything Covered Today &mdash; 60-Second Recap</div>
+  <table class="dtable">
+    <tr><th>Concept</th><th>Tags / Attributes</th><th>Remember This Rule</th></tr>
+    <tr><td><strong>Semantic HTML</strong></td><td>All semantic tags</td><td>HTML tags describe WHAT content is. CSS class names describe HOW it looks. Never confuse the two.</td></tr>
+    <tr><td><strong>Page structure</strong></td><td><code>&lt;header&gt; &lt;nav&gt; &lt;main&gt; &lt;footer&gt;</code></td><td>Exactly ONE main per page. header/footer can repeat. nav can be used multiple times with aria-label.</td></tr>
+    <tr><td><strong>Content tags</strong></td><td><code>&lt;section&gt; &lt;article&gt; &lt;aside&gt;</code></td><td>article = standalone (blog post). section = grouped (chapter). aside = supplementary (sidebar).</td></tr>
+    <tr><td><strong>Figures</strong></td><td><code>&lt;figure&gt; &lt;figcaption&gt;</code></td><td>Always pair together. figcaption inside figure, first or last child. Better than p below img.</td></tr>
+    <tr><td><strong>Dates</strong></td><td><code>&lt;time datetime=""&gt;</code></td><td>datetime attribute is machine-readable (YYYY-MM-DD). Enables Google to show "2 days ago" in search.</td></tr>
+    <tr><td><strong>Meta tags</strong></td><td><code>&lt;title&gt; &lt;meta name="description"&gt;</code></td><td>title: 50&ndash;60 chars. description: 50&ndash;160 chars. These are your free Google ad copy.</td></tr>
+    <tr><td><strong>Open Graph</strong></td><td><code>og:title og:description og:image</code></td><td>Controls WhatsApp/LinkedIn preview cards. og:image must be an absolute URL.</td></tr>
+    <tr><td><strong>lang attribute</strong></td><td><code>&lt;html lang="en"&gt;</code></td><td>Always declare language. Screen readers switch pronunciation engines based on this.</td></tr>
+    <tr><td><strong>ARIA</strong></td><td><code>aria-label aria-hidden</code></td><td>aria-label adds invisible accessible names. aria-hidden hides decorative elements from screen readers.</td></tr>
+  </table>
+
+  <div class="box info" style="margin-top:18px;">
+    <div class="bicon">&#128197;</div>
+    <div class="bbody">
+      <div class="btitle">Tomorrow &mdash; Day 5: Accessibility + GitHub Intro (05 June 2026)</div>
+      <div class="btext">WCAG 3.0 and inclusive design &bull; Alt text best practices, aria-labels, keyboard navigation &bull; Color contrast and font size accessibility &bull; Git: init, add, commit, push basics &bull; Create your GitHub account and first repository &bull; <strong>Task: Upload your HTML resume / profile page to GitHub</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- HOMEWORK -->
+<div class="hw" id="hw">
+  <div class="hw-title">&#128221; Homework &amp; Practice Questions &mdash; Day 4</div>
+  <div class="hw-sub">Due before Day 5 &mdash; 05 June 2026 &nbsp;&middot;&nbsp; Folder: <code>week1/day4/</code> &nbsp;&middot;&nbsp; Come with all files open and ready to share screen</div>
+
+  <div class="hw-part">Part A &mdash; Build (All Required)</div>
+
+  <div class="hw-q">
+    <div class="hwn g">Q1</div>
+    <div>
+      <div class="hw-text">Complete the <code>semantic-page.html</code> from class. Then extend it with a third <code>&lt;article&gt;</code> in the blog section for a post titled &ldquo;JavaScript ES6 Features Every Developer Must Know.&rdquo; It must have: a header with h3 + time with datetime, a figure with a picsum.photos image and figcaption, two paragraphs of content, and an article footer with tags.</div>
+      <div class="hw-hint">Goal: Prove you can structure a full article element correctly from memory without looking at notes.</div>
+    </div>
+  </div>
+
+  <div class="hw-q">
+    <div class="hwn">Q2</div>
+    <div>
+      <div class="hw-text">Take your Day 2 profile page (<code>week1/day2/index.html</code>). Create a copy at <code>week1/day4/profile-semantic.html</code> and refactor it completely: replace all generic divs with appropriate semantic tags, add a complete head section with title + meta description + og tags, ensure a single h1, correct heading hierarchy, a skip-nav link, and aria-label on any nav elements. Save both versions so you can compare them side by side.</div>
+      <div class="hw-hint">This is the most important homework of Week 1. Your profile page is what you will show to recruiters. Make it semantically correct.</div>
+    </div>
+  </div>
+
+  <div class="hw-q">
+    <div class="hwn">Q3</div>
+    <div>
+      <div class="hw-text">Write a complete head section in a new file <code>week1/day4/head-practice.html</code> containing: charset, viewport, title (properly formatted 50&ndash;60 chars), meta description (50&ndash;160 chars), author, robots, theme-color, all 5 Open Graph tags (title, description, image, url, type), and Twitter card tags. Add an HTML comment explaining each tag&rsquo;s purpose in one sentence.</div>
+      <div class="hw-hint">You should be able to write this entire head section from memory by Week 3 &mdash; every professional project you build will need it.</div>
+    </div>
+  </div>
+
+  <div class="hw-part">Part B &mdash; Theory (Write as HTML Comments in Your Files)</div>
+
+  <div class="hw-q">
+    <div class="hwn o">Q4</div>
+    <div>
+      <div class="hw-text">Write a comment explaining: &ldquo;What is the difference between <code>&lt;section&gt;</code> and <code>&lt;article&gt;</code>? Give a real-world example of when you would use each.&rdquo; Include the mental test question that helps you decide which to use.</div>
+      <div class="hw-hint">Interview answer: article = content that stands alone and could be published elsewhere. section = thematic grouping that is part of the larger page.</div>
+    </div>
+  </div>
+
+  <div class="hw-q">
+    <div class="hwn o">Q5</div>
+    <div>
+      <div class="hw-text">Explain in a comment: &ldquo;Why do semantic HTML tags matter for SEO? Name three specific semantic tags and explain exactly how Google uses each one differently from a generic div.&rdquo;</div>
+      <div class="hw-hint">nav = recognised as navigation landmark. main = primary indexable content. h1 = main topic of page. All impossible to determine from a div regardless of its class name.</div>
+    </div>
+  </div>
+
+  <div class="hw-q">
+    <div class="hwn o">Q6</div>
+    <div>
+      <div class="hw-text">Write a comment answering: &ldquo;What is the difference between <code>&lt;title&gt;</code> and <code>&lt;meta name="description"&gt;</code>? Where does each appear in Google search results? What are the ideal character lengths for each and why?&rdquo;</div>
+      <div class="hw-hint">title = the blue clickable link in search. description = the grey text below it. Title cut off at ~60 chars. Description cut off at ~160. Both are your free ad copy.</div>
+    </div>
+  </div>
+
+  <div class="hw-q">
+    <div class="hwn o">Q7</div>
+    <div>
+      <div class="hw-text">Explain in a comment: &ldquo;What are Open Graph meta tags? Name three of them and explain exactly what each one controls when your page is shared on WhatsApp or LinkedIn.&rdquo;</div>
+      <div class="hw-hint">og:title = bold text in preview. og:description = grey text below. og:image = the preview thumbnail image. All three are essential for professional sites.</div>
+    </div>
+  </div>
+
+  <div class="hw-part">Part C &mdash; Research &amp; Inspect</div>
+
+  <div class="hw-q">
+    <div class="hwn o">Q8</div>
+    <div>
+      <div class="hw-text">Go to any 3 major Indian websites: Zomato.com, Swiggy.com, or Flipkart.com. Press F12 &rarr; Elements for each. Answer in a comment for each site: (a) Do they use <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code>? (b) Does the nav use aria-label? (c) What is the title tag content &mdash; does it follow best practices? (d) Is there a meta description? (e) Are there og: tags?</div>
+      <div class="hw-hint">You will find that billion-dollar companies sometimes have terrible HTML. That makes you more hireable &mdash; you know what they should have done.</div>
+    </div>
+  </div>
+
+  <div class="hw-q">
+    <div class="hwn o">Q9</div>
+    <div>
+      <div class="hw-text">Go to Google and search for &ldquo;ProAzure Software Solutions.&rdquo; Look at the search result. What is the title shown? What is the description? Are these the same as what you see in the page&rsquo;s HTML meta tags? Now try searching for any local Pune tech company. Analyse 3 results &mdash; which has the best title and description? Write it up as a comment.</div>
+      <div class="hw-hint">This connects abstract HTML knowledge to real search results you can see immediately. This is the clearest proof that meta tags matter.</div>
+    </div>
+  </div>
+
+  <div class="hw-part">&#9733; Bonus Challenge</div>
+
+  <div class="hw-q">
+    <div class="hwn s">&#9733;</div>
+    <div>
+      <div class="hw-text">Search for &ldquo;JSON-LD structured data schema.org&rdquo; on MDN or Google. JSON-LD is the next level beyond meta tags &mdash; it gives Google rich results (star ratings, FAQs, event dates in search results). Add a simple <code>&lt;script type="application/ld+json"&gt;</code> block to your semantic-page.html with an Organization schema for ProAzure. Include name, url, logo, and contactPoint. Test it at: search.google.com/test/rich-results</div>
+      <div class="hw-hint">This is Week 4 level material &mdash; but understanding it now gives you a huge advantage. Show it to the instructor for bonus credit.</div>
+    </div>
+  </div>
+
+  <div style="margin-top:26px;padding:16px 20px;background:#fff;border:1px solid var(--border);border-radius:8px;font-size:.88rem;color:var(--muted);">
+    <strong style="color:var(--text);">Day 5 Prep:</strong> Come with <code>semantic-page.html</code> and <code>profile-semantic.html</code> open in VS Code. Tomorrow we upload your profile page to GitHub &mdash; make sure it is clean, semantic, and has a proper head section. That page will be public on the internet by end of Day 5.
+  </div>
+</div>
+
+<div class="footer">
+  <span>ProAzure Software Solutions &middot; Office 306, Gera&rsquo;s Imperium Alpha, Kharadi, Pune 411014</span>
+  <span>Day 4 / 60 &middot; 04 June 2026 &middot; Sai Randive &middot; 9175799251 &middot; hr@proazuresoft.com</span>
+</div>
+
+</body>
+</html>

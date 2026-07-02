@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 3 — Lists, Tables & Forms | ProAzure Web Dev Internship</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff;--text:#111;--muted:#555;--light:#888;--border:#e0e0e0;
+  --surface:#f7f7f7;--surface2:#eeeeee;
+  --accent:#1d4ed8;--accent-light:#eff6ff;
+  --green:#15803d;--green-light:#f0fdf4;
+  --orange:#c2410c;--orange-light:#fff7ed;
+  --red:#b91c1c;--red-light:#fef2f2;
+  --purple:#6d28d9;--purple-light:#f5f3ff;
+  --yellow:#a16207;--yellow-light:#fefce8;
+  --code-bg:#0f172a;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.75;max-width:960px;margin:0 auto;padding:0 0 80px;}
+.topbar{background:#0f172a;color:#94a3b8;padding:12px 48px;display:flex;justify-content:space-between;align-items:center;font-size:.72rem;letter-spacing:.06em;font-family:'JetBrains Mono',monospace;position:sticky;top:0;z-index:100;}
+.topbar .badge{background:var(--accent);color:#fff;padding:3px 14px;border-radius:3px;font-weight:700;font-size:.75rem;}
+.hero{padding:52px 48px 40px;border-bottom:3px solid #0f172a;}
+.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;font-family:'JetBrains Mono',monospace;}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.15;margin-bottom:16px;}
+.hero-desc{font-size:1rem;color:var(--muted);max-width:680px;line-height:1.8;margin-bottom:24px;}
+.meta-row{display:flex;gap:24px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--border);font-size:.82rem;color:var(--muted);}
+.meta-row strong{color:var(--text);}
+.toc{margin:0 48px;border-bottom:1px solid var(--border);padding:28px 0;}
+.toc h2{font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;font-family:'JetBrains Mono',monospace;}
+.toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.toc-item{display:flex;gap:10px;padding:9px 13px;background:var(--surface);border:1px solid var(--border);border-radius:6px;transition:border-color .15s;}
+.toc-item:hover{border-color:var(--accent);}
+.toc-n{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--light);width:22px;flex-shrink:0;margin-top:2px;}
+.toc-l{font-size:.83rem;font-weight:600;color:var(--text);}
+.toc-s{font-size:.72rem;color:var(--muted);margin-top:1px;}
+.sec{padding:52px 48px 32px;border-bottom:1px solid var(--border);}
+.slabel{font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;font-family:'JetBrains Mono',monospace;}
+.stitle{font-family:'Playfair Display',serif;font-size:1.85rem;font-weight:700;margin-bottom:14px;line-height:1.2;}
+.sintro{font-size:.97rem;color:var(--muted);max-width:720px;line-height:1.85;margin-bottom:22px;}
+.sub{font-size:1.08rem;font-weight:700;color:var(--text);margin:30px 0 10px;padding-left:12px;border-left:3px solid var(--accent);line-height:1.3;}
+.sub.g{border-color:var(--green);}
+.sub.o{border-color:var(--orange);}
+.sub.p{border-color:var(--purple);}
+p.b{font-size:.95rem;color:var(--muted);line-height:1.85;margin-bottom:13px;max-width:730px;}
+code{font-family:'JetBrains Mono',monospace;background:#eef2ff;color:var(--accent);padding:1px 7px;border-radius:4px;font-size:.83em;}
+pre{background:var(--code-bg);color:#e2e8f0;font-family:'JetBrains Mono',monospace;font-size:.79rem;line-height:1.75;padding:22px 26px;border-radius:8px;margin:12px 0 20px;overflow-x:auto;position:relative;border-left:4px solid var(--accent);}
+pre .lbl{position:absolute;top:9px;right:13px;font-size:.6rem;color:#64748b;letter-spacing:.12em;text-transform:uppercase;}
+.cm{color:#64748b;font-style:italic;}
+.tg{color:#7dd3fc;}
+.at{color:#86efac;}
+.vl{color:#fda4af;}
+.tx{color:#e2e8f0;}
+.pt{color:#67e8f9;}
+.kw{color:#c084fc;}
+.box{border-radius:8px;padding:15px 19px;margin:14px 0;display:flex;gap:13px;align-items:flex-start;border:1px solid transparent;}
+.bicon{font-size:1.1rem;flex-shrink:0;margin-top:2px;}
+.bbody{flex:1;}
+.btitle{font-weight:700;font-size:.84rem;margin-bottom:4px;color:var(--text);}
+.btext{font-size:.87rem;line-height:1.7;color:var(--muted);}
+.btext code{background:rgba(0,0,0,.06);color:inherit;font-weight:600;}
+.info{background:var(--accent-light);border-color:#bfdbfe;}
+.tip{background:var(--green-light);border-color:#bbf7d0;}
+.warn{background:var(--orange-light);border-color:#fed7aa;}
+.wrong{background:var(--red-light);border-color:#fecaca;}
+.trend{background:var(--yellow-light);border-color:#fef08a;}
+.qblock{background:var(--purple-light);border:2px solid #a78bfa;border-radius:8px;padding:20px 25px;margin:26px 0;}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.qbadge{background:var(--purple);color:#fff;font-size:.67rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:4px;font-family:'JetBrains Mono',monospace;}
+.qtime{font-size:.77rem;color:var(--purple);font-weight:500;}
+.qblock ol{padding-left:19px;color:var(--text);font-size:.92rem;line-height:1.8;}
+.qblock ol li{margin-bottom:8px;}
+.qblock p{font-size:.89rem;color:var(--muted);line-height:1.75;}
+.task{background:#fff;border:2px solid var(--accent);border-radius:8px;padding:18px 22px;margin:20px 0;}
+.task-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.task-badge{background:var(--accent);color:#fff;font-size:.67rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:4px;font-family:'JetBrains Mono',monospace;}
+.task p{font-size:.9rem;color:var(--text);line-height:1.75;}
+.task ol,.task ul{padding-left:20px;font-size:.9rem;color:var(--muted);line-height:1.8;margin-top:8px;}
+.task li{margin-bottom:6px;}
+.dtable{width:100%;border-collapse:collapse;margin:13px 0 20px;font-size:.85rem;}
+.dtable th{background:#0f172a;color:#e2e8f0;padding:10px 13px;text-align:left;font-weight:600;font-size:.77rem;letter-spacing:.04em;}
+.dtable td{padding:10px 13px;border-bottom:1px solid var(--border);color:var(--muted);vertical-align:top;line-height:1.65;}
+.dtable tr:nth-child(even) td{background:var(--surface);}
+.dtable td strong{color:var(--text);font-weight:600;}
+.dtable td code{font-size:.79em;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0;}
+.two.w61{grid-template-columns:1.6fr 1fr;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:17px 19px;}
+.card h4{font-size:.85rem;font-weight:700;color:var(--text);margin-bottom:9px;}
+.card p,.card li{font-size:.85rem;color:var(--muted);line-height:1.7;}
+.card ul{padding-left:17px;}
+.card li{margin-bottom:4px;}
+.card code{font-size:.77em;}
+.diagram{margin:16px 0;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--surface);}
+.diagram img{width:100%;display:block;max-height:360px;object-fit:contain;background:#fff;padding:10px;}
+.diagram-cap{padding:8px 15px;font-size:.73rem;color:var(--muted);border-top:1px solid var(--border);font-style:italic;text-align:center;}
+.out{background:#fff;border:2px solid var(--border);border-radius:8px;padding:18px 22px;margin:9px 0 20px;font-size:.94rem;line-height:1.8;position:relative;}
+.out::before{content:'BROWSER OUTPUT';position:absolute;top:-10px;left:15px;background:#fff;padding:0 7px;font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--muted);letter-spacing:.12em;font-weight:700;border:1px solid var(--border);border-radius:4px;}
+/* HOMEWORK */
+.hw{padding:52px 48px 32px;background:var(--surface);border-top:3px solid #0f172a;}
+.hw-title{font-family:'Playfair Display',serif;font-size:1.85rem;font-weight:700;margin-bottom:6px;}
+.hw-sub{font-size:.87rem;color:var(--muted);margin-bottom:26px;}
+.hw-part{font-size:.67rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:24px 0 11px;padding-bottom:8px;border-bottom:1px solid var(--border);font-family:'JetBrains Mono',monospace;}
+.hw-q{display:flex;gap:13px;padding:15px 18px;background:#fff;border:1px solid var(--border);border-radius:8px;margin-bottom:9px;transition:border-color .15s;}
+.hw-q:hover{border-color:var(--accent);}
+.hwn{min-width:31px;height:31px;border-radius:6px;background:var(--accent);color:#fff;font-weight:700;font-size:.78rem;font-family:'JetBrains Mono',monospace;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.hwn.g{background:var(--green);}
+.hwn.o{background:var(--orange);}
+.hwn.s{background:var(--yellow);}
+.hwn.r{background:var(--red);}
+.hw-text{font-size:.91rem;color:var(--text);line-height:1.7;}
+.hw-hint{font-size:.77rem;color:var(--muted);margin-top:4px;font-style:italic;}
+.footer{background:#0f172a;color:#64748b;padding:18px 48px;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:.67rem;margin-top:40px;flex-wrap:wrap;gap:6px;}
+@media(max-width:680px){
+  .hero,.sec,.hw{padding:30px 22px 18px;}
+  .toc{margin:0 22px;}
+  .topbar,.footer{padding:10px 22px;}
+  .two,.toc-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span>PROAZURE SOFTWARE SOLUTIONS &nbsp;·&nbsp; WEB DEV INTERNSHIP 2026</span>
+  <span class="badge">DAY 03 / 60</span>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="eyebrow">Week 1 — HTML Fundamentals + GitHub</div>
+  <div class="hero-title">Lists, Tables &amp; Forms</div>
+  <p class="hero-desc">
+    Master HTML lists in all their forms, build properly structured data tables, and create fully functional HTML forms with every input type — including labels, radio buttons, checkboxes, dropdowns, textarea, and submit. Build a complete User Registration Form by the end of class.
+  </p>
+  <div class="meta-row">
+    <span>📅 <strong>03 June 2026</strong></span>
+    <span>⏱ <strong>2 Hours</strong></span>
+    <span>👨‍🏫 <strong>Sai Randive</strong></span>
+    <span>📖 <strong>TutorialsPoint HTML — Ch 10, 11, 21</strong></span>
+    <span>🗂️ <strong>Folder: week1/day3/</strong></span>
+  </div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc">
+  <h2>Table of Contents — Today's Lecture</h2>
+  <div class="toc-grid">
+    <div class="toc-item"><div class="toc-n">§0</div><div><div class="toc-l">🔥 Industry Trend — 5 min</div><div class="toc-s">Accessible forms = SEO goldmine</div></div></div>
+    <div class="toc-item"><div class="toc-n">§1</div><div><div class="toc-l">🔁 Day 2 Quick Recap</div><div class="toc-s">Headings, images, anchors, block vs inline</div></div></div>
+    <div class="toc-item"><div class="toc-n">§2</div><div><div class="toc-l">📋 Unordered Lists — &lt;ul&gt;</div><div class="toc-s">Syntax, type attribute, real-world nav menus</div></div></div>
+    <div class="toc-item"><div class="toc-n">§3</div><div><div class="toc-l">🔢 Ordered Lists — &lt;ol&gt;</div><div class="toc-s">type, start, reversed — all attributes</div></div></div>
+    <div class="toc-item"><div class="toc-n">§4</div><div><div class="toc-l">🪆 Nested Lists</div><div class="toc-s">Lists inside lists — dropdown nav structure</div></div></div>
+    <div class="toc-item"><div class="toc-n">§5</div><div><div class="toc-l">📖 Definition Lists — &lt;dl&gt;</div><div class="toc-s">dt, dd — glossaries and FAQs</div></div></div>
+    <div class="toc-item"><div class="toc-n">§6</div><div><div class="toc-l">🗂️ HTML Tables — Deep Dive</div><div class="toc-s">table, thead, tbody, tfoot, tr, th, td, caption</div></div></div>
+    <div class="toc-item"><div class="toc-n">§7</div><div><div class="toc-l">🔀 colspan &amp; rowspan</div><div class="toc-s">Merging cells — real timetable layout</div></div></div>
+    <div class="toc-item"><div class="toc-n">§8</div><div><div class="toc-l">📝 Forms — Fundamentals</div><div class="toc-s">form, action, method, label, fieldset, legend</div></div></div>
+    <div class="toc-item"><div class="toc-n">§9</div><div><div class="toc-l">🎛️ All Input Types</div><div class="toc-s">text, email, password, number, radio, checkbox, file, date, range, submit, reset</div></div></div>
+    <div class="toc-item"><div class="toc-n">§10</div><div><div class="toc-l">📦 select, textarea, datalist</div><div class="toc-s">Dropdowns, multiline input, autocomplete</div></div></div>
+    <div class="toc-item"><div class="toc-n">§11</div><div><div class="toc-l">💻 Live Coding — Registration Form</div><div class="toc-s">Complete form built from scratch together</div></div></div>
+    <div class="toc-item"><div class="toc-n">§12</div><div><div class="toc-l">⚡ Recap + Day 4 Preview</div><div class="toc-s">Everything in 60 seconds</div></div></div>
+    <div class="toc-item"><div class="toc-n">§13</div><div><div class="toc-l">📝 Homework</div><div class="toc-s">10 questions — build, theory, inspect, research</div></div></div>
+  </div>
+</div>
+
+
+<!-- ══════ §0 TREND ══════ -->
+<div class="sec" id="s0">
+  <div class="slabel">§ 0 &nbsp;·&nbsp; 5-Minute Spotlight — Open Every Class With This</div>
+  <div class="stitle">🔥 Trend: Accessible Forms Are an SEO Goldmine</div>
+  <p class="b">Most beginners treat HTML forms as throwaway UI — throw some inputs together, don't bother with labels. But in 2026, Google's algorithm and government accessibility laws care deeply about form quality. Here is what changes when you build forms correctly:</p>
+  <table class="dtable">
+    <tr><th>What Most Beginners Do</th><th>What Professionals Do</th><th>The Real Impact</th></tr>
+    <tr><td><code>&lt;input&gt;</code> with no label</td><td><code>&lt;label for="id"&gt;</code> paired with <code>id="id"</code></td><td>Screen readers announce the field name. Clicking the label focuses the input automatically.</td></tr>
+    <tr><td><code>type="text"</code> for everything</td><td>Correct type: <code>email</code>, <code>tel</code>, <code>number</code>, <code>date</code></td><td>Mobile keyboard changes per type. Built-in browser validation. Better UX. Fewer errors.</td></tr>
+    <tr><td>JavaScript-only validation</td><td><code>required</code>, <code>minlength</code>, <code>pattern</code> attributes</td><td>Browser validates before submit. No JavaScript needed for basic validation.</td></tr>
+    <tr><td>Random inputs on page</td><td><code>&lt;fieldset&gt;</code> + <code>&lt;legend&gt;</code> groups</td><td>Google understands form purpose. Screen reader users can navigate by group.</td></tr>
+  </table>
+  <div class="box trend">
+    <div class="bicon">📊</div>
+    <div class="bbody">
+      <div class="btitle">Real Data — Why This Matters for Your Career</div>
+      <div class="btext">Sites with properly accessible forms see up to <strong>3× higher form completion rates</strong>. India's GIGW (Government of India Guidelines for Websites) mandates accessible forms on all government sites. The WCAG 2.1 accessibility standard is now referenced in corporate procurement requirements — meaning companies hiring you will check this.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════ §1 RECAP ══════ -->
+<div class="sec" id="s1">
+  <div class="slabel">§ 1 &nbsp;·&nbsp; Recap</div>
+  <div class="stitle">Day 2 Recap — Answer Without Looking</div>
+  <div class="qblock">
+    <div class="qhead"><span class="qbadge">🧠 No Peeking — 30 seconds each</span></div>
+    <ol>
+      <li>What is the difference between a <em>tag</em>, an <em>element</em>, and an <em>attribute</em>? Give one example of each.</li>
+      <li>Name 3 block-level elements and 3 inline elements from memory.</li>
+      <li>What security attribute must you always add when using <code>target="_blank"</code>?</li>
+      <li>What does <code>alt=""</code> (empty alt) on an image mean to a screen reader? When is it acceptable?</li>
+      <li>What is the difference between <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code>?</li>
+    </ol>
+  </div>
+  <div class="box tip">
+    <div class="bicon">✅</div>
+    <div class="bbody">
+      <div class="btitle">Answers</div>
+      <div class="btext">
+        1) Tag = <code>&lt;p&gt;</code>. Element = <code>&lt;p&gt;text&lt;/p&gt;</code>. Attribute = <code>href="url"</code> inside the opening tag.<br>
+        2) Block: h1, p, div. Inline: a, strong, span. (Many valid answers.)<br>
+        3) <code>rel="noopener noreferrer"</code> — prevents reverse tabnapping attack.<br>
+        4) Empty alt = decorative image. Screen readers skip it entirely. Use only when the image adds no information.<br>
+        5) div = block-level generic container. span = inline generic container. Both invisible with no CSS.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════ §2 UNORDERED LISTS ══════ -->
+<div class="sec" id="s2">
+  <div class="slabel">§ 2 &nbsp;·&nbsp; Unordered Lists</div>
+  <div class="stitle">Unordered Lists — &lt;ul&gt; and &lt;li&gt;</div>
+  <p class="b">An unordered list displays items with bullet points. Use it when the <strong>order of items does not matter</strong> — a shopping list, a features list, a navigation menu. The list wrapper is <code>&lt;ul&gt;</code> (unordered list). Each item is wrapped in <code>&lt;li&gt;</code> (list item). Both are block-level elements.</p>
+
+  <div class="sub">2.1 — Basic Syntax</div>
+  <pre><span class="lbl">HTML — type this in VS Code</span>
+<span class="pt">&lt;</span><span class="tg">ul</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">HTML</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">CSS</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">JavaScript</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">React</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">ul</span><span class="pt">&gt;</span></pre>
+  <div class="out"><ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li></ul></div>
+
+  <div class="sub">2.2 — The type Attribute (Changes Bullet Style)</div>
+  <table class="dtable">
+    <tr><th>type value</th><th>Bullet</th><th>When to Use</th></tr>
+    <tr><td><code>disc</code></td><td>● Filled circle (default)</td><td>General purpose lists</td></tr>
+    <tr><td><code>circle</code></td><td>○ Hollow circle</td><td>Sub-lists, secondary info</td></tr>
+    <tr><td><code>square</code></td><td>■ Filled square</td><td>Formal documents, technical lists</td></tr>
+    <tr><td><code>none</code></td><td>No bullet</td><td><strong>Navigation menus</strong> — every nav menu online uses this</td></tr>
+  </table>
+
+  <pre><span class="lbl">HTML — all type values</span>
+<span class="cm">&lt;!-- Default: filled circle --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">ul</span> <span class="at">type</span><span class="pt">="</span><span class="vl">disc</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">Disc bullet item</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">ul</span><span class="pt">&gt;</span>
+
+<span class="cm">&lt;!-- Hollow circle --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">ul</span> <span class="at">type</span><span class="pt">="</span><span class="vl">circle</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">Circle bullet item</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">ul</span><span class="pt">&gt;</span>
+
+<span class="cm">&lt;!-- Square bullet --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">ul</span> <span class="at">type</span><span class="pt">="</span><span class="vl">square</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">Square bullet item</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">ul</span><span class="pt">&gt;</span>
+
+<span class="cm">&lt;!-- No bullet — used for EVERY navigation menu online --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">ul</span> <span class="at">type</span><span class="pt">="</span><span class="vl">none</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="pt">&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">#home</span><span class="pt">"&gt;</span><span class="tx">Home</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="pt">&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">#about</span><span class="pt">"&gt;</span><span class="tx">About</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="pt">&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">#contact</span><span class="pt">"&gt;</span><span class="tx">Contact</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">ul</span><span class="pt">&gt;</span>
+<span class="cm">&lt;!-- Inspect any website — every nav bar is a &lt;ul&gt; like this --&gt;</span></pre>
+
+  <div class="box info">
+    <div class="bicon">📌</div>
+    <div class="bbody">
+      <div class="btitle">Every Navigation Menu Online Is a &lt;ul&gt;</div>
+      <div class="btext">Open Flipkart, GitHub, or any site. Press F12 → Elements. Find the top navigation. It is almost always a <code>&lt;ul&gt;</code> with <code>&lt;li&gt;</code> items and <code>&lt;a&gt;</code> links inside. The bullets are hidden with CSS. This is the industry standard and the exact pattern you will build in Week 2.</div>
+    </div>
+  </div>
+
+  <div class="task">
+    <div class="task-head"><span class="task-badge">✍️ Task — Do This Now</span><span style="font-size:.78rem;color:var(--muted);">4 minutes</span></div>
+    <p>Create <code>week1/day3/lists.html</code>. Build three things:</p>
+    <ol>
+      <li>An unordered list of your <strong>5 favourite websites</strong>. Each <code>&lt;li&gt;</code> must contain an <code>&lt;a&gt;</code> link that opens in a new tab with <code>rel="noopener noreferrer"</code>.</li>
+      <li>Try all four type values — disc, circle, square, none — with separate lists. Save and observe the browser after each change.</li>
+      <li>Bonus: Build a fake navigation menu using <code>type="none"</code> with Home, About, Projects, Contact as anchor links.</li>
+    </ol>
+  </div>
+</div>
+
+
+<!-- ══════ §3 ORDERED LISTS ══════ -->
+<div class="sec" id="s3">
+  <div class="slabel">§ 3 &nbsp;·&nbsp; Ordered Lists</div>
+  <div class="stitle">Ordered Lists — &lt;ol&gt; and &lt;li&gt;</div>
+  <p class="b">An ordered list displays items with automatic numbering. Use it when <strong>sequence matters</strong> — step-by-step instructions, rankings, procedures. The wrapper is <code>&lt;ol&gt;</code>. Items are still <code>&lt;li&gt;</code>. Three powerful attributes: <code>type</code>, <code>start</code>, <code>reversed</code>.</p>
+
+  <div class="sub">3.1 — Basic Syntax</div>
+  <pre><span class="lbl">HTML</span>
+<span class="pt">&lt;</span><span class="tg">ol</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">Install VS Code</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">Install Live Server extension</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">Create index.html file</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">Open with Live Server</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">ol</span><span class="pt">&gt;</span></pre>
+  <div class="out"><ol><li>Install VS Code</li><li>Install Live Server extension</li><li>Create index.html file</li><li>Open with Live Server</li></ol></div>
+
+  <div class="sub">3.2 — All Three Attributes Explained with Code</div>
+  <table class="dtable">
+    <tr><th>Attribute</th><th>Values</th><th>What It Does</th></tr>
+    <tr><td><code>type</code></td><td><code>1</code> <code>A</code> <code>a</code> <code>I</code> <code>i</code></td><td>Changes numbering style: decimal, uppercase letters, lowercase letters, uppercase Roman, lowercase Roman</td></tr>
+    <tr><td><code>start</code></td><td>Any number e.g. <code>5</code></td><td>Starts counting from that number instead of 1. Works for all type values.</td></tr>
+    <tr><td><code>reversed</code></td><td>(no value needed)</td><td>Counts DOWN instead of up. Useful for countdowns, reverse rankings.</td></tr>
+  </table>
+
+  <pre><span class="lbl">HTML — type, start, reversed — all three</span>
+<span class="cm">&lt;!-- Uppercase letters --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">ol</span> <span class="at">type</span><span class="pt">="</span><span class="vl">A</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">HTML Basics</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">CSS Fundamentals</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">JavaScript</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">ol</span><span class="pt">&gt;</span>
+<span class="cm">&lt;!-- Renders as: A. HTML Basics  B. CSS Fundamentals  C. JavaScript --&gt;</span>
+
+<span class="cm">&lt;!-- Uppercase Roman numerals --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">ol</span> <span class="at">type</span><span class="pt">="</span><span class="vl">I</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">Phase One</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">Phase Two</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">ol</span><span class="pt">&gt;</span>
+<span class="cm">&lt;!-- Renders as: I. Phase One  II. Phase Two --&gt;</span>
+
+<span class="cm">&lt;!-- Start from 5 — useful when a list continues after other content --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">ol</span> <span class="at">start</span><span class="pt">="</span><span class="vl">5</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">This item shows as number 5</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">This item shows as number 6</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">ol</span><span class="pt">&gt;</span>
+
+<span class="cm">&lt;!-- reversed: counts DOWN — great for rankings or countdowns --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">ol</span> <span class="at">reversed</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">React (shows as 3)</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">JavaScript (shows as 2)</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">HTML (shows as 1)</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">ol</span><span class="pt">&gt;</span></pre>
+
+  <div class="task">
+    <div class="task-head"><span class="task-badge">✍️ Task — Write Now</span><span style="font-size:.78rem;color:var(--muted);">4 minutes</span></div>
+    <p>Add to your <code>lists.html</code>:</p>
+    <ol>
+      <li>An ordered list "How to Build a Website" with 5 steps using default decimal numbering.</li>
+      <li>A "Top 3 Programming Languages" list using <code>reversed</code> so #1 is shown at the bottom (most important last).</li>
+      <li>A list of the 12 weeks of this course using <code>type="I"</code> (Roman numerals). Start from <strong>Week 3</strong> using <code>start="3"</code> — as if the first two weeks already appeared on a previous page.</li>
+    </ol>
+  </div>
+</div>
+
+
+<!-- ══════ §4 NESTED LISTS ══════ -->
+<div class="sec" id="s4">
+  <div class="slabel">§ 4 &nbsp;·&nbsp; Nested Lists</div>
+  <div class="stitle">Nested Lists — Lists Inside Lists</div>
+  <p class="b">You can place a list inside a <code>&lt;li&gt;</code> to create multi-level hierarchies. This is exactly how dropdown navigation menus work — a <code>&lt;ul&gt;</code> nested inside an <code>&lt;li&gt;</code> of the parent <code>&lt;ul&gt;</code>. Nesting can go as deep as you need.</p>
+
+  <div class="sub">4.1 — ul Inside ul (Most Common Pattern)</div>
+  <pre><span class="lbl">HTML — ul nested inside ul</span>
+<span class="pt">&lt;</span><span class="tg">h2</span><span class="pt">&gt;</span><span class="tx">MERN Stack Technologies</span><span class="pt">&lt;/</span><span class="tg">h2</span><span class="pt">&gt;</span>
+
+<span class="pt">&lt;</span><span class="tg">ul</span><span class="pt">&gt;</span>
+
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">Frontend</span>
+        <span class="cm">&lt;!-- Nested list opens INSIDE &lt;li&gt;, before &lt;/li&gt; closes --&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">ul</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">HTML5</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">CSS3</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">JavaScript (ES6+)</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">React.js</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;/</span><span class="tg">ul</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>  <span class="cm">&lt;!-- &lt;/li&gt; closes AFTER the nested list --&gt;</span>
+
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">Backend</span>
+        <span class="pt">&lt;</span><span class="tg">ul</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">Node.js</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">Express.js</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">MongoDB</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;/</span><span class="tg">ul</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">Tools</span>
+        <span class="pt">&lt;</span><span class="tg">ul</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">Git &amp; GitHub</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">VS Code</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">Postman</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;/</span><span class="tg">ul</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+
+<span class="pt">&lt;/</span><span class="tg">ul</span><span class="pt">&gt;</span></pre>
+
+  <div class="out">
+    <ul><li><strong>Frontend</strong><ul><li>HTML5</li><li>CSS3</li><li>JavaScript (ES6+)</li><li>React.js</li></ul></li><li><strong>Backend</strong><ul><li>Node.js</li><li>Express.js</li><li>MongoDB</li></ul></li><li><strong>Tools</strong><ul><li>Git &amp; GitHub</li><li>VS Code</li><li>Postman</li></ul></li></ul>
+  </div>
+
+  <div class="sub">4.2 — ol Inside ol with Different type Values</div>
+  <pre><span class="lbl">HTML — ol nested in ol, mixed types</span>
+<span class="pt">&lt;</span><span class="tg">ol</span> <span class="at">type</span><span class="pt">="</span><span class="vl">1</span><span class="pt">"&gt;</span>     <span class="cm">&lt;!-- outer list: 1, 2, 3 --&gt;</span>
+
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">HTML Basics</span>
+        <span class="pt">&lt;</span><span class="tg">ol</span> <span class="at">type</span><span class="pt">="</span><span class="vl">a</span><span class="pt">"&gt;</span>   <span class="cm">&lt;!-- inner list: a, b, c --&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">Headings and paragraphs</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">Links and images</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">Lists, tables, forms</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;/</span><span class="tg">ol</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+
+    <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">CSS Fundamentals</span>
+        <span class="pt">&lt;</span><span class="tg">ol</span> <span class="at">type</span><span class="pt">="</span><span class="vl">a</span><span class="pt">"&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">Box model and selectors</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">li</span><span class="pt">&gt;</span><span class="tx">Flexbox and Grid</span><span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;/</span><span class="tg">ol</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">li</span><span class="pt">&gt;</span>
+
+<span class="pt">&lt;/</span><span class="tg">ol</span><span class="pt">&gt;</span></pre>
+
+  <div class="box wrong">
+    <div class="bicon">❌</div>
+    <div class="bbody">
+      <div class="btitle">The #1 Nesting Mistake — Never Do This</div>
+      <div class="btext">The nested list must go <strong>inside</strong> the <code>&lt;li&gt;</code>, not after it.<br>
+      <strong>Wrong:</strong> <code>&lt;/li&gt;&lt;ul&gt;...&lt;/ul&gt;</code> (closing li first, then adding list)<br>
+      <strong>Correct:</strong> <code>&lt;li&gt;Item &lt;ul&gt;...&lt;/ul&gt; &lt;/li&gt;</code> (list is child of li)</div>
+    </div>
+  </div>
+
+  <div class="task">
+    <div class="task-head"><span class="task-badge">✍️ Task — Build This Now</span><span style="font-size:.78rem;color:var(--muted);">5 minutes</span></div>
+    <p>In <code>lists.html</code>, build a nested ordered list for the 12-week internship syllabus:</p>
+    <ol>
+      <li>Outer <code>&lt;ol type="I"&gt;</code> (Roman numerals) — 3 phases: "Frontend Basics (Weeks 1–3)", "JavaScript + React (Weeks 4–7)", "Backend + Full Stack (Weeks 8–12)"</li>
+      <li>Each phase has a nested <code>&lt;ol type="1"&gt;</code> with 3 specific topics from each phase.</li>
+      <li>Challenge: Inside one topic item, add a third level <code>&lt;ul&gt;</code> with 2 bullet sub-points.</li>
+    </ol>
+  </div>
+
+  <div class="qblock">
+    <div class="qhead"><span class="qbadge">🤔 Inspect</span><span class="qtime">3 minutes — F12 on any website</span></div>
+    <p>Go to <strong>Swiggy.com</strong> or <strong>Zomato.com</strong>. Press F12. Find the navigation bar. Is it a <code>&lt;ul&gt;</code>? Are the menu items <code>&lt;li&gt;</code> tags? Does each <code>&lt;li&gt;</code> contain an <code>&lt;a&gt;</code>? Is there a nested <code>&lt;ul&gt;</code> inside any <code>&lt;li&gt;</code> for dropdown menus? Write your findings as an HTML comment in your file.</p>
+  </div>
+</div>
+
+
+<!-- ══════ §5 DEFINITION LISTS ══════ -->
+<div class="sec" id="s5">
+  <div class="slabel">§ 5 &nbsp;·&nbsp; Definition Lists</div>
+  <div class="stitle">Definition Lists — &lt;dl&gt;, &lt;dt&gt;, &lt;dd&gt;</div>
+  <p class="b">A definition list is for glossaries, FAQs, and any key-value pair content. Three tags: <code>&lt;dl&gt;</code> (wrapper), <code>&lt;dt&gt;</code> (definition term — the word), <code>&lt;dd&gt;</code> (definition description — the meaning, indented by default).</p>
+
+  <pre><span class="lbl">HTML — definition list</span>
+<span class="pt">&lt;</span><span class="tg">h2</span><span class="pt">&gt;</span><span class="tx">Web Dev Glossary</span><span class="pt">&lt;/</span><span class="tg">h2</span><span class="pt">&gt;</span>
+
+<span class="pt">&lt;</span><span class="tg">dl</span><span class="pt">&gt;</span>
+
+    <span class="pt">&lt;</span><span class="tg">dt</span><span class="pt">&gt;</span><span class="tx">HTML</span><span class="pt">&lt;/</span><span class="tg">dt</span><span class="pt">&gt;</span>
+    <span class="cm">&lt;!-- dt = the TERM — displayed bold, no indent --&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">dd</span><span class="pt">&gt;</span><span class="tx">HyperText Markup Language — the standard structure language for web pages</span><span class="pt">&lt;/</span><span class="tg">dd</span><span class="pt">&gt;</span>
+    <span class="cm">&lt;!-- dd = the DESCRIPTION — displayed indented below the term --&gt;</span>
+
+    <span class="pt">&lt;</span><span class="tg">dt</span><span class="pt">&gt;</span><span class="tx">CSS</span><span class="pt">&lt;/</span><span class="tg">dt</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">dd</span><span class="pt">&gt;</span><span class="tx">Cascading Style Sheets — controls how HTML looks visually</span><span class="pt">&lt;/</span><span class="tg">dd</span><span class="pt">&gt;</span>
+
+    <span class="pt">&lt;</span><span class="tg">dt</span><span class="pt">&gt;</span><span class="tx">MERN Stack</span><span class="pt">&lt;/</span><span class="tg">dt</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">dd</span><span class="pt">&gt;</span><span class="tx">MongoDB + Express + React + Node.js</span><span class="pt">&lt;/</span><span class="tg">dd</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">dd</span><span class="pt">&gt;</span><span class="tx">A full-stack JavaScript framework for building web applications</span><span class="pt">&lt;/</span><span class="tg">dd</span><span class="pt">&gt;</span>
+    <span class="cm">&lt;!-- One &lt;dt&gt; can have MULTIPLE &lt;dd&gt; entries --&gt;</span>
+
+    <span class="pt">&lt;</span><span class="tg">dt</span><span class="pt">&gt;</span><span class="tx">API</span><span class="pt">&lt;/</span><span class="tg">dt</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">dd</span><span class="pt">&gt;</span><span class="tx">Application Programming Interface — a way for two programs to communicate</span><span class="pt">&lt;/</span><span class="tg">dd</span><span class="pt">&gt;</span>
+
+<span class="pt">&lt;/</span><span class="tg">dl</span><span class="pt">&gt;</span></pre>
+
+  <div class="out">
+    <dl><dt><strong>HTML</strong></dt><dd style="margin-left:20px">HyperText Markup Language — the standard structure language for web pages</dd><dt><strong>CSS</strong></dt><dd style="margin-left:20px">Cascading Style Sheets — controls how HTML looks visually</dd><dt><strong>MERN Stack</strong></dt><dd style="margin-left:20px">MongoDB + Express + React + Node.js</dd><dd style="margin-left:20px">A full-stack JavaScript framework for building web applications</dd><dt><strong>API</strong></dt><dd style="margin-left:20px">Application Programming Interface — a way for two programs to communicate</dd></dl>
+  </div>
+
+  <div class="task">
+    <div class="task-head"><span class="task-badge">✍️ Task</span><span style="font-size:.78rem;color:var(--muted);">3 minutes</span></div>
+    <p>Add a "Web Dev Glossary" section to <code>lists.html</code> using a definition list. Include at least 6 terms: HTML, CSS, JavaScript, React, API, and one more of your choice. Give MERN Stack two <code>&lt;dd&gt;</code> entries — a short definition and a usage example.</p>
+  </div>
+</div>
+
+
+<!-- ══════ §6 TABLES ══════ -->
+<div class="sec" id="s6">
+  <div class="slabel">§ 6 &nbsp;·&nbsp; HTML Tables</div>
+  <div class="stitle">HTML Tables — Complete Deep Dive</div>
+  <p class="b">HTML tables display <strong>tabular data</strong> — data that belongs in rows and columns. Never use tables for layout (that is what CSS Grid and Flexbox are for). Tables are for schedules, marks lists, comparison charts, pricing tables, and reports.</p>
+
+  <div class="diagram">
+    <img src="https://www.duomly.com/article-images/html-table-tutorial/html-table-structure.jpg" alt="HTML table structure showing table thead tbody tfoot tr th td tags">
+    <div class="diagram-cap">Fig 6.1 — Full HTML table structure: caption at top, thead for header row, tbody for data rows, tfoot for summary row.</div>
+  </div>
+
+  <div class="sub">6.1 — Every Table Tag Explained</div>
+  <table class="dtable">
+    <tr><th>Tag</th><th>Full Name</th><th>What It Does</th><th>Required?</th></tr>
+    <tr><td><code>&lt;table&gt;</code></td><td>Table</td><td>The outer wrapper for the entire table</td><td><strong>Yes</strong></td></tr>
+    <tr><td><code>&lt;caption&gt;</code></td><td>Caption</td><td>Title/description above the table — important for accessibility</td><td>No (but recommended)</td></tr>
+    <tr><td><code>&lt;thead&gt;</code></td><td>Table Head</td><td>Groups the header row(s). Browsers may repeat on print page breaks.</td><td>No (but best practice)</td></tr>
+    <tr><td><code>&lt;tbody&gt;</code></td><td>Table Body</td><td>Groups the main data rows</td><td>No (but best practice)</td></tr>
+    <tr><td><code>&lt;tfoot&gt;</code></td><td>Table Footer</td><td>Groups summary/total rows at the bottom</td><td>No</td></tr>
+    <tr><td><code>&lt;tr&gt;</code></td><td>Table Row</td><td>Creates a horizontal row inside thead, tbody, or tfoot</td><td><strong>Yes</strong></td></tr>
+    <tr><td><code>&lt;th&gt;</code></td><td>Table Header Cell</td><td>Header cell — <strong>bold + centered</strong> by default. Use in the first row or column.</td><td>No (but best practice)</td></tr>
+    <tr><td><code>&lt;td&gt;</code></td><td>Table Data Cell</td><td>Regular data cell — normal weight, left-aligned by default</td><td><strong>Yes</strong> (for data)</td></tr>
+  </table>
+
+  <div class="sub">6.2 — Step-by-Step: Build a Table from Scratch</div>
+  <p class="b">Let's build a student marks table. We add tags one layer at a time so you understand each one's role.</p>
+
+  <pre><span class="lbl">HTML — minimal table (just the bones)</span>
+<span class="cm">&lt;!-- STEP 1: Every table starts with &lt;table&gt; --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">table</span><span class="pt">&gt;</span>
+
+    <span class="cm">&lt;!-- STEP 2: First row is the header row inside &lt;thead&gt; --&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">thead</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">tr</span><span class="pt">&gt;</span>
+            <span class="cm">&lt;!-- &lt;th&gt; = header cell, appears bold+centered --&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">th</span><span class="pt">&gt;</span><span class="tx">Name</span><span class="pt">&lt;/</span><span class="tg">th</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">th</span><span class="pt">&gt;</span><span class="tx">HTML</span><span class="pt">&lt;/</span><span class="tg">th</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">th</span><span class="pt">&gt;</span><span class="tx">CSS</span><span class="pt">&lt;/</span><span class="tg">th</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">th</span><span class="pt">&gt;</span><span class="tx">JavaScript</span><span class="pt">&lt;/</span><span class="tg">th</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;/</span><span class="tg">tr</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">thead</span><span class="pt">&gt;</span>
+
+    <span class="cm">&lt;!-- STEP 3: Data rows go inside &lt;tbody&gt; --&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">tbody</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">tr</span><span class="pt">&gt;</span>
+            <span class="cm">&lt;!-- &lt;td&gt; = regular data cell --&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">Arjun</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">95</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">88</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">76</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;/</span><span class="tg">tr</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">tr</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">Priya</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">91</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">94</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">82</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;/</span><span class="tg">tr</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">tr</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">Rohit</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">78</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">85</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">90</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;/</span><span class="tg">tr</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">tbody</span><span class="pt">&gt;</span>
+
+<span class="pt">&lt;/</span><span class="tg">table</span><span class="pt">&gt;</span></pre>
+
+  <div class="sub">6.3 — Full Table with caption, tfoot, and border attribute</div>
+  <pre><span class="lbl">HTML — complete, professional table structure</span>
+<span class="pt">&lt;</span><span class="tg">table</span> <span class="at">border</span><span class="pt">="</span><span class="vl">1</span><span class="pt">"</span> <span class="at">cellpadding</span><span class="pt">="</span><span class="vl">8</span><span class="pt">"</span> <span class="at">cellspacing</span><span class="pt">="</span><span class="vl">0</span><span class="pt">"&gt;</span>
+<span class="cm">&lt;!-- border="1" adds a visible border (we'll do this with CSS in Week 2) --&gt;</span>
+<span class="cm">&lt;!-- cellpadding = space inside each cell, cellspacing = space between cells --&gt;</span>
+
+    <span class="cm">&lt;!-- CAPTION: title shown above table, important for accessibility --&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">caption</span><span class="pt">&gt;</span><span class="tx">ProAzure Internship — Week 1 Assessment Scores</span><span class="pt">&lt;/</span><span class="tg">caption</span><span class="pt">&gt;</span>
+
+    <span class="cm">&lt;!-- HEADER ROW --&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">thead</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">tr</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">th</span><span class="pt">&gt;</span><span class="tx">Student Name</span><span class="pt">&lt;/</span><span class="tg">th</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">th</span><span class="pt">&gt;</span><span class="tx">HTML</span><span class="pt">&lt;/</span><span class="tg">th</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">th</span><span class="pt">&gt;</span><span class="tx">CSS</span><span class="pt">&lt;/</span><span class="tg">th</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">th</span><span class="pt">&gt;</span><span class="tx">JavaScript</span><span class="pt">&lt;/</span><span class="tg">th</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">th</span><span class="pt">&gt;</span><span class="tx">Total</span><span class="pt">&lt;/</span><span class="tg">th</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;/</span><span class="tg">tr</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">thead</span><span class="pt">&gt;</span>
+
+    <span class="cm">&lt;!-- DATA ROWS --&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">tbody</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">tr</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">Arjun Sharma</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">95</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">88</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">76</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">259</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;/</span><span class="tg">tr</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">tr</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">Priya Patil</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">91</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">94</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">82</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">267</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;/</span><span class="tg">tr</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">tr</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">Rohit Desai</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">78</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">85</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">90</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">253</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;/</span><span class="tg">tr</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">tbody</span><span class="pt">&gt;</span>
+
+    <span class="cm">&lt;!-- FOOTER ROW: summary/totals --&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">tfoot</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">tr</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">th</span><span class="pt">&gt;</span><span class="tx">Class Average</span><span class="pt">&lt;/</span><span class="tg">th</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">88</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">89</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">83</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">260</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;/</span><span class="tg">tr</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">tfoot</span><span class="pt">&gt;</span>
+
+<span class="pt">&lt;/</span><span class="tg">table</span><span class="pt">&gt;</span></pre>
+
+  <div class="box tip">
+    <div class="bicon">💡</div>
+    <div class="bbody">
+      <div class="btitle">Mental Model: How to Count Cells</div>
+      <div class="btext">Every row must have the same number of cells. If your header has 5 <code>&lt;th&gt;</code> cells, every data <code>&lt;tr&gt;</code> must also have 5 <code>&lt;td&gt;</code> cells. Mismatched cell counts = broken table layout. (Exception: when using colspan/rowspan which we cover next.)</div>
+    </div>
+  </div>
+
+  <div class="task">
+    <div class="task-head"><span class="task-badge">✍️ Task — Build This Now</span><span style="font-size:.78rem;color:var(--muted);">8 minutes</span></div>
+    <p>Create <code>week1/day3/tables.html</code>. Build a table for the ProAzure Week 1 class schedule:</p>
+    <ul>
+      <li><code>&lt;caption&gt;</code>: "ProAzure Web Dev Internship — Week 1 Timetable"</li>
+      <li>Columns (th): Day | Date | Topic | Task</li>
+      <li>5 data rows (tr + td): Day 1 through Day 5 with the correct dates and topics from your syllabus PDF</li>
+      <li>Add a <code>&lt;tfoot&gt;</code> row that says "All classes are Mon–Fri, 2 hours each"</li>
+      <li>Use <code>border="1"</code>, <code>cellpadding="6"</code>, <code>cellspacing="0"</code> on the table tag</li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- ══════ §7 COLSPAN ROWSPAN ══════ -->
+<div class="sec" id="s7">
+  <div class="slabel">§ 7 &nbsp;·&nbsp; colspan &amp; rowspan</div>
+  <div class="stitle">Merging Cells — colspan and rowspan</div>
+  <p class="b">Sometimes a cell needs to stretch across multiple columns or rows. Like a timetable where Monday's lunch slot spans all subjects. <code>colspan</code> merges cells horizontally. <code>rowspan</code> merges cells vertically.</p>
+
+  <div class="sub">7.1 — colspan: Merge Across Columns</div>
+  <pre><span class="lbl">HTML — colspan example</span>
+<span class="pt">&lt;</span><span class="tg">table</span> <span class="at">border</span><span class="pt">="</span><span class="vl">1</span><span class="pt">"</span> <span class="at">cellpadding</span><span class="pt">="</span><span class="vl">8</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">caption</span><span class="pt">&gt;</span><span class="tx">Weekly Timetable</span><span class="pt">&lt;/</span><span class="tg">caption</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">thead</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">tr</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">th</span><span class="pt">&gt;</span><span class="tx">Time</span><span class="pt">&lt;/</span><span class="tg">th</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">th</span><span class="pt">&gt;</span><span class="tx">Monday</span><span class="pt">&lt;/</span><span class="tg">th</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">th</span><span class="pt">&gt;</span><span class="tx">Tuesday</span><span class="pt">&lt;/</span><span class="tg">th</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">th</span><span class="pt">&gt;</span><span class="tx">Wednesday</span><span class="pt">&lt;/</span><span class="tg">th</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;/</span><span class="tg">tr</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">thead</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">tbody</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">tr</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">9am–11am</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">HTML</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">CSS</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">JavaScript</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;/</span><span class="tg">tr</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">tr</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">11am–12pm</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="cm">&lt;!-- colspan="3" — this cell spans 3 columns --&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span> <span class="at">colspan</span><span class="pt">="</span><span class="vl">3</span><span class="pt">"&gt;</span><span class="tx">☕ Lunch Break</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="cm">&lt;!-- Since one td spans 3 cols, we only write 2 cells total in this row --&gt;</span>
+        <span class="pt">&lt;/</span><span class="tg">tr</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">tr</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">12pm–2pm</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">React</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">Node.js</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">MongoDB</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;/</span><span class="tg">tr</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">tbody</span><span class="pt">&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">table</span><span class="pt">&gt;</span></pre>
+
+  <div class="sub">7.2 — rowspan: Merge Down Across Rows</div>
+  <pre><span class="lbl">HTML — rowspan example</span>
+<span class="pt">&lt;</span><span class="tg">table</span> <span class="at">border</span><span class="pt">="</span><span class="vl">1</span><span class="pt">"</span> <span class="at">cellpadding</span><span class="pt">="</span><span class="vl">8</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">thead</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">tr</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">th</span><span class="pt">&gt;</span><span class="tx">Category</span><span class="pt">&lt;/</span><span class="tg">th</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">th</span><span class="pt">&gt;</span><span class="tx">Technology</span><span class="pt">&lt;/</span><span class="tg">th</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">th</span><span class="pt">&gt;</span><span class="tx">Week</span><span class="pt">&lt;/</span><span class="tg">th</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;/</span><span class="tg">tr</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">thead</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">tbody</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">tr</span><span class="pt">&gt;</span>
+            <span class="cm">&lt;!-- rowspan="3" — this cell spans down 3 rows --&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span> <span class="at">rowspan</span><span class="pt">="</span><span class="vl">3</span><span class="pt">"&gt;</span><span class="tx">Frontend</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">HTML</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">Week 1</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;/</span><span class="tg">tr</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">tr</span><span class="pt">&gt;</span>
+            <span class="cm">&lt;!-- NO Category cell here — it is covered by rowspan above --&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">CSS</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">Week 2</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;/</span><span class="tg">tr</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">tr</span><span class="pt">&gt;</span>
+            <span class="cm">&lt;!-- Still no Category cell — still covered by rowspan --&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">JavaScript</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">Week 4</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;/</span><span class="tg">tr</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">tr</span><span class="pt">&gt;</span>
+            <span class="cm">&lt;!-- New category — rowspan over --&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span> <span class="at">rowspan</span><span class="pt">="</span><span class="vl">2</span><span class="pt">"&gt;</span><span class="tx">Backend</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">Node.js</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">Week 8</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;/</span><span class="tg">tr</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">tr</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">MongoDB</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">td</span><span class="pt">&gt;</span><span class="tx">Week 9</span><span class="pt">&lt;/</span><span class="tg">td</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;/</span><span class="tg">tr</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">tbody</span><span class="pt">&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">table</span><span class="pt">&gt;</span></pre>
+
+  <div class="box warn">
+    <div class="bicon">⚠️</div>
+    <div class="bbody">
+      <div class="btitle">The Golden Rule of colspan and rowspan</div>
+      <div class="btext">When a cell has <code>colspan="3"</code>, you must remove 2 cells from that row — one is already taken by the spanning cell. When a cell has <code>rowspan="3"</code>, you must remove that cell from the next 2 rows. The total columns in every row must stay the same. Count carefully before saving.</div>
+    </div>
+  </div>
+
+  <div class="task">
+    <div class="task-head"><span class="task-badge">✍️ Task — Challenge Build</span><span style="font-size:.78rem;color:var(--muted);">10 minutes</span></div>
+    <p>Add to your <code>tables.html</code> — build a ProAzure Internship Schedule table using both colspan and rowspan:</p>
+    <ul>
+      <li>Columns: Phase | Week | Topics | Output</li>
+      <li>Use <code>rowspan="3"</code> on "Frontend Phase" to cover Weeks 1, 2, 3</li>
+      <li>Use <code>rowspan="4"</code> on "JavaScript + React" to cover Weeks 4–7</li>
+      <li>Use <code>rowspan="5"</code> on "Backend + Full Stack" to cover Weeks 8–12</li>
+      <li>Add a <code>colspan="4"</code> footer row saying "Certificate Awarded on Day 60 — 21 August 2026"</li>
+    </ul>
+  </div>
+
+  <div class="qblock">
+    <div class="qhead"><span class="qbadge">🤔 Think</span><span class="qtime">2 minutes</span></div>
+    <ol>
+      <li>A table has 4 columns. One row uses <code>colspan="2"</code> on one cell. How many <code>&lt;td&gt;</code> tags should that row have total?</li>
+      <li>Why should you use <code>&lt;th&gt;</code> for header cells instead of just making <code>&lt;td&gt;</code> bold with CSS? What does a screen reader do differently with <code>&lt;th&gt;</code>?</li>
+      <li>Can you use both <code>colspan</code> and <code>rowspan</code> on the same cell at the same time? What would that look like?</li>
+    </ol>
+  </div>
+</div>
+
+
+<!-- ══════ §8 FORMS FUNDAMENTALS ══════ -->
+<div class="sec" id="s8">
+  <div class="slabel">§ 8 &nbsp;·&nbsp; HTML Forms — Fundamentals</div>
+  <div class="stitle">Forms — How the Web Collects Data</div>
+  <p class="b">A form is how a webpage collects input from the user and sends it to a server. Every login page, signup form, search bar, contact form, and payment page is an HTML form. The outer wrapper is <code>&lt;form&gt;</code>. Inside go all the input elements.</p>
+
+  <div class="sub">8.1 — The &lt;form&gt; Tag and Its Two Critical Attributes</div>
+  <table class="dtable">
+    <tr><th>Attribute</th><th>Values</th><th>What It Does</th><th>When to Use</th></tr>
+    <tr><td><code>action</code></td><td>A URL</td><td>Where to send the form data when submitted. If omitted, data goes to the same page URL.</td><td>Always specify in real projects</td></tr>
+    <tr><td><code>method</code></td><td><code>GET</code> or <code>POST</code></td><td>How to send the data. GET appends data to the URL. POST sends in the request body (hidden).</td><td><strong>POST for all forms with sensitive data</strong></td></tr>
+  </table>
+
+  <pre><span class="lbl">HTML — form action and method</span>
+<span class="cm">&lt;!-- GET method: data appears in URL as ?name=Sai&city=Pune --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">form</span> <span class="at">action</span><span class="pt">="</span><span class="vl">/search</span><span class="pt">"</span> <span class="at">method</span><span class="pt">="</span><span class="vl">GET</span><span class="pt">"&gt;</span>
+    <span class="cm">&lt;!-- Use GET for search forms, filters — data is bookmarkable --&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">form</span><span class="pt">&gt;</span>
+
+<span class="cm">&lt;!-- POST method: data sent in request body, not visible in URL --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">form</span> <span class="at">action</span><span class="pt">="</span><span class="vl">/register</span><span class="pt">"</span> <span class="at">method</span><span class="pt">="</span><span class="vl">POST</span><span class="pt">"&gt;</span>
+    <span class="cm">&lt;!-- Use POST for login, registration, payment — data is private --&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">form</span><span class="pt">&gt;</span></pre>
+
+  <div class="two">
+    <div class="card">
+      <h4>📤 GET Method</h4>
+      <ul>
+        <li>Data appears in the URL: <code>?q=html</code></li>
+        <li>URL can be bookmarked, shared</li>
+        <li>Limited data size (~2000 chars)</li>
+        <li>Use for: <strong>Search forms, filters, sorting</strong></li>
+        <li>Never use for passwords or sensitive data</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>📬 POST Method</h4>
+      <ul>
+        <li>Data sent in request body — not in URL</li>
+        <li>Cannot be bookmarked</li>
+        <li>No size limit</li>
+        <li>Use for: <strong>Login, registration, payments, file uploads</strong></li>
+        <li>Always use for sensitive data</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sub">8.2 — The &lt;label&gt; Tag — The Most Important Accessibility Tag</div>
+  <p class="b">A <code>&lt;label&gt;</code> describes what an input is for. It is the most important form element for accessibility. The <code>for</code> attribute on the label must match the <code>id</code> attribute on the input. Two things happen when you link them correctly:</p>
+  <ul style="padding-left:22px;font-size:.93rem;color:var(--muted);line-height:2;margin-bottom:16px;">
+    <li>Screen readers <strong>announce the label text</strong> when the input is focused</li>
+    <li>Clicking the label text <strong>moves focus to the input</strong> — bigger click target, better UX</li>
+  </ul>
+
+  <pre><span class="lbl">HTML — label + input correctly linked</span>
+<span class="cm">&lt;!-- Method 1: for/id linking (most common) --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">username</span><span class="pt">"&gt;</span><span class="tx">Username</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span>
+<span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">text</span><span class="pt">"</span> <span class="at">id</span><span class="pt">="</span><span class="vl">username</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">username</span><span class="pt">"&gt;</span>
+<span class="cm">&lt;!-- for="username" matches id="username" --&gt;</span>
+
+<span class="cm">&lt;!-- Method 2: wrapping (label wraps the input) --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">label</span><span class="pt">&gt;</span>
+    <span class="tx">Email Address</span>
+    <span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">email</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">email</span><span class="pt">"&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span>
+<span class="cm">&lt;!-- No for/id needed — label wraps the input directly --&gt;</span>
+
+<span class="cm">&lt;!-- WRONG — no label at all: --&gt;</span>
+<span class="cm">&lt;!-- &lt;input type="text" placeholder="Enter name"&gt; --&gt;</span>
+<span class="cm">&lt;!-- placeholder is NOT a replacement for label! --&gt;</span></pre>
+
+  <div class="sub">8.3 — fieldset and legend — Grouping Form Sections</div>
+  <p class="b"><code>&lt;fieldset&gt;</code> groups related inputs inside a visible border. <code>&lt;legend&gt;</code> gives the group a title. Used for multi-section forms like "Personal Info", "Account Details", "Preferences".</p>
+
+  <pre><span class="lbl">HTML — fieldset and legend</span>
+<span class="pt">&lt;</span><span class="tg">form</span><span class="pt">&gt;</span>
+
+    <span class="pt">&lt;</span><span class="tg">fieldset</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">legend</span><span class="pt">&gt;</span><span class="tx">Personal Information</span><span class="pt">&lt;/</span><span class="tg">legend</span><span class="pt">&gt;</span>
+        <span class="cm">&lt;!-- Inputs for name, age, city etc --&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">fname</span><span class="pt">"&gt;</span><span class="tx">First Name</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">text</span><span class="pt">"</span> <span class="at">id</span><span class="pt">="</span><span class="vl">fname</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">fname</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">fieldset</span><span class="pt">&gt;</span>
+
+    <span class="pt">&lt;</span><span class="tg">fieldset</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">legend</span><span class="pt">&gt;</span><span class="tx">Account Details</span><span class="pt">&lt;/</span><span class="tg">legend</span><span class="pt">&gt;</span>
+        <span class="cm">&lt;!-- Inputs for email, password etc --&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">email</span><span class="pt">"&gt;</span><span class="tx">Email</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">email</span><span class="pt">"</span> <span class="at">id</span><span class="pt">="</span><span class="vl">email</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">email</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">fieldset</span><span class="pt">&gt;</span>
+
+<span class="pt">&lt;/</span><span class="tg">form</span><span class="pt">&gt;</span></pre>
+</div>
+
+
+<!-- ══════ §9 INPUT TYPES ══════ -->
+<div class="sec" id="s9">
+  <div class="slabel">§ 9 &nbsp;·&nbsp; All Input Types</div>
+  <div class="stitle">Every &lt;input&gt; Type — Complete Reference</div>
+  <p class="b">The <code>&lt;input&gt;</code> tag is a void element (self-closing). The <code>type</code> attribute controls what kind of input it becomes. The <code>name</code> attribute is what the server sees as the key when form data is submitted. The <code>id</code> attribute links to the label.</p>
+
+  <div class="sub">9.1 — Text Input Types</div>
+  <pre><span class="lbl">HTML — text input types with all attributes</span>
+<span class="cm">&lt;!-- TEXT — single line text input --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">fullname</span><span class="pt">"&gt;</span><span class="tx">Full Name</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span>
+<span class="pt">&lt;</span><span class="tg">input</span>
+    <span class="at">type</span><span class="pt">="</span><span class="vl">text</span><span class="pt">"</span>
+    <span class="at">id</span><span class="pt">="</span><span class="vl">fullname</span><span class="pt">"</span>
+    <span class="at">name</span><span class="pt">="</span><span class="vl">fullname</span><span class="pt">"</span>
+    <span class="at">placeholder</span><span class="pt">="</span><span class="vl">e.g. Sai Randive</span><span class="pt">"</span>
+    <span class="at">required</span>
+    <span class="at">minlength</span><span class="pt">="</span><span class="vl">2</span><span class="pt">"</span>
+    <span class="at">maxlength</span><span class="pt">="</span><span class="vl">50</span><span class="pt">"</span>
+<span class="pt">&gt;</span>
+
+<span class="cm">&lt;!-- EMAIL — validates email format automatically --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">email</span><span class="pt">"&gt;</span><span class="tx">Email Address</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span>
+<span class="pt">&lt;</span><span class="tg">input</span>
+    <span class="at">type</span><span class="pt">="</span><span class="vl">email</span><span class="pt">"</span>
+    <span class="at">id</span><span class="pt">="</span><span class="vl">email</span><span class="pt">"</span>
+    <span class="at">name</span><span class="pt">="</span><span class="vl">email</span><span class="pt">"</span>
+    <span class="at">placeholder</span><span class="pt">="</span><span class="vl">hr@proazuresoft.com</span><span class="pt">"</span>
+    <span class="at">required</span>
+<span class="pt">&gt;</span>
+<span class="cm">&lt;!-- Browser auto-validates: must contain @ and a domain --&gt;</span>
+
+<span class="cm">&lt;!-- PASSWORD — hides characters as dots --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">pwd</span><span class="pt">"&gt;</span><span class="tx">Password</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span>
+<span class="pt">&lt;</span><span class="tg">input</span>
+    <span class="at">type</span><span class="pt">="</span><span class="vl">password</span><span class="pt">"</span>
+    <span class="at">id</span><span class="pt">="</span><span class="vl">pwd</span><span class="pt">"</span>
+    <span class="at">name</span><span class="pt">="</span><span class="vl">password</span><span class="pt">"</span>
+    <span class="at">minlength</span><span class="pt">="</span><span class="vl">8</span><span class="pt">"</span>
+    <span class="at">required</span>
+<span class="pt">&gt;</span>
+
+<span class="cm">&lt;!-- NUMBER — only accepts numbers, shows spinner arrows --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">age</span><span class="pt">"&gt;</span><span class="tx">Age</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span>
+<span class="pt">&lt;</span><span class="tg">input</span>
+    <span class="at">type</span><span class="pt">="</span><span class="vl">number</span><span class="pt">"</span>
+    <span class="at">id</span><span class="pt">="</span><span class="vl">age</span><span class="pt">"</span>
+    <span class="at">name</span><span class="pt">="</span><span class="vl">age</span><span class="pt">"</span>
+    <span class="at">min</span><span class="pt">="</span><span class="vl">18</span><span class="pt">"</span>
+    <span class="at">max</span><span class="pt">="</span><span class="vl">60</span><span class="pt">"</span>
+    <span class="at">value</span><span class="pt">="</span><span class="vl">21</span><span class="pt">"</span>
+<span class="pt">&gt;</span>
+
+<span class="cm">&lt;!-- TEL — for phone numbers, triggers phone keyboard on mobile --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">phone</span><span class="pt">"&gt;</span><span class="tx">Mobile Number</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span>
+<span class="pt">&lt;</span><span class="tg">input</span>
+    <span class="at">type</span><span class="pt">="</span><span class="vl">tel</span><span class="pt">"</span>
+    <span class="at">id</span><span class="pt">="</span><span class="vl">phone</span><span class="pt">"</span>
+    <span class="at">name</span><span class="pt">="</span><span class="vl">phone</span><span class="pt">"</span>
+    <span class="at">pattern</span><span class="pt">="</span><span class="vl">[0-9]{10}</span><span class="pt">"</span>
+    <span class="at">placeholder</span><span class="pt">="</span><span class="vl">10-digit number</span><span class="pt">"</span>
+<span class="pt">&gt;</span>
+<span class="cm">&lt;!-- pattern="[0-9]{10}" means exactly 10 digits --&gt;</span>
+
+<span class="cm">&lt;!-- DATE — shows date picker calendar --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">dob</span><span class="pt">"&gt;</span><span class="tx">Date of Birth</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span>
+<span class="pt">&lt;</span><span class="tg">input</span>
+    <span class="at">type</span><span class="pt">="</span><span class="vl">date</span><span class="pt">"</span>
+    <span class="at">id</span><span class="pt">="</span><span class="vl">dob</span><span class="pt">"</span>
+    <span class="at">name</span><span class="pt">="</span><span class="vl">dob</span><span class="pt">"</span>
+    <span class="at">min</span><span class="pt">="</span><span class="vl">1990-01-01</span><span class="pt">"</span>
+    <span class="at">max</span><span class="pt">="</span><span class="vl">2008-12-31</span><span class="pt">"</span>
+<span class="pt">&gt;</span>
+
+<span class="cm">&lt;!-- RANGE — slider input --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">exp</span><span class="pt">"&gt;</span><span class="tx">Experience (years): </span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span>
+<span class="pt">&lt;</span><span class="tg">input</span>
+    <span class="at">type</span><span class="pt">="</span><span class="vl">range</span><span class="pt">"</span>
+    <span class="at">id</span><span class="pt">="</span><span class="vl">exp</span><span class="pt">"</span>
+    <span class="at">name</span><span class="pt">="</span><span class="vl">experience</span><span class="pt">"</span>
+    <span class="at">min</span><span class="pt">="</span><span class="vl">0</span><span class="pt">"</span>
+    <span class="at">max</span><span class="pt">="</span><span class="vl">10</span><span class="pt">"</span>
+    <span class="at">step</span><span class="pt">="</span><span class="vl">1</span><span class="pt">"</span>
+    <span class="at">value</span><span class="pt">="</span><span class="vl">0</span><span class="pt">"</span>
+<span class="pt">&gt;</span>
+
+<span class="cm">&lt;!-- FILE — lets user choose a file from their computer --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">resume</span><span class="pt">"&gt;</span><span class="tx">Upload Resume</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span>
+<span class="pt">&lt;</span><span class="tg">input</span>
+    <span class="at">type</span><span class="pt">="</span><span class="vl">file</span><span class="pt">"</span>
+    <span class="at">id</span><span class="pt">="</span><span class="vl">resume</span><span class="pt">"</span>
+    <span class="at">name</span><span class="pt">="</span><span class="vl">resume</span><span class="pt">"</span>
+    <span class="at">accept</span><span class="pt">="</span><span class="vl">.pdf,.doc,.docx</span><span class="pt">"</span>
+<span class="pt">&gt;</span>
+<span class="cm">&lt;!-- accept restricts which file types the picker shows --&gt;</span></pre>
+
+  <div class="sub">9.2 — Radio Buttons — Mutually Exclusive Choices</div>
+  <p class="b">Radio buttons let the user select <strong>one option from a group</strong>. All radio buttons in a group must share the same <code>name</code> attribute — that is how the browser knows they are mutually exclusive. Each must have a unique <code>id</code> for its own label.</p>
+
+  <pre><span class="lbl">HTML — radio buttons, correctly labelled</span>
+<span class="pt">&lt;</span><span class="tg">fieldset</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">legend</span><span class="pt">&gt;</span><span class="tx">Select Your Course Track</span><span class="pt">&lt;/</span><span class="tg">legend</span><span class="pt">&gt;</span>
+
+    <span class="cm">&lt;!-- ALL three share name="track" → only ONE can be selected --&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">radio</span><span class="pt">"</span> <span class="at">id</span><span class="pt">="</span><span class="vl">frontend</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">track</span><span class="pt">"</span> <span class="at">value</span><span class="pt">="</span><span class="vl">frontend</span><span class="pt">"</span> <span class="at">checked</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">frontend</span><span class="pt">"&gt;</span><span class="tx">Frontend Development</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span>
+    <span class="cm">&lt;!-- checked = pre-selected option --&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">br</span><span class="pt">&gt;</span>
+
+    <span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">radio</span><span class="pt">"</span> <span class="at">id</span><span class="pt">="</span><span class="vl">backend</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">track</span><span class="pt">"</span> <span class="at">value</span><span class="pt">="</span><span class="vl">backend</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">backend</span><span class="pt">"&gt;</span><span class="tx">Backend Development</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">br</span><span class="pt">&gt;</span>
+
+    <span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">radio</span><span class="pt">"</span> <span class="at">id</span><span class="pt">="</span><span class="vl">fullstack</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">track</span><span class="pt">"</span> <span class="at">value</span><span class="pt">="</span><span class="vl">fullstack</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">fullstack</span><span class="pt">"&gt;</span><span class="tx">Full Stack (MERN)</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span>
+
+<span class="pt">&lt;/</span><span class="tg">fieldset</span><span class="pt">&gt;</span></pre>
+
+  <div class="sub">9.3 — Checkboxes — Multiple Selections Allowed</div>
+  <p class="b">Checkboxes let users <strong>select zero, one, or multiple</strong> options simultaneously. Unlike radio buttons, each checkbox is independent — they can all have different <code>name</code> values, or you can give multiple checkboxes the same name if you want an array submitted.</p>
+
+  <pre><span class="lbl">HTML — checkboxes with independent names</span>
+<span class="pt">&lt;</span><span class="tg">fieldset</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">legend</span><span class="pt">&gt;</span><span class="tx">Technologies You Know (Select All That Apply)</span><span class="pt">&lt;/</span><span class="tg">legend</span><span class="pt">&gt;</span>
+
+    <span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">checkbox</span><span class="pt">"</span> <span class="at">id</span><span class="pt">="</span><span class="vl">know-html</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">skills</span><span class="pt">"</span> <span class="at">value</span><span class="pt">="</span><span class="vl">html</span><span class="pt">"</span> <span class="at">checked</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">know-html</span><span class="pt">"&gt;</span><span class="tx">HTML</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span><span class="pt">&lt;</span><span class="tg">br</span><span class="pt">&gt;</span>
+
+    <span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">checkbox</span><span class="pt">"</span> <span class="at">id</span><span class="pt">="</span><span class="vl">know-css</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">skills</span><span class="pt">"</span> <span class="at">value</span><span class="pt">="</span><span class="vl">css</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">know-css</span><span class="pt">"&gt;</span><span class="tx">CSS</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span><span class="pt">&lt;</span><span class="tg">br</span><span class="pt">&gt;</span>
+
+    <span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">checkbox</span><span class="pt">"</span> <span class="at">id</span><span class="pt">="</span><span class="vl">know-js</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">skills</span><span class="pt">"</span> <span class="at">value</span><span class="pt">="</span><span class="vl">javascript</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">know-js</span><span class="pt">"&gt;</span><span class="tx">JavaScript</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span><span class="pt">&lt;</span><span class="tg">br</span><span class="pt">&gt;</span>
+
+    <span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">checkbox</span><span class="pt">"</span> <span class="at">id</span><span class="pt">="</span><span class="vl">know-react</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">skills</span><span class="pt">"</span> <span class="at">value</span><span class="pt">="</span><span class="vl">react</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">know-react</span><span class="pt">"&gt;</span><span class="tx">React</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span>
+
+<span class="pt">&lt;/</span><span class="tg">fieldset</span><span class="pt">&gt;</span></pre>
+
+  <div class="sub">9.4 — Submit and Reset Buttons</div>
+  <pre><span class="lbl">HTML — submit and reset</span>
+<span class="cm">&lt;!-- INPUT type submit --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">submit</span><span class="pt">"</span> <span class="at">value</span><span class="pt">="</span><span class="vl">Register Now</span><span class="pt">"&gt;</span>
+<span class="cm">&lt;!-- value = the button text shown --&gt;</span>
+
+<span class="cm">&lt;!-- INPUT type reset — clears all form fields --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">reset</span><span class="pt">"</span> <span class="at">value</span><span class="pt">="</span><span class="vl">Clear Form</span><span class="pt">"&gt;</span>
+
+<span class="cm">&lt;!-- BUTTON tag — more flexible than input type submit --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">button</span> <span class="at">type</span><span class="pt">="</span><span class="vl">submit</span><span class="pt">"&gt;</span><span class="tx">Register Now</span><span class="pt">&lt;/</span><span class="tg">button</span><span class="pt">&gt;</span>
+<span class="cm">&lt;!-- &lt;button&gt; can contain HTML (icons, images etc) --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">button</span> <span class="at">type</span><span class="pt">="</span><span class="vl">reset</span><span class="pt">"&gt;</span><span class="tx">🗑️ Clear</span><span class="pt">&lt;/</span><span class="tg">button</span><span class="pt">&gt;</span>
+
+<span class="cm">&lt;!-- HIDDEN input — sends data without showing it to user --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">hidden</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">course_id</span><span class="pt">"</span> <span class="at">value</span><span class="pt">="</span><span class="vl">web-dev-2026</span><span class="pt">"&gt;</span>
+<span class="cm">&lt;!-- Useful for sending extra data like IDs when form is submitted --&gt;</span></pre>
+
+  <div class="qblock">
+    <div class="qhead"><span class="qbadge">🤔 Think</span><span class="qtime">2 minutes</span></div>
+    <ol>
+      <li>If 4 radio buttons all have <code>name="gender"</code>, what happens when you try to select more than one? Why does this work?</li>
+      <li>What is the difference between a radio button's <code>value</code> attribute and its label text? Which one does the server receive?</li>
+      <li>Why is <code>placeholder</code> not a replacement for <code>&lt;label&gt;</code>? Think about what happens to placeholder text when the user starts typing.</li>
+    </ol>
+  </div>
+</div>
+
+
+<!-- ══════ §10 SELECT TEXTAREA DATALIST ══════ -->
+<div class="sec" id="s10">
+  <div class="slabel">§ 10 &nbsp;·&nbsp; Dropdowns &amp; Text Areas</div>
+  <div class="stitle">select, textarea, and datalist</div>
+
+  <div class="sub">10.1 — &lt;select&gt; — Dropdown Menu</div>
+  <p class="b">The <code>&lt;select&gt;</code> element creates a dropdown menu. Options are listed as <code>&lt;option&gt;</code> tags. Group related options using <code>&lt;optgroup&gt;</code>. The <code>multiple</code> attribute lets users select more than one option.</p>
+
+  <pre><span class="lbl">HTML — select dropdown, full features</span>
+<span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">city</span><span class="pt">"&gt;</span><span class="tx">Select Your City</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span>
+<span class="pt">&lt;</span><span class="tg">select</span> <span class="at">id</span><span class="pt">="</span><span class="vl">city</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">city</span><span class="pt">"</span> <span class="at">required</span><span class="pt">&gt;</span>
+
+    <span class="cm">&lt;!-- First option is a placeholder prompt --&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">option</span> <span class="at">value</span><span class="pt">="</span><span class="vl"></span><span class="pt">"</span> <span class="at">disabled</span> <span class="at">selected</span><span class="pt">&gt;</span><span class="tx">-- Select City --</span><span class="pt">&lt;/</span><span class="tg">option</span><span class="pt">&gt;</span>
+
+    <span class="cm">&lt;!-- optgroup groups related options with a label heading --&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">optgroup</span> <span class="at">label</span><span class="pt">="</span><span class="vl">Maharashtra</span><span class="pt">"&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">option</span> <span class="at">value</span><span class="pt">="</span><span class="vl">pune</span><span class="pt">"&gt;</span><span class="tx">Pune</span><span class="pt">&lt;/</span><span class="tg">option</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">option</span> <span class="at">value</span><span class="pt">="</span><span class="vl">mumbai</span><span class="pt">"</span> <span class="at">selected</span><span class="pt">&gt;</span><span class="tx">Mumbai</span><span class="pt">&lt;/</span><span class="tg">option</span><span class="pt">&gt;</span>
+        <span class="cm">&lt;!-- selected = pre-selected option --&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">option</span> <span class="at">value</span><span class="pt">="</span><span class="vl">nagpur</span><span class="pt">"&gt;</span><span class="tx">Nagpur</span><span class="pt">&lt;/</span><span class="tg">option</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">optgroup</span><span class="pt">&gt;</span>
+
+    <span class="pt">&lt;</span><span class="tg">optgroup</span> <span class="at">label</span><span class="pt">="</span><span class="vl">Karnataka</span><span class="pt">"&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">option</span> <span class="at">value</span><span class="pt">="</span><span class="vl">bangalore</span><span class="pt">"&gt;</span><span class="tx">Bangalore</span><span class="pt">&lt;/</span><span class="tg">option</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">option</span> <span class="at">value</span><span class="pt">="</span><span class="vl">mysore</span><span class="pt">"&gt;</span><span class="tx">Mysore</span><span class="pt">&lt;/</span><span class="tg">option</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">optgroup</span><span class="pt">&gt;</span>
+
+<span class="pt">&lt;/</span><span class="tg">select</span><span class="pt">&gt;</span>
+
+<span class="cm">&lt;!-- Multiple select: hold Ctrl/Cmd to select multiple --&gt;</span>
+<span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">skills-drop</span><span class="pt">"&gt;</span><span class="tx">Skills (hold Ctrl for multiple)</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span>
+<span class="pt">&lt;</span><span class="tg">select</span> <span class="at">id</span><span class="pt">="</span><span class="vl">skills-drop</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">skills</span><span class="pt">"</span> <span class="at">multiple</span> <span class="at">size</span><span class="pt">="</span><span class="vl">4</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">option</span> <span class="at">value</span><span class="pt">="</span><span class="vl">html</span><span class="pt">"&gt;</span><span class="tx">HTML</span><span class="pt">&lt;/</span><span class="tg">option</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">option</span> <span class="at">value</span><span class="pt">="</span><span class="vl">css</span><span class="pt">"&gt;</span><span class="tx">CSS</span><span class="pt">&lt;/</span><span class="tg">option</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">option</span> <span class="at">value</span><span class="pt">="</span><span class="vl">js</span><span class="pt">"&gt;</span><span class="tx">JavaScript</span><span class="pt">&lt;/</span><span class="tg">option</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">option</span> <span class="at">value</span><span class="pt">="</span><span class="vl">react</span><span class="pt">"&gt;</span><span class="tx">React</span><span class="pt">&lt;/</span><span class="tg">option</span><span class="pt">&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">select</span><span class="pt">&gt;</span></pre>
+
+  <div class="sub">10.2 — &lt;textarea&gt; — Multi-Line Text Input</div>
+  <p class="b"><code>&lt;textarea&gt;</code> is for multi-line text input. Unlike <code>&lt;input&gt;</code>, it has a closing tag and accepts content inside it (as the default value). Users can resize it by dragging the corner.</p>
+
+  <pre><span class="lbl">HTML — textarea</span>
+<span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">about</span><span class="pt">"&gt;</span><span class="tx">Tell Us About Yourself</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span>
+<span class="pt">&lt;</span><span class="tg">br</span><span class="pt">&gt;</span>
+<span class="pt">&lt;</span><span class="tg">textarea</span>
+    <span class="at">id</span><span class="pt">="</span><span class="vl">about</span><span class="pt">"</span>
+    <span class="at">name</span><span class="pt">="</span><span class="vl">about</span><span class="pt">"</span>
+    <span class="at">rows</span><span class="pt">="</span><span class="vl">5</span><span class="pt">"</span>
+    <span class="at">cols</span><span class="pt">="</span><span class="vl">40</span><span class="pt">"</span>
+    <span class="at">placeholder</span><span class="pt">="</span><span class="vl">Write a short bio, your goals, interests...</span><span class="pt">"</span>
+    <span class="at">maxlength</span><span class="pt">="</span><span class="vl">500</span><span class="pt">"</span>
+    <span class="at">required</span>
+<span class="pt">&gt;&lt;/</span><span class="tg">textarea</span><span class="pt">&gt;</span>
+<span class="cm">&lt;!-- rows = visible height in lines, cols = visible width in chars --&gt;</span>
+<span class="cm">&lt;!-- In practice, we control size with CSS width/height, not rows/cols --&gt;</span></pre>
+
+  <div class="sub">10.3 — &lt;datalist&gt; — Autocomplete Suggestions</div>
+  <p class="b"><code>&lt;datalist&gt;</code> provides a list of suggestions for a text input — users can either pick from the list or type their own value. Link it to an input using <code>list</code> attribute matching the datalist's <code>id</code>.</p>
+
+  <pre><span class="lbl">HTML — datalist with autocomplete</span>
+<span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">tech</span><span class="pt">"&gt;</span><span class="tx">Preferred Technology</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span>
+<span class="pt">&lt;</span><span class="tg">input</span>
+    <span class="at">type</span><span class="pt">="</span><span class="vl">text</span><span class="pt">"</span>
+    <span class="at">id</span><span class="pt">="</span><span class="vl">tech</span><span class="pt">"</span>
+    <span class="at">name</span><span class="pt">="</span><span class="vl">tech</span><span class="pt">"</span>
+    <span class="at">list</span><span class="pt">="</span><span class="vl">tech-options</span><span class="pt">"</span>
+    <span class="at">placeholder</span><span class="pt">="</span><span class="vl">Type or select...</span><span class="pt">"</span>
+<span class="pt">&gt;</span>
+<span class="cm">&lt;!-- list="tech-options" connects this input to the datalist below --&gt;</span>
+
+<span class="pt">&lt;</span><span class="tg">datalist</span> <span class="at">id</span><span class="pt">="</span><span class="vl">tech-options</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">option</span> <span class="at">value</span><span class="pt">="</span><span class="vl">React</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">option</span> <span class="at">value</span><span class="pt">="</span><span class="vl">Vue.js</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">option</span> <span class="at">value</span><span class="pt">="</span><span class="vl">Angular</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">option</span> <span class="at">value</span><span class="pt">="</span><span class="vl">Node.js</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">option</span> <span class="at">value</span><span class="pt">="</span><span class="vl">MongoDB</span><span class="pt">"&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">datalist</span><span class="pt">&gt;</span>
+<span class="cm">&lt;!-- User types and sees matching suggestions — but can still type anything --&gt;</span></pre>
+
+  <div class="sub">10.4 — Input Attributes Reference Table</div>
+  <table class="dtable">
+    <tr><th>Attribute</th><th>Works On</th><th>What It Does</th></tr>
+    <tr><td><code>required</code></td><td>All inputs</td><td>Browser will not submit form if this field is empty</td></tr>
+    <tr><td><code>placeholder</code></td><td>text, email, password, textarea</td><td>Grey hint text shown when field is empty. Disappears on typing. NOT a label replacement.</td></tr>
+    <tr><td><code>value</code></td><td>All inputs</td><td>Pre-fills the field with this value on page load</td></tr>
+    <tr><td><code>disabled</code></td><td>All inputs</td><td>Field is greyed out and cannot be interacted with. Not submitted with form.</td></tr>
+    <tr><td><code>readonly</code></td><td>text, textarea</td><td>User can see the value but cannot edit it. IS submitted with form.</td></tr>
+    <tr><td><code>min</code> / <code>max</code></td><td>number, date, range</td><td>Sets minimum and maximum allowed values</td></tr>
+    <tr><td><code>minlength</code> / <code>maxlength</code></td><td>text, email, password, textarea</td><td>Minimum and maximum character count</td></tr>
+    <tr><td><code>pattern</code></td><td>text, tel, email</td><td>Regex pattern the value must match for form to submit</td></tr>
+    <tr><td><code>checked</code></td><td>radio, checkbox</td><td>Pre-selects the option by default</td></tr>
+    <tr><td><code>multiple</code></td><td>select, file, email</td><td>Allows multiple selections or files</td></tr>
+    <tr><td><code>autocomplete</code></td><td>All inputs</td><td><code>on</code> or <code>off</code> — controls browser autofill behaviour</td></tr>
+    <tr><td><code>autofocus</code></td><td>All inputs</td><td>Automatically focuses this field when page loads</td></tr>
+  </table>
+</div>
+
+
+<!-- ══════ §11 LIVE CODING ══════ -->
+<div class="sec" id="s11">
+  <div class="slabel">§ 11 &nbsp;·&nbsp; Live Coding</div>
+  <div class="stitle">Build Together: Complete User Registration Form</div>
+  <p class="b">Create <code>week1/day3/registration-form.html</code>. Type every line. Do not copy-paste. Save with <code>Ctrl+S</code> after every fieldset and check the browser. This form uses every concept from today.</p>
+
+  <div class="box info">
+    <div class="bicon">📋</div>
+    <div class="bbody">
+      <div class="btitle">What This Form Contains</div>
+      <div class="btext">Personal info fieldset · Account details fieldset · Course preferences fieldset (radios + checkboxes) · About yourself (textarea) · City dropdown with optgroups · Date of birth · File upload for resume · Submit and Reset buttons · All inputs correctly labelled · Required attributes on essential fields</div>
+    </div>
+  </div>
+
+  <pre><span class="lbl">week1/day3/registration-form.html — full form</span>
+<span class="kw">&lt;!DOCTYPE html&gt;</span>
+<span class="pt">&lt;</span><span class="tg">html</span> <span class="at">lang</span><span class="pt">="</span><span class="vl">en</span><span class="pt">"&gt;</span>
+<span class="pt">&lt;</span><span class="tg">head</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">meta</span> <span class="at">charset</span><span class="pt">="</span><span class="vl">UTF-8</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">meta</span> <span class="at">name</span><span class="pt">="</span><span class="vl">viewport</span><span class="pt">"</span> <span class="at">content</span><span class="pt">="</span><span class="vl">width=device-width, initial-scale=1.0</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">title</span><span class="pt">&gt;</span><span class="tx">ProAzure Internship Registration</span><span class="pt">&lt;/</span><span class="tg">tg</span><span class="pt">&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">head</span><span class="pt">&gt;</span>
+<span class="pt">&lt;</span><span class="tg">body</span><span class="pt">&gt;</span>
+
+<span class="pt">&lt;</span><span class="tg">h1</span><span class="pt">&gt;</span><span class="tx">ProAzure Web Dev Internship 2026</span><span class="pt">&lt;/</span><span class="tg">h1</span><span class="pt">&gt;</span>
+<span class="pt">&lt;</span><span class="tg">h2</span><span class="pt">&gt;</span><span class="tx">Student Registration Form</span><span class="pt">&lt;/</span><span class="tg">h2</span><span class="pt">&gt;</span>
+<span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">Fill out all required fields and click </span><span class="pt">&lt;</span><span class="tg">strong</span><span class="pt">&gt;</span><span class="tx">Submit Registration</span><span class="pt">&lt;/</span><span class="tg">strong</span><span class="pt">&gt;</span><span class="tx">.</span><span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+<span class="pt">&lt;</span><span class="tg">hr</span><span class="pt">&gt;</span>
+
+<span class="pt">&lt;</span><span class="tg">form</span> <span class="at">action</span><span class="pt">="</span><span class="vl">/register</span><span class="pt">"</span> <span class="at">method</span><span class="pt">="</span><span class="vl">POST</span><span class="pt">"&gt;</span>
+
+    <span class="cm">&lt;!-- ══ SECTION 1: PERSONAL INFORMATION ══ --&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">fieldset</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">legend</span><span class="pt">&gt;</span><span class="tx">1. Personal Information</span><span class="pt">&lt;/</span><span class="tg">legend</span><span class="pt">&gt;</span>
+
+        <span class="cm">&lt;!-- Full Name --&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">fullname</span><span class="pt">"&gt;</span><span class="tx">Full Name *</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span><span class="pt">&lt;</span><span class="tg">br</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">text</span><span class="pt">"</span> <span class="at">id</span><span class="pt">="</span><span class="vl">fullname</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">fullname</span><span class="pt">"</span>
+               <span class="at">placeholder</span><span class="pt">="</span><span class="vl">e.g. Sai Randive</span><span class="pt">"</span> <span class="at">required</span> <span class="at">minlength</span><span class="pt">="</span><span class="vl">2</span><span class="pt">"&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">br</span><span class="pt">&gt;&lt;</span><span class="tg">br</span><span class="pt">&gt;</span>
+
+        <span class="cm">&lt;!-- Date of Birth --&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">dob</span><span class="pt">"&gt;</span><span class="tx">Date of Birth *</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span><span class="pt">&lt;</span><span class="tg">br</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">date</span><span class="pt">"</span> <span class="at">id</span><span class="pt">="</span><span class="vl">dob</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">dob</span><span class="pt">"</span>
+               <span class="at">min</span><span class="pt">="</span><span class="vl">1990-01-01</span><span class="pt">"</span> <span class="at">max</span><span class="pt">="</span><span class="vl">2008-12-31</span><span class="pt">"</span> <span class="at">required</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">br</span><span class="pt">&gt;&lt;</span><span class="tg">br</span><span class="pt">&gt;</span>
+
+        <span class="cm">&lt;!-- Gender Radio Buttons --&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">Gender *</span><span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">radio</span><span class="pt">"</span> <span class="at">id</span><span class="pt">="</span><span class="vl">male</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">gender</span><span class="pt">"</span> <span class="at">value</span><span class="pt">="</span><span class="vl">male</span><span class="pt">"</span> <span class="at">required</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">male</span><span class="pt">"&gt;</span><span class="tx">Male</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span>
+
+        <span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">radio</span><span class="pt">"</span> <span class="at">id</span><span class="pt">="</span><span class="vl">female</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">gender</span><span class="pt">"</span> <span class="at">value</span><span class="pt">="</span><span class="vl">female</span><span class="pt">"&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">female</span><span class="pt">"&gt;</span><span class="tx">Female</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span>
+
+        <span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">radio</span><span class="pt">"</span> <span class="at">id</span><span class="pt">="</span><span class="vl">other</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">gender</span><span class="pt">"</span> <span class="at">value</span><span class="pt">="</span><span class="vl">other</span><span class="pt">"&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">other</span><span class="pt">"&gt;</span><span class="tx">Prefer not to say</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">br</span><span class="pt">&gt;&lt;</span><span class="tg">br</span><span class="pt">&gt;</span>
+
+        <span class="cm">&lt;!-- City Dropdown --&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">city</span><span class="pt">"&gt;</span><span class="tx">City *</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span><span class="pt">&lt;</span><span class="tg">br</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">select</span> <span class="at">id</span><span class="pt">="</span><span class="vl">city</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">city</span><span class="pt">"</span> <span class="at">required</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">option</span> <span class="at">value</span><span class="pt">=""</span> <span class="at">disabled</span> <span class="at">selected</span><span class="pt">&gt;</span><span class="tx">-- Select your city --</span><span class="pt">&lt;/</span><span class="tg">option</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">optgroup</span> <span class="at">label</span><span class="pt">="</span><span class="vl">Maharashtra</span><span class="pt">"&gt;</span>
+                <span class="pt">&lt;</span><span class="tg">option</span> <span class="at">value</span><span class="pt">="</span><span class="vl">pune</span><span class="pt">"&gt;</span><span class="tx">Pune</span><span class="pt">&lt;/</span><span class="tg">option</span><span class="pt">&gt;</span>
+                <span class="pt">&lt;</span><span class="tg">option</span> <span class="at">value</span><span class="pt">="</span><span class="vl">mumbai</span><span class="pt">"&gt;</span><span class="tx">Mumbai</span><span class="pt">&lt;/</span><span class="tg">option</span><span class="pt">&gt;</span>
+                <span class="pt">&lt;</span><span class="tg">option</span> <span class="at">value</span><span class="pt">="</span><span class="vl">nagpur</span><span class="pt">"&gt;</span><span class="tx">Nagpur</span><span class="pt">&lt;/</span><span class="tg">option</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;/</span><span class="tg">optgroup</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">optgroup</span> <span class="at">label</span><span class="pt">="</span><span class="vl">Karnataka</span><span class="pt">"&gt;</span>
+                <span class="pt">&lt;</span><span class="tg">option</span> <span class="at">value</span><span class="pt">="</span><span class="vl">bangalore</span><span class="pt">"&gt;</span><span class="tx">Bangalore</span><span class="pt">&lt;/</span><span class="tg">option</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;/</span><span class="tg">optgroup</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;</span><span class="tg">optgroup</span> <span class="at">label</span><span class="pt">="</span><span class="vl">Other</span><span class="pt">"&gt;</span>
+                <span class="pt">&lt;</span><span class="tg">option</span> <span class="at">value</span><span class="pt">="</span><span class="vl">other</span><span class="pt">"&gt;</span><span class="tx">Other City</span><span class="pt">&lt;/</span><span class="tg">option</span><span class="pt">&gt;</span>
+            <span class="pt">&lt;/</span><span class="tg">optgroup</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;/</span><span class="tg">select</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">fieldset</span><span class="pt">&gt;</span>
+
+    <span class="cm">&lt;!-- ══ SECTION 2: ACCOUNT DETAILS ══ --&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">fieldset</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">legend</span><span class="pt">&gt;</span><span class="tx">2. Account Details</span><span class="pt">&lt;/</span><span class="tg">legend</span><span class="pt">&gt;</span>
+
+        <span class="cm">&lt;!-- Email --&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">email</span><span class="pt">"&gt;</span><span class="tx">Email Address *</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span><span class="pt">&lt;</span><span class="tg">br</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">email</span><span class="pt">"</span> <span class="at">id</span><span class="pt">="</span><span class="vl">email</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">email</span><span class="pt">"</span>
+               <span class="at">placeholder</span><span class="pt">="</span><span class="vl">yourname@gmail.com</span><span class="pt">"</span> <span class="at">required</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">br</span><span class="pt">&gt;&lt;</span><span class="tg">br</span><span class="pt">&gt;</span>
+
+        <span class="cm">&lt;!-- Phone --&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">phone</span><span class="pt">"&gt;</span><span class="tx">Mobile Number *</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span><span class="pt">&lt;</span><span class="tg">br</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">tel</span><span class="pt">"</span> <span class="at">id</span><span class="pt">="</span><span class="vl">phone</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">phone</span><span class="pt">"</span>
+               <span class="at">pattern</span><span class="pt">="</span><span class="vl">[0-9]{10}</span><span class="pt">"</span> <span class="at">placeholder</span><span class="pt">="</span><span class="vl">10-digit number</span><span class="pt">"</span> <span class="at">required</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">br</span><span class="pt">&gt;&lt;</span><span class="tg">br</span><span class="pt">&gt;</span>
+
+        <span class="cm">&lt;!-- Password --&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">pwd</span><span class="pt">"&gt;</span><span class="tx">Create Password *</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span><span class="pt">&lt;</span><span class="tg">br</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">password</span><span class="pt">"</span> <span class="at">id</span><span class="pt">="</span><span class="vl">pwd</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">password</span><span class="pt">"</span>
+               <span class="at">minlength</span><span class="pt">="</span><span class="vl">8</span><span class="pt">"</span> <span class="at">placeholder</span><span class="pt">="</span><span class="vl">Minimum 8 characters</span><span class="pt">"</span> <span class="at">required</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">fieldset</span><span class="pt">&gt;</span>
+
+    <span class="cm">&lt;!-- ══ SECTION 3: COURSE PREFERENCES ══ --&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">fieldset</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">legend</span><span class="pt">&gt;</span><span class="tx">3. Course Preferences</span><span class="pt">&lt;/</span><span class="tg">legend</span><span class="pt">&gt;</span>
+
+        <span class="cm">&lt;!-- Batch Time: Radio --&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">Preferred Batch Time *</span><span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">radio</span><span class="pt">"</span> <span class="at">id</span><span class="pt">="</span><span class="vl">morning</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">batch</span><span class="pt">"</span> <span class="at">value</span><span class="pt">="</span><span class="vl">morning</span><span class="pt">"</span> <span class="at">required</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">morning</span><span class="pt">"&gt;</span><span class="tx">Morning (9am–11am)</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span><span class="pt">&lt;</span><span class="tg">br</span><span class="pt">&gt;</span>
+
+        <span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">radio</span><span class="pt">"</span> <span class="at">id</span><span class="pt">="</span><span class="vl">afternoon</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">batch</span><span class="pt">"</span> <span class="at">value</span><span class="pt">="</span><span class="vl">afternoon</span><span class="pt">"</span> <span class="at">checked</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">afternoon</span><span class="pt">"&gt;</span><span class="tx">Afternoon (2pm–4pm)</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span><span class="pt">&lt;</span><span class="tg">br</span><span class="pt">&gt;</span>
+
+        <span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">radio</span><span class="pt">"</span> <span class="at">id</span><span class="pt">="</span><span class="vl">evening</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">batch</span><span class="pt">"</span> <span class="at">value</span><span class="pt">="</span><span class="vl">evening</span><span class="pt">"&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">evening</span><span class="pt">"&gt;</span><span class="tx">Evening (6pm–8pm)</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">br</span><span class="pt">&gt;&lt;</span><span class="tg">br</span><span class="pt">&gt;</span>
+
+        <span class="cm">&lt;!-- Prior Knowledge: Checkboxes --&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">p</span><span class="pt">&gt;</span><span class="tx">Prior Knowledge (Check All That Apply)</span><span class="pt">&lt;/</span><span class="tg">p</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">checkbox</span><span class="pt">"</span> <span class="at">id</span><span class="pt">="</span><span class="vl">ck-html</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">knowledge</span><span class="pt">"</span> <span class="at">value</span><span class="pt">="</span><span class="vl">html</span><span class="pt">"&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">ck-html</span><span class="pt">"&gt;</span><span class="tx">Basic HTML</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span><span class="pt">&lt;</span><span class="tg">br</span><span class="pt">&gt;</span>
+
+        <span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">checkbox</span><span class="pt">"</span> <span class="at">id</span><span class="pt">="</span><span class="vl">ck-css</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">knowledge</span><span class="pt">"</span> <span class="at">value</span><span class="pt">="</span><span class="vl">css</span><span class="pt">"&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">ck-css</span><span class="pt">"&gt;</span><span class="tx">Basic CSS</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span><span class="pt">&lt;</span><span class="tg">br</span><span class="pt">&gt;</span>
+
+        <span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">checkbox</span><span class="pt">"</span> <span class="at">id</span><span class="pt">="</span><span class="vl">ck-js</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">knowledge</span><span class="pt">"</span> <span class="at">value</span><span class="pt">="</span><span class="vl">js</span><span class="pt">"&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">ck-js</span><span class="pt">"&gt;</span><span class="tx">Basic JavaScript</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span><span class="pt">&lt;</span><span class="tg">br</span><span class="pt">&gt;</span>
+
+        <span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">checkbox</span><span class="pt">"</span> <span class="at">id</span><span class="pt">="</span><span class="vl">ck-none</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">knowledge</span><span class="pt">"</span> <span class="at">value</span><span class="pt">="</span><span class="vl">none</span><span class="pt">" checked>&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">ck-none</span><span class="pt">"&gt;</span><span class="tx">No Prior Experience</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">fieldset</span><span class="pt">&gt;</span>
+
+    <span class="cm">&lt;!-- ══ SECTION 4: ABOUT YOURSELF ══ --&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">fieldset</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">legend</span><span class="pt">&gt;</span><span class="tx">4. Tell Us More</span><span class="pt">&lt;/</span><span class="tg">legend</span><span class="pt">&gt;</span>
+
+        <span class="cm">&lt;!-- Textarea --&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">bio</span><span class="pt">"&gt;</span><span class="tx">Why do you want to learn web development? *</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span><span class="pt">&lt;</span><span class="tg">br</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">textarea</span>
+            <span class="at">id</span><span class="pt">="</span><span class="vl">bio</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">motivation</span><span class="pt">"</span>
+            <span class="at">rows</span><span class="pt">="</span><span class="vl">5</span><span class="pt">"</span> <span class="at">cols</span><span class="pt">="</span><span class="vl">40</span><span class="pt">"</span>
+            <span class="at">placeholder</span><span class="pt">="</span><span class="vl">Share your goals and motivation...</span><span class="pt">"</span>
+            <span class="at">maxlength</span><span class="pt">="</span><span class="vl">300</span><span class="pt">"</span>
+            <span class="at">required</span>
+        <span class="pt">&gt;&lt;/</span><span class="tg">textarea</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">br</span><span class="pt">&gt;&lt;</span><span class="tg">br</span><span class="pt">&gt;</span>
+
+        <span class="cm">&lt;!-- Resume upload --&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">resume</span><span class="pt">"&gt;</span><span class="tx">Upload Resume (PDF or Word)</span><span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span><span class="pt">&lt;</span><span class="tg">br</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">file</span><span class="pt">"</span> <span class="at">id</span><span class="pt">="</span><span class="vl">resume</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">resume</span><span class="pt">"</span>
+               <span class="at">accept</span><span class="pt">="</span><span class="vl">.pdf,.doc,.docx</span><span class="pt">"&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">br</span><span class="pt">&gt;&lt;</span><span class="tg">br</span><span class="pt">&gt;</span>
+
+        <span class="cm">&lt;!-- Terms checkbox --&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">checkbox</span><span class="pt">"</span> <span class="at">id</span><span class="pt">="</span><span class="vl">terms</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">terms</span><span class="pt">"</span> <span class="at">value</span><span class="pt">="</span><span class="vl">agreed</span><span class="pt">"</span> <span class="at">required</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;</span><span class="tg">label</span> <span class="at">for</span><span class="pt">="</span><span class="vl">terms</span><span class="pt">"&gt;</span><span class="tx">I agree to the </span>
+            <span class="pt">&lt;</span><span class="tg">a</span> <span class="at">href</span><span class="pt">="</span><span class="vl">#</span><span class="pt">"</span> <span class="at">target</span><span class="pt">="</span><span class="vl">_blank</span><span class="pt">"</span> <span class="at">rel</span><span class="pt">="</span><span class="vl">noopener</span><span class="pt">"&gt;</span><span class="tx">Terms and Conditions</span><span class="pt">&lt;/</span><span class="tg">a</span><span class="pt">&gt;</span>
+        <span class="pt">&lt;/</span><span class="tg">label</span><span class="pt">&gt;</span>
+        <span class="cm">&lt;!-- required on checkbox: user MUST check it before submitting --&gt;</span>
+    <span class="pt">&lt;/</span><span class="tg">fieldset</span><span class="pt">&gt;</span>
+
+    <span class="cm">&lt;!-- Hidden field: sends batch ID without showing it --&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">input</span> <span class="at">type</span><span class="pt">="</span><span class="vl">hidden</span><span class="pt">"</span> <span class="at">name</span><span class="pt">="</span><span class="vl">batch_id</span><span class="pt">"</span> <span class="at">value</span><span class="pt">="</span><span class="vl">proazure-2026-june</span><span class="pt">"&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">br</span><span class="pt">&gt;</span>
+
+    <span class="cm">&lt;!-- Submit and Reset --&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">button</span> <span class="at">type</span><span class="pt">="</span><span class="vl">submit</span><span class="pt">"&gt;</span><span class="tx">✅ Submit Registration</span><span class="pt">&lt;/</span><span class="tg">button</span><span class="pt">&gt;</span>
+    <span class="pt">&lt;</span><span class="tg">button</span> <span class="at">type</span><span class="pt">="</span><span class="vl">reset</span><span class="pt">"&gt;</span><span class="tx">🗑️ Clear Form</span><span class="pt">&lt;/</span><span class="tg">button</span><span class="pt">&gt;</span>
+
+<span class="pt">&lt;/</span><span class="tg">form</span><span class="pt">&gt;</span>
+
+<span class="pt">&lt;/</span><span class="tg">body</span><span class="pt">&gt;</span>
+<span class="pt">&lt;/</span><span class="tg">html</span><span class="pt">&gt;</span></pre>
+
+  <div class="box tip">
+    <div class="bicon">🛠️</div>
+    <div class="bbody">
+      <div class="btitle">Test Checkpoints While Typing</div>
+      <div class="btext">
+        — After each fieldset, save and check browser. Does it look right?<br>
+        — Try submitting the form without filling required fields. Do the browser warnings appear?<br>
+        — Enter an invalid email like "abc" and try to submit. What message does the browser show?<br>
+        — Try clicking the label text (not the input). Does it focus the correct field? This confirms your for/id linking works.<br>
+        — Click Reset. Do all fields clear?
+      </div>
+    </div>
+  </div>
+
+  <div class="qblock">
+    <div class="qhead"><span class="qbadge">🤔 Think &amp; Debug</span><span class="qtime">3 minutes</span></div>
+    <ol>
+      <li>Try removing the <code>required</code> attribute from the email field and resubmitting. What changes? Now add it back.</li>
+      <li>Change the form's <code>method</code> from <code>POST</code> to <code>GET</code>. Fill the form and submit. What do you notice in the browser URL bar? Why is GET dangerous for passwords?</li>
+      <li>Try adding a second radio button group for "Preferred Learning Mode" — Online/Offline/Hybrid. What must be the same across all three radio buttons for them to work as a group?</li>
+    </ol>
+  </div>
+</div>
+
+
+<!-- ══════ §12 RECAP ══════ -->
+<div class="sec" id="s12">
+  <div class="slabel">§ 12 &nbsp;·&nbsp; Wrap-Up</div>
+  <div class="stitle">Everything Covered Today — 60-Second Recap</div>
+
+  <table class="dtable">
+    <tr><th>Concept</th><th>Key Tags</th><th>Remember This</th></tr>
+    <tr><td><strong>Unordered Lists</strong></td><td><code>&lt;ul&gt;</code> + <code>&lt;li&gt;</code></td><td>type: disc/circle/square/none. Every nav menu online = ul type none.</td></tr>
+    <tr><td><strong>Ordered Lists</strong></td><td><code>&lt;ol&gt;</code> + <code>&lt;li&gt;</code></td><td>type: 1/A/a/I/i. start attribute. reversed attribute. Order matters.</td></tr>
+    <tr><td><strong>Nested Lists</strong></td><td>ul/ol inside li</td><td>Inner list goes INSIDE &lt;li&gt; before &lt;/li&gt; closes. Never after.</td></tr>
+    <tr><td><strong>Definition Lists</strong></td><td><code>&lt;dl&gt;</code> + <code>&lt;dt&gt;</code> + <code>&lt;dd&gt;</code></td><td>dt = term. dd = description, indented. One dt can have multiple dd.</td></tr>
+    <tr><td><strong>Tables</strong></td><td><code>&lt;table&gt;</code> <code>&lt;thead&gt;</code> <code>&lt;tbody&gt;</code> <code>&lt;tfoot&gt;</code> <code>&lt;tr&gt;</code> <code>&lt;th&gt;</code> <code>&lt;td&gt;</code></td><td>th = header cell (bold). td = data cell. Every row must have the same number of cells.</td></tr>
+    <tr><td><strong>colspan / rowspan</strong></td><td>Attributes on td/th</td><td>colspan = merge horizontal. rowspan = merge vertical. Remove cells accordingly.</td></tr>
+    <tr><td><strong>Forms</strong></td><td><code>&lt;form&gt;</code> action method</td><td>GET = data in URL (search). POST = data in body (login, registration).</td></tr>
+    <tr><td><strong>Labels</strong></td><td><code>&lt;label for=""&gt;</code></td><td>for= must match id= on the input. Click label = focus input. Screen reader reads it.</td></tr>
+    <tr><td><strong>Input types</strong></td><td>text email password number tel date range file</td><td>Type controls keyboard, validation, and UI. Never use text for everything.</td></tr>
+    <tr><td><strong>Radio / Checkbox</strong></td><td><code>type="radio"</code> <code>type="checkbox"</code></td><td>Radio = one choice (same name). Checkbox = multiple choices. Both need value attribute.</td></tr>
+    <tr><td><strong>Dropdowns / Textarea</strong></td><td><code>&lt;select&gt;</code> <code>&lt;option&gt;</code> <code>&lt;optgroup&gt;</code> <code>&lt;textarea&gt;</code></td><td>textarea has closing tag. select needs matching label. optgroup = visual grouping.</td></tr>
+  </table>
+
+  <div class="box info" style="margin-top:18px;">
+    <div class="bicon">📅</div>
+    <div class="bbody">
+      <div class="btitle">Tomorrow — Day 4: Semantic HTML + SEO Basics (04 June 2026)</div>
+      <div class="btext">Semantic tags: header, nav, main, section, article, aside, footer · Why semantics matter for SEO + screen readers · Meta tags: title, description, og:image · Google's helpful content update 2025 · Convert a plain page to semantic structure · Task: Refactor your profile page to use semantic tags throughout</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════ HOMEWORK ══════ -->
+<div class="hw" id="hw">
+  <div class="hw-title">📝 Homework &amp; Practice Questions — Day 3</div>
+  <div class="hw-sub">Due before Day 4 — 04 June 2026 &nbsp;·&nbsp; Folder: <code>week1/day3/</code> &nbsp;·&nbsp; Bring all files ready to share screen</div>
+
+  <div class="hw-part">Part A — Build (All Required)</div>
+
+  <div class="hw-q">
+    <div class="hwn g">Q1</div>
+    <div>
+      <div class="hw-text">Complete the <code>lists.html</code> file from class with all three tasks: (a) unordered list of 5 websites with real anchor links, (b) ordered list of course steps with correct type, (c) full nested 3-level syllabus list, (d) definition list with 6 web dev terms. All anchor tags must have <code>rel="noopener noreferrer"</code>.</div>
+      <div class="hw-hint">If you didn't finish in class, complete it tonight. The nested list especially — type it manually, don't copy.</div>
+    </div>
+  </div>
+
+  <div class="hw-q">
+    <div class="hwn">Q2</div>
+    <div>
+      <div class="hw-text">Complete the <code>tables.html</code> file. You must have: (a) Student marks table with thead, tbody, tfoot, caption, border="1" · (b) colspan table showing a lunch break that spans 3 columns · (c) rowspan table showing Frontend/Backend categories each spanning multiple weeks · All tables must have a caption.</div>
+      <div class="hw-hint">Goal: Understand the structure deeply enough to build any table from scratch without looking at notes.</div>
+    </div>
+  </div>
+
+  <div class="hw-q">
+    <div class="hwn">Q3</div>
+    <div>
+      <div class="hw-text">Complete the <code>registration-form.html</code> from class. Then extend it with these extra fields: (a) A "Preferred Programming Language" datalist input with 5 suggestions · (b) An experience range slider (0–10 years) with a visible label showing "0 years" · (c) A "How did you hear about us?" dropdown with at least 5 options. Ensure every new input has a correctly linked label.</div>
+      <div class="hw-hint">Test every input: click labels, try submitting empty required fields, verify the browser validation messages appear.</div>
+    </div>
+  </div>
+
+  <div class="hw-part">Part B — Theory (Write as HTML Comments in Your Files)</div>
+
+  <div class="hw-q">
+    <div class="hwn o">Q4</div>
+    <div>
+      <div class="hw-text">Write a comment explaining: "What is the difference between <code>&lt;ul&gt;</code> and <code>&lt;ol&gt;</code>? Give a real-world example of when you would use each one." Also explain why navigation menus use <code>type="none"</code> instead of just deleting the ul tag.</div>
+      <div class="hw-hint">Real interview question — know it cold.</div>
+    </div>
+  </div>
+
+  <div class="hw-q">
+    <div class="hwn o">Q5</div>
+    <div>
+      <div class="hw-text">Write a comment explaining: "What is the difference between <code>&lt;th&gt;</code> and <code>&lt;td&gt;</code>? Why use <code>&lt;th&gt;</code> instead of making <code>&lt;td&gt;</code> bold with CSS? What does a screen reader do differently with each?"</div>
+      <div class="hw-hint">Accessibility answer required — not just a visual answer.</div>
+    </div>
+  </div>
+
+  <div class="hw-q">
+    <div class="hwn o">Q6</div>
+    <div>
+      <div class="hw-text">Write a comment explaining: "What is the difference between <code>method="GET"</code> and <code>method="POST"</code>? Why should you never use GET for a login form?" Include an example URL showing what GET looks like in the browser address bar.</div>
+      <div class="hw-hint">This is asked in every full-stack interview. The correct answer: GET data appears in URL (bookmarkable, cached, limited length). POST data is in request body (private, no size limit).</div>
+    </div>
+  </div>
+
+  <div class="hw-q">
+    <div class="hwn o">Q7</div>
+    <div>
+      <div class="hw-text">Explain in a comment: "Why is <code>&lt;label for="id"&gt;</code> important and why is <code>placeholder</code> not a replacement for it?" Include two reasons — one about accessibility, one about UX.</div>
+      <div class="hw-hint">Placeholder disappears when user types. Users then forget what the field was for. Label text stays visible always.</div>
+    </div>
+  </div>
+
+  <div class="hw-part">Part C — Research &amp; Inspect</div>
+
+  <div class="hw-q">
+    <div class="hwn o">Q8</div>
+    <div>
+      <div class="hw-text">Go to <strong>irctc.co.in</strong> (Indian Railway ticket booking). Press F12. Find their booking form. Answer these in a comment: (a) Does each input have a label? (b) What input types are used? (c) Do they use fieldset/legend? (d) What is the form method — GET or POST? (e) Spot one good and one bad accessibility practice in their form.</div>
+      <div class="hw-hint">IRCTC is a real government site with millions of users. It has both good and bad HTML practices — good learning.</div>
+    </div>
+  </div>
+
+  <div class="hw-q">
+    <div class="hwn o">Q9</div>
+    <div>
+      <div class="hw-text">Search "HTML table accessibility best practices" on MDN or Google. Write a 4-point summary of what you find. What is the <code>scope</code> attribute on <code>&lt;th&gt;</code>? What does <code>scope="col"</code> vs <code>scope="row"</code> mean? Add it to your marks table.</div>
+      <div class="hw-hint">This goes beyond class material — it shows independent learning, which is how real developers grow.</div>
+    </div>
+  </div>
+
+  <div class="hw-part">★ Bonus Challenge</div>
+
+  <div class="hw-q">
+    <div class="hwn s">★</div>
+    <div>
+      <div class="hw-text">Build a "ProAzure 12-Week Syllabus" page that combines everything from today. It should have: (a) A nested ordered list of all 12 weeks with topics (b) An HTML table showing each week's date, topic, and deliverable using <code>rowspan</code> to group the phases (c) A "Enroll in This Course" form at the bottom with name, email, batch radio buttons, and a submit button. No CSS — pure semantic HTML only. Can you make it look clean using just HTML structure?</div>
+      <div class="hw-hint">This is a mini-project that ties together lists, tables, and forms in one page. If you finish it, show it to the instructor tomorrow.</div>
+    </div>
+  </div>
+
+  <div style="margin-top:26px;padding:16px 20px;background:#fff;border:1px solid var(--border);border-radius:8px;font-size:.88rem;color:var(--muted);">
+    <strong style="color:var(--text);">Day 4 Preparation:</strong> Come with all three HTML files open in VS Code and ready to share screen. The instructor will ask you to explain any line of code. Bring one question about something that confused you today — we will cover it at the start of Day 4.
+  </div>
+</div>
+
+<div class="footer">
+  <span>ProAzure Software Solutions · Office 306, Gera's Imperium Alpha, Kharadi, Pune 411014</span>
+  <span>Day 3 / 60 · 03 June 2026 · Sai Randive · 9175799251 · hr@proazuresoft.com</span>
+</div>
+
+</body>
+</html>
