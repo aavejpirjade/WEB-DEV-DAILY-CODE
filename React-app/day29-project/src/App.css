@@ -1,0 +1,21 @@
+.container {
+  width: 100%;
+  max-width: 1900px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+.title {
+  text-align: center;
+  font-size: 35px;
+  margin-bottom: 30px;
+  color: #60a5fa;
+  letter-spacing: 2px;
+}
+
+hr {
+  border: none;
+  height: 1px;
+  background: #334155;
+  margin: 40px 0;
+}

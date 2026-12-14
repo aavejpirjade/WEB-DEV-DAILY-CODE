@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSBTE Student Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>MSBTE Student Dashboard</h1>
+
+<div class="search-box">
+    <input type="number" id="studentId" placeholder="Enter Student ID">
+    <button onclick="fetchStudent()">Fetch Details</button>
+</div>
+
+<div class="container">
+
+    <!-- Left -->
+    <div class="courses">
+        <h2>Courses</h2>
+        <ul id="courseList"></ul>
+    </div>
+
+    <!-- Center -->
+    <div class="main">
+        <h2 id="collegeName">MSBTE</h2>
+        <h3 id="welcome">Welcome Student!</h3>
+
+        <p><b>ID :</b> <span id="id"></span></p>
+        <p><b>Name :</b> <span id="name"></span></p>
+    </div>
+
+    <!-- Right -->
+    <div class="announcement">
+        <h2>Announcements</h2>
+
+        <ul id="announcementList"></ul>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
