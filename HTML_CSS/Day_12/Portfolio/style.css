@@ -10,7 +10,7 @@ html{
 }
 
 body{
-    background:#f5f5f5;
+    background:#f9eeee;
     color:#333;
 }
 
@@ -45,7 +45,7 @@ nav ul li a{
 }
 
 nav ul li a:hover{
-    color:#00bfff;
+    color:#351bfd;
 }
 
 section{
